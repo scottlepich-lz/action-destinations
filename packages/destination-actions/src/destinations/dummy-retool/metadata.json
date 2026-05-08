@@ -1,0 +1,33 @@
+{
+  "name": "Dummy Retool",
+  "basicOptions": ["api_key"],
+  "options": {
+    "api_key": {
+      "tags": ["authentication:test"],
+      "default": "",
+      "description": "Your Dummy API key.",
+      "encrypt": true,
+      "hidden": false,
+      "label": "API Key",
+      "private": true,
+      "scope": "event_destination",
+      "type": "password",
+      "readOnly": false,
+      "dependsOn": null,
+      "validators": [["required", "The api_key property is required."]],
+      "uIMetadata": null
+    }
+  },
+  "platforms": {
+    "browser": false,
+    "server": true,
+    "mobile": false,
+    "warehouse": false,
+    "cloudAppObject": false
+  },
+  "authenticationScheme": "custom",
+  "supportedRegions": ["us-west-2", "eu-west-1"],
+  "supportsAudiences": false,
+  "actions": [],
+  "presets": []
+}
