@@ -95,7 +95,7 @@
     {
       "slug": "identifyUser",
       "name": "Identify User",
-      "description": "Create or update a user profile in the Dummy system",
+      "description": "Create or update a user profile with enriched attributes",
       "platform": "cloud",
       "hidden": false,
       "defaultTrigger": "type = \"identify\"",
@@ -136,6 +136,16 @@
           "label": "Anonymous ID",
           "type": "string",
           "description": "Anonymous identifier for the user before they are identified.",
+          "required": false,
+          "multiple": false,
+          "dynamic": false,
+          "allowNull": true
+        },
+        {
+          "fieldKey": "created_at",
+          "label": "Created At",
+          "type": "string",
+          "description": "ISO 8601 timestamp of when the user was first seen.",
           "required": false,
           "multiple": false,
           "dynamic": false,
@@ -233,6 +243,36 @@
           "allowNull": true
         }
       ]
+    },
+    {
+      "slug": "screenView",
+      "name": "Screen View",
+      "description": "Track a mobile screen view",
+      "platform": "cloud",
+      "hidden": false,
+      "defaultTrigger": "type = \"screen\"",
+      "fields": [
+        {
+          "fieldKey": "user_id",
+          "label": "User ID",
+          "type": "string",
+          "description": "The user who viewed the screen.",
+          "required": false,
+          "multiple": false,
+          "dynamic": false,
+          "allowNull": true
+        },
+        {
+          "fieldKey": "screen_name",
+          "label": "Screen Name",
+          "type": "string",
+          "description": "The name of the screen viewed.",
+          "required": true,
+          "multiple": false,
+          "dynamic": false,
+          "allowNull": false
+        }
+      ]
     }
   ],
   "presets": [
@@ -269,7 +309,18 @@
         "user_id": {"@path": "$.userId"},
         "email": {"@path": "$.traits.email"},
         "traits": {"@path": "$.traits"},
-        "anonymous_id": {"@path": "$.anonymousId"}
+        "anonymous_id": {"@path": "$.anonymousId"},
+        "created_at": {"@path": "$.traits.createdAt"}
+      },
+      "type": "automatic"
+    },
+    {
+      "partnerAction": "screenView",
+      "name": "Screen View",
+      "subscribe": "type = \"screen\"",
+      "mapping": {
+        "user_id": {"@path": "$.userId"},
+        "screen_name": {"@path": "$.name"}
       },
       "type": "automatic"
     },
