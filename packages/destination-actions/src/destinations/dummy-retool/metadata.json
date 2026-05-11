@@ -32,7 +32,7 @@
     {
       "slug": "trackEvent",
       "name": "Track Event",
-      "description": "Send an event to the Dummy API",
+      "description": "Send an event to the Dummy API with enhanced metadata",
       "platform": "cloud",
       "hidden": false,
       "defaultTrigger": "type = \"track\"",
@@ -79,6 +79,16 @@
           "dynamic": false,
           "allowNull": false,
           "placeholder": "2024-01-01T00:00:00Z"
+        },
+        {
+          "fieldKey": "context_ip",
+          "label": "IP Address",
+          "type": "string",
+          "description": "The IP address of the user at the time of the event.",
+          "required": false,
+          "multiple": false,
+          "dynamic": false,
+          "allowNull": true
         }
       ]
     },
@@ -174,6 +184,56 @@
         }
       ]
     }
+    {
+      "slug": "pageView",
+      "name": "Page View",
+      "description": "Track a page view event",
+      "platform": "cloud",
+      "hidden": false,
+      "defaultTrigger": "type = \"page\"",
+      "fields": [
+        {
+          "fieldKey": "user_id",
+          "label": "User ID",
+          "type": "string",
+          "description": "The user who viewed the page.",
+          "required": false,
+          "multiple": false,
+          "dynamic": false,
+          "allowNull": true
+        },
+        {
+          "fieldKey": "page_name",
+          "label": "Page Name",
+          "type": "string",
+          "description": "The name of the page viewed.",
+          "required": true,
+          "multiple": false,
+          "dynamic": false,
+          "allowNull": false
+        },
+        {
+          "fieldKey": "page_url",
+          "label": "Page URL",
+          "type": "string",
+          "description": "The full URL of the page.",
+          "required": false,
+          "multiple": false,
+          "dynamic": false,
+          "allowNull": true
+        },
+        {
+          "fieldKey": "referrer",
+          "label": "Referrer",
+          "type": "string",
+          "description": "The referrer URL.",
+          "required": false,
+          "multiple": false,
+          "dynamic": false,
+          "allowNull": true
+        }
+      ]
+    }
   ],
   "presets": [
     {
@@ -184,7 +244,20 @@
         "event_name": {"@path": "$.event"},
         "user_id": {"@path": "$.userId"},
         "properties": {"@path": "$.properties"},
-        "timestamp": {"@path": "$.timestamp"}
+        "timestamp": {"@path": "$.timestamp"},
+        "context_ip": {"@path": "$.context.ip"}
+      },
+      "type": "automatic"
+    },
+    {
+      "partnerAction": "pageView",
+      "name": "Page View",
+      "subscribe": "type = \"page\"",
+      "mapping": {
+        "user_id": {"@path": "$.userId"},
+        "page_name": {"@path": "$.name"},
+        "page_url": {"@path": "$.properties.url"},
+        "referrer": {"@path": "$.properties.referrer"}
       },
       "type": "automatic"
     },
