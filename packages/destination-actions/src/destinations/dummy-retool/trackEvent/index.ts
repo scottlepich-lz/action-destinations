@@ -65,9 +65,23 @@ const action: ActionDefinition<Settings, Payload> = {
       label: 'Revenue',
       type: 'number',
       description: 'Revenue amount associated with the event.',
-      required: false,
+      required: true,
       default: {
         '@path': '$.properties.revenue'
+      }
+    },
+    currency: {
+      label: 'Currency',
+      type: 'string',
+      description: 'The currency code for revenue.',
+      required: false,
+      choices: [
+        { label: 'US Dollar', value: 'USD' },
+        { label: 'Euro', value: 'EUR' },
+        { label: 'British Pound', value: 'GBP' }
+      ],
+      default: {
+        '@path': '$.properties.currency'
       }
     }
   },

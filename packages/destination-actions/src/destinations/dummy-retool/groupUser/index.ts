@@ -4,7 +4,7 @@ import type { Payload } from './generated-types'
 
 const action: ActionDefinition<Settings, Payload> = {
   title: 'Group User',
-  description: 'Associate a user with a group or organization',
+  description: 'Associate a user with a group, team, or organization',
   defaultSubscription: 'type = "group"',
   fields: {
     user_id: {
@@ -32,6 +32,16 @@ const action: ActionDefinition<Settings, Payload> = {
       required: false,
       default: {
         '@path': '$.traits'
+      }
+    },
+    role: {
+      label: 'Role',
+      type: 'string',
+      description: 'Internal field for group role assignment.',
+      required: false,
+      unsafe_hidden: true,
+      default: {
+        '@path': '$.traits.role'
       }
     }
   },

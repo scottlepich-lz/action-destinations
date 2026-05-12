@@ -190,7 +190,7 @@
           "label": "Revenue",
           "description": "Revenue amount associated with the event.",
           "type": "number",
-          "required": false,
+          "required": true,
           "multiple": false,
           "allowNull": false,
           "dynamic": false,
@@ -198,6 +198,42 @@
             "@path": "$.properties.revenue"
           },
           "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "currency": {
+          "label": "Currency",
+          "description": "The currency code for revenue.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties.currency"
+          },
+          "choices": [
+            {
+              "label": "US Dollar",
+              "value": "USD"
+            },
+            {
+              "label": "Euro",
+              "value": "EUR"
+            },
+            {
+              "label": "British Pound",
+              "value": "GBP"
+            }
+          ],
           "placeholder": null,
           "properties": null,
           "category": null,
@@ -340,7 +376,7 @@
     },
     "groupUser": {
       "title": "Group User",
-      "description": "Associate a user with a group or organization",
+      "description": "Associate a user with a group, team, or organization",
       "platform": "cloud",
       "defaultSubscription": "type = \"group\"",
       "hidden": false,
@@ -412,6 +448,29 @@
           "depends_on": null,
           "readOnly": false,
           "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "role": {
+          "label": "Role",
+          "description": "Internal field for group role assignment.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.traits.role"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": true,
           "minimum": null,
           "maximum": null,
           "defaultObjectUI": null,
@@ -609,6 +668,9 @@
         },
         "revenue": {
           "@path": "$.properties.revenue"
+        },
+        "currency": {
+          "@path": "$.properties.currency"
         }
       },
       "eventSlug": null
@@ -687,6 +749,9 @@
         },
         "group_traits": {
           "@path": "$.traits"
+        },
+        "role": {
+          "@path": "$.traits.role"
         }
       },
       "eventSlug": null
