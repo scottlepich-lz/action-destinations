@@ -1,309 +1,384 @@
 {
+  "slug": "dummy-retool",
   "name": "Dummy Retool",
-  "basicOptions": ["api_key"],
-  "options": {
-    "api_key": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Your Dummy API key.",
-      "encrypt": true,
-      "hidden": false,
-      "label": "API Key",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The api_key property is required."]],
-      "uIMetadata": null
+  "mode": "cloud",
+  "description": "A dummy destination for testing the Retool dashboard",
+  "authentication": {
+    "scheme": "custom",
+    "fields": {
+      "api_key": {
+        "label": "API Key",
+        "description": "Your Dummy API key.",
+        "type": "password",
+        "required": true,
+        "choices": null,
+        "default": null
+      }
     }
   },
-  "platforms": {
-    "browser": false,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "custom",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "trackEvent",
-      "name": "Track Event",
-      "description": "Send an event to the Dummy API with enhanced metadata",
+  "audienceConfig": null,
+  "actions": {
+    "trackEvent": {
+      "title": "Track Event",
+      "description": "Send an event to the Dummy API",
       "platform": "cloud",
+      "defaultSubscription": "type = \"track\"",
       "hidden": false,
-      "defaultTrigger": "type = \"track\"",
-      "fields": [
-        {
-          "fieldKey": "event_name",
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "event_name": {
           "label": "Event Name",
-          "type": "string",
           "description": "The name of the event to track.",
+          "type": "string",
           "required": true,
           "multiple": false,
-          "dynamic": false,
           "allowNull": false,
-          "defaultValue": ""
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "user_id",
+        "user_id": {
           "label": "User ID",
-          "type": "string",
           "description": "The unique identifier for the user.",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
           "dynamic": false,
-          "allowNull": false
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "properties",
+        "properties": {
           "label": "Event Properties",
-          "type": "object",
           "description": "Additional properties to send with the event.",
+          "type": "object",
           "required": false,
           "multiple": false,
-          "dynamic": false,
           "allowNull": true,
-          "defaultObjectUI": "keyvalue"
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": "keyvalue",
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "timestamp",
+        "timestamp": {
           "label": "Timestamp",
-          "type": "string",
           "description": "ISO 8601 timestamp of when the event occurred.",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "dynamic": false,
           "allowNull": false,
-          "placeholder": "2024-01-01T00:00:00Z"
-        },
-        {
-          "fieldKey": "context_ip",
-          "label": "IP Address",
-          "type": "string",
-          "description": "The IP address of the user at the time of the event.",
-          "required": false,
-          "multiple": false,
           "dynamic": false,
-          "allowNull": true
+          "default": null,
+          "choices": null,
+          "placeholder": "2024-01-01T00:00:00Z",
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     },
-    {
-      "slug": "identifyUser",
-      "name": "Identify User",
-      "description": "Create or update a user profile with enriched attributes",
+    "identifyUser": {
+      "title": "Identify User",
+      "description": "Create or update a user profile in the Dummy system",
       "platform": "cloud",
+      "defaultSubscription": "type = \"identify\"",
       "hidden": false,
-      "defaultTrigger": "type = \"identify\"",
-      "fields": [
-        {
-          "fieldKey": "user_id",
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "user_id": {
           "label": "User ID",
-          "type": "string",
           "description": "Unique identifier for the user.",
+          "type": "string",
           "required": true,
           "multiple": false,
-          "dynamic": false,
-          "allowNull": false
-        },
-        {
-          "fieldKey": "email",
-          "label": "Email Address",
-          "type": "string",
-          "description": "The user email address.",
-          "required": false,
-          "multiple": false,
-          "dynamic": false,
-          "allowNull": true
-        },
-        {
-          "fieldKey": "traits",
-          "label": "User Traits",
-          "type": "object",
-          "description": "Key-value pairs of user traits to set.",
-          "required": false,
-          "multiple": false,
-          "dynamic": true,
           "allowNull": false,
-          "defaultObjectUI": "keyvalue"
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "anonymous_id",
+        "email": {
+          "label": "Email Address",
+          "description": "The user email address.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": true,
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "traits": {
+          "label": "User Traits",
+          "description": "Key-value pairs of user traits to set.",
+          "type": "object",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": true,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": "keyvalue",
+          "disabledInputMethods": null
+        },
+        "anonymous_id": {
           "label": "Anonymous ID",
-          "type": "string",
           "description": "Anonymous identifier for the user before they are identified.",
-          "required": false,
-          "multiple": false,
-          "dynamic": false,
-          "allowNull": true
-        },
-        {
-          "fieldKey": "created_at",
-          "label": "Created At",
           "type": "string",
-          "description": "ISO 8601 timestamp of when the user was first seen.",
           "required": false,
           "multiple": false,
+          "allowNull": true,
           "dynamic": false,
-          "allowNull": true
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "created_at": {
+          "label": "Created At",
+          "description": "ISO 8601 timestamp of when the user was first seen.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": true,
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     },
-    {
-      "slug": "groupUser",
-      "name": "Group User",
+    "groupUser": {
+      "title": "Group User",
       "description": "Associate a user with a group or organization",
       "platform": "cloud",
+      "defaultSubscription": "type = \"group\"",
       "hidden": false,
-      "defaultTrigger": "type = \"group\"",
-      "fields": [
-        {
-          "fieldKey": "user_id",
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "user_id": {
           "label": "User ID",
-          "type": "string",
           "description": "The user to associate with the group.",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
           "dynamic": false,
-          "allowNull": false
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "group_id",
+        "group_id": {
           "label": "Group ID",
-          "type": "string",
           "description": "The unique identifier for the group.",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
           "dynamic": false,
-          "allowNull": false
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "group_traits",
+        "group_traits": {
           "label": "Group Traits",
-          "type": "object",
           "description": "Traits to associate with the group.",
+          "type": "object",
           "required": false,
           "multiple": false,
-          "dynamic": false,
           "allowNull": true,
-          "defaultObjectUI": "keyvalue"
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": "keyvalue",
+          "disabledInputMethods": null
         }
-      ]
+      }
     },
-    {
-      "slug": "pageView",
-      "name": "Page View",
-      "description": "Track a page view event",
-      "platform": "cloud",
-      "hidden": false,
-      "defaultTrigger": "type = \"page\"",
-      "fields": [
-        {
-          "fieldKey": "user_id",
-          "label": "User ID",
-          "type": "string",
-          "description": "The user who viewed the page.",
-          "required": false,
-          "multiple": false,
-          "dynamic": false,
-          "allowNull": true
-        },
-        {
-          "fieldKey": "page_name",
-          "label": "Page Name",
-          "type": "string",
-          "description": "The name of the page viewed.",
-          "required": true,
-          "multiple": false,
-          "dynamic": false,
-          "allowNull": false
-        },
-        {
-          "fieldKey": "page_url",
-          "label": "Page URL",
-          "type": "string",
-          "description": "The full URL of the page.",
-          "required": false,
-          "multiple": false,
-          "dynamic": false,
-          "allowNull": true
-        },
-        {
-          "fieldKey": "referrer",
-          "label": "Referrer",
-          "type": "string",
-          "description": "The referrer URL.",
-          "required": false,
-          "multiple": false,
-          "dynamic": false,
-          "allowNull": true
-        }
-      ]
-    },
-    {
-      "slug": "screenView",
-      "name": "Screen View",
+    "screenView": {
+      "title": "Screen View",
       "description": "Track a mobile screen view",
       "platform": "cloud",
+      "defaultSubscription": "type = \"screen\"",
       "hidden": false,
-      "defaultTrigger": "type = \"screen\"",
-      "fields": [
-        {
-          "fieldKey": "user_id",
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "user_id": {
           "label": "User ID",
-          "type": "string",
           "description": "The user who viewed the screen.",
+          "type": "string",
           "required": false,
           "multiple": false,
+          "allowNull": true,
           "dynamic": false,
-          "allowNull": true
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "screen_name",
+        "screen_name": {
           "label": "Screen Name",
-          "type": "string",
           "description": "The name of the screen viewed.",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
           "dynamic": false,
-          "allowNull": false
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     }
-  ],
+  },
   "presets": [
     {
-      "partnerAction": "trackEvent",
       "name": "Track Event",
+      "type": "automatic",
+      "partnerAction": "trackEvent",
       "subscribe": "type = \"track\"",
       "mapping": {
         "event_name": {"@path": "$.event"},
         "user_id": {"@path": "$.userId"},
         "properties": {"@path": "$.properties"},
-        "timestamp": {"@path": "$.timestamp"},
-        "context_ip": {"@path": "$.context.ip"}
+        "timestamp": {"@path": "$.timestamp"}
       },
-      "type": "automatic"
+      "eventSlug": null
     },
     {
-      "partnerAction": "pageView",
-      "name": "Page View",
-      "subscribe": "type = \"page\"",
-      "mapping": {
-        "user_id": {"@path": "$.userId"},
-        "page_name": {"@path": "$.name"},
-        "page_url": {"@path": "$.properties.url"},
-        "referrer": {"@path": "$.properties.referrer"}
-      },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "identifyUser",
       "name": "Identify User",
+      "type": "automatic",
+      "partnerAction": "identifyUser",
       "subscribe": "type = \"identify\"",
       "mapping": {
         "user_id": {"@path": "$.userId"},
@@ -312,28 +387,30 @@
         "anonymous_id": {"@path": "$.anonymousId"},
         "created_at": {"@path": "$.traits.createdAt"}
       },
-      "type": "automatic"
+      "eventSlug": null
     },
     {
-      "partnerAction": "screenView",
-      "name": "Screen View",
-      "subscribe": "type = \"screen\"",
-      "mapping": {
-        "user_id": {"@path": "$.userId"},
-        "screen_name": {"@path": "$.name"}
-      },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "groupUser",
       "name": "Group User",
+      "type": "automatic",
+      "partnerAction": "groupUser",
       "subscribe": "type = \"group\"",
       "mapping": {
         "user_id": {"@path": "$.userId"},
         "group_id": {"@path": "$.groupId"},
         "group_traits": {"@path": "$.traits"}
       },
-      "type": "automatic"
+      "eventSlug": null
+    },
+    {
+      "name": "Screen View",
+      "type": "automatic",
+      "partnerAction": "screenView",
+      "subscribe": "type = \"screen\"",
+      "mapping": {
+        "user_id": {"@path": "$.userId"},
+        "screen_name": {"@path": "$.name"}
+      },
+      "eventSlug": null
     }
   ]
 }
