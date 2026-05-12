@@ -4,7 +4,7 @@ import type { Payload } from './generated-types'
 
 const action: ActionDefinition<Settings, Payload> = {
   title: 'Identify User',
-  description: 'Create or update a user profile with enriched attributes',
+  description: 'Create or update a user profile with enriched attributes and segments',
   defaultSubscription: 'type = "identify"',
   fields: {
     user_id: {

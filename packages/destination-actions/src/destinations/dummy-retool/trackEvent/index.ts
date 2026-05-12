@@ -51,6 +51,15 @@ const action: ActionDefinition<Settings, Payload> = {
       default: {
         '@path': '$.context.ip'
       }
+    },
+    context_locale: {
+      label: 'Locale',
+      type: 'string',
+      description: 'The locale/language of the user.',
+      required: false,
+      default: {
+        '@path': '$.context.locale'
+      }
     }
   },
   perform: (_request, { payload }) => {

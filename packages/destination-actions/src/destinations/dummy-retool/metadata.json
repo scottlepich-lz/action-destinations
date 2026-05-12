@@ -141,12 +141,35 @@
           "maximum": null,
           "defaultObjectUI": null,
           "disabledInputMethods": null
+        },
+        "context_locale": {
+          "label": "Locale",
+          "description": "The locale/language of the user.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.locale"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
       }
     },
     "identifyUser": {
       "title": "Identify User",
-      "description": "Create or update a user profile with enriched attributes",
+      "description": "Create or update a user profile with enriched attributes and segments",
       "platform": "cloud",
       "defaultSubscription": "type = \"identify\"",
       "hidden": false,
@@ -536,6 +559,9 @@
         },
         "context_ip": {
           "@path": "$.context.ip"
+        },
+        "context_locale": {
+          "@path": "$.context.locale"
         }
       },
       "eventSlug": null
