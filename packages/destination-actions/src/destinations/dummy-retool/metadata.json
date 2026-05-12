@@ -1,8 +1,7 @@
 {
-  "slug": "dummy-retool",
+  "slug": "actions-dummy-retool",
   "name": "Dummy Retool",
   "mode": "cloud",
-  "description": "A dummy destination for testing the Retool dashboard",
   "authentication": {
     "scheme": "custom",
     "fields": {
@@ -20,7 +19,7 @@
   "actions": {
     "trackEvent": {
       "title": "Track Event",
-      "description": "Send an event to the Dummy API",
+      "description": "Send an event to the Dummy API with enhanced metadata",
       "platform": "cloud",
       "defaultSubscription": "type = \"track\"",
       "hidden": false,
@@ -36,7 +35,9 @@
           "multiple": false,
           "allowNull": false,
           "dynamic": false,
-          "default": null,
+          "default": {
+            "@path": "$.event"
+          },
           "choices": null,
           "placeholder": null,
           "properties": null,
@@ -57,7 +58,9 @@
           "multiple": false,
           "allowNull": false,
           "dynamic": false,
-          "default": null,
+          "default": {
+            "@path": "$.userId"
+          },
           "choices": null,
           "placeholder": null,
           "properties": null,
@@ -76,9 +79,11 @@
           "type": "object",
           "required": false,
           "multiple": false,
-          "allowNull": true,
+          "allowNull": false,
           "dynamic": false,
-          "default": null,
+          "default": {
+            "@path": "$.properties"
+          },
           "choices": null,
           "placeholder": null,
           "properties": null,
@@ -88,7 +93,7 @@
           "hidden": false,
           "minimum": null,
           "maximum": null,
-          "defaultObjectUI": "keyvalue",
+          "defaultObjectUI": null,
           "disabledInputMethods": null
         },
         "timestamp": {
@@ -99,9 +104,34 @@
           "multiple": false,
           "allowNull": false,
           "dynamic": false,
-          "default": null,
+          "default": {
+            "@path": "$.timestamp"
+          },
           "choices": null,
-          "placeholder": "2024-01-01T00:00:00Z",
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "context_ip": {
+          "label": "IP Address",
+          "description": "The IP address of the user at the time of the event.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.ip"
+          },
+          "choices": null,
+          "placeholder": null,
           "properties": null,
           "category": null,
           "depends_on": null,
@@ -116,7 +146,7 @@
     },
     "identifyUser": {
       "title": "Identify User",
-      "description": "Create or update a user profile in the Dummy system",
+      "description": "Create or update a user profile with enriched attributes",
       "platform": "cloud",
       "defaultSubscription": "type = \"identify\"",
       "hidden": false,
@@ -132,7 +162,9 @@
           "multiple": false,
           "allowNull": false,
           "dynamic": false,
-          "default": null,
+          "default": {
+            "@path": "$.userId"
+          },
           "choices": null,
           "placeholder": null,
           "properties": null,
@@ -151,9 +183,11 @@
           "type": "string",
           "required": false,
           "multiple": false,
-          "allowNull": true,
+          "allowNull": false,
           "dynamic": false,
-          "default": null,
+          "default": {
+            "@path": "$.traits.email"
+          },
           "choices": null,
           "placeholder": null,
           "properties": null,
@@ -173,8 +207,10 @@
           "required": false,
           "multiple": false,
           "allowNull": false,
-          "dynamic": true,
-          "default": null,
+          "dynamic": false,
+          "default": {
+            "@path": "$.traits"
+          },
           "choices": null,
           "placeholder": null,
           "properties": null,
@@ -184,7 +220,7 @@
           "hidden": false,
           "minimum": null,
           "maximum": null,
-          "defaultObjectUI": "keyvalue",
+          "defaultObjectUI": null,
           "disabledInputMethods": null
         },
         "anonymous_id": {
@@ -193,9 +229,11 @@
           "type": "string",
           "required": false,
           "multiple": false,
-          "allowNull": true,
+          "allowNull": false,
           "dynamic": false,
-          "default": null,
+          "default": {
+            "@path": "$.anonymousId"
+          },
           "choices": null,
           "placeholder": null,
           "properties": null,
@@ -214,9 +252,11 @@
           "type": "string",
           "required": false,
           "multiple": false,
-          "allowNull": true,
+          "allowNull": false,
           "dynamic": false,
-          "default": null,
+          "default": {
+            "@path": "$.traits.createdAt"
+          },
           "choices": null,
           "placeholder": null,
           "properties": null,
@@ -249,7 +289,9 @@
           "multiple": false,
           "allowNull": false,
           "dynamic": false,
-          "default": null,
+          "default": {
+            "@path": "$.userId"
+          },
           "choices": null,
           "placeholder": null,
           "properties": null,
@@ -270,7 +312,9 @@
           "multiple": false,
           "allowNull": false,
           "dynamic": false,
-          "default": null,
+          "default": {
+            "@path": "$.groupId"
+          },
           "choices": null,
           "placeholder": null,
           "properties": null,
@@ -289,9 +333,11 @@
           "type": "object",
           "required": false,
           "multiple": false,
-          "allowNull": true,
+          "allowNull": false,
           "dynamic": false,
-          "default": null,
+          "default": {
+            "@path": "$.traits"
+          },
           "choices": null,
           "placeholder": null,
           "properties": null,
@@ -301,7 +347,111 @@
           "hidden": false,
           "minimum": null,
           "maximum": null,
-          "defaultObjectUI": "keyvalue",
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        }
+      }
+    },
+    "pageView": {
+      "title": "Page View",
+      "description": "Track a page view event",
+      "platform": "cloud",
+      "defaultSubscription": "type = \"page\"",
+      "hidden": false,
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "user_id": {
+          "label": "User ID",
+          "description": "The user who viewed the page.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.userId"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "page_name": {
+          "label": "Page Name",
+          "description": "The name of the page viewed.",
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.name"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "page_url": {
+          "label": "Page URL",
+          "description": "The full URL of the page.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties.url"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "referrer": {
+          "label": "Referrer",
+          "description": "The referrer URL.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties.referrer"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
           "disabledInputMethods": null
         }
       }
@@ -322,9 +472,11 @@
           "type": "string",
           "required": false,
           "multiple": false,
-          "allowNull": true,
+          "allowNull": false,
           "dynamic": false,
-          "default": null,
+          "default": {
+            "@path": "$.userId"
+          },
           "choices": null,
           "placeholder": null,
           "properties": null,
@@ -345,7 +497,9 @@
           "multiple": false,
           "allowNull": false,
           "dynamic": false,
-          "default": null,
+          "default": {
+            "@path": "$.name"
+          },
           "choices": null,
           "placeholder": null,
           "properties": null,
@@ -368,10 +522,42 @@
       "partnerAction": "trackEvent",
       "subscribe": "type = \"track\"",
       "mapping": {
-        "event_name": {"@path": "$.event"},
-        "user_id": {"@path": "$.userId"},
-        "properties": {"@path": "$.properties"},
-        "timestamp": {"@path": "$.timestamp"}
+        "event_name": {
+          "@path": "$.event"
+        },
+        "user_id": {
+          "@path": "$.userId"
+        },
+        "properties": {
+          "@path": "$.properties"
+        },
+        "timestamp": {
+          "@path": "$.timestamp"
+        },
+        "context_ip": {
+          "@path": "$.context.ip"
+        }
+      },
+      "eventSlug": null
+    },
+    {
+      "name": "Page View",
+      "type": "automatic",
+      "partnerAction": "pageView",
+      "subscribe": "type = \"page\"",
+      "mapping": {
+        "user_id": {
+          "@path": "$.userId"
+        },
+        "page_name": {
+          "@path": "$.name"
+        },
+        "page_url": {
+          "@path": "$.properties.url"
+        },
+        "referrer": {
+          "@path": "$.properties.referrer"
+        }
       },
       "eventSlug": null
     },
@@ -381,23 +567,21 @@
       "partnerAction": "identifyUser",
       "subscribe": "type = \"identify\"",
       "mapping": {
-        "user_id": {"@path": "$.userId"},
-        "email": {"@path": "$.traits.email"},
-        "traits": {"@path": "$.traits"},
-        "anonymous_id": {"@path": "$.anonymousId"},
-        "created_at": {"@path": "$.traits.createdAt"}
-      },
-      "eventSlug": null
-    },
-    {
-      "name": "Group User",
-      "type": "automatic",
-      "partnerAction": "groupUser",
-      "subscribe": "type = \"group\"",
-      "mapping": {
-        "user_id": {"@path": "$.userId"},
-        "group_id": {"@path": "$.groupId"},
-        "group_traits": {"@path": "$.traits"}
+        "user_id": {
+          "@path": "$.userId"
+        },
+        "email": {
+          "@path": "$.traits.email"
+        },
+        "traits": {
+          "@path": "$.traits"
+        },
+        "anonymous_id": {
+          "@path": "$.anonymousId"
+        },
+        "created_at": {
+          "@path": "$.traits.createdAt"
+        }
       },
       "eventSlug": null
     },
@@ -407,8 +591,30 @@
       "partnerAction": "screenView",
       "subscribe": "type = \"screen\"",
       "mapping": {
-        "user_id": {"@path": "$.userId"},
-        "screen_name": {"@path": "$.name"}
+        "user_id": {
+          "@path": "$.userId"
+        },
+        "screen_name": {
+          "@path": "$.name"
+        }
+      },
+      "eventSlug": null
+    },
+    {
+      "name": "Group User",
+      "type": "automatic",
+      "partnerAction": "groupUser",
+      "subscribe": "type = \"group\"",
+      "mapping": {
+        "user_id": {
+          "@path": "$.userId"
+        },
+        "group_id": {
+          "@path": "$.groupId"
+        },
+        "group_traits": {
+          "@path": "$.traits"
+        }
       },
       "eventSlug": null
     }
