@@ -60,6 +60,15 @@ const action: ActionDefinition<Settings, Payload> = {
       default: {
         '@path': '$.context.locale'
       }
+    },
+    revenue: {
+      label: 'Revenue',
+      type: 'number',
+      description: 'Revenue amount associated with the event.',
+      required: false,
+      default: {
+        '@path': '$.properties.revenue'
+      }
     }
   },
   perform: (_request, { payload }) => {

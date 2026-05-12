@@ -12,6 +12,27 @@
         "required": true,
         "choices": null,
         "default": null
+      },
+      "region": {
+        "label": "Region",
+        "description": "The data region for your account.",
+        "type": "string",
+        "required": false,
+        "choices": [
+          {
+            "label": "US",
+            "value": "us"
+          },
+          {
+            "label": "EU",
+            "value": "eu"
+          },
+          {
+            "label": "APAC",
+            "value": "apac"
+          }
+        ],
+        "default": null
       }
     }
   },
@@ -164,12 +185,35 @@
           "maximum": null,
           "defaultObjectUI": null,
           "disabledInputMethods": null
+        },
+        "revenue": {
+          "label": "Revenue",
+          "description": "Revenue amount associated with the event.",
+          "type": "number",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties.revenue"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
       }
     },
     "identifyUser": {
       "title": "Identify User",
-      "description": "Create or update a user profile with enriched attributes and segments",
+      "description": "Create or update a user profile with traits, segments, and computed attributes",
       "platform": "cloud",
       "defaultSubscription": "type = \"identify\"",
       "hidden": false,
@@ -562,6 +606,9 @@
         },
         "context_locale": {
           "@path": "$.context.locale"
+        },
+        "revenue": {
+          "@path": "$.properties.revenue"
         }
       },
       "eventSlug": null

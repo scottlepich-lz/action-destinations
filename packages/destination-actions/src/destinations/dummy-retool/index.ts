@@ -57,6 +57,17 @@ const destination: DestinationDefinition<Settings> = {
         description: 'Your Dummy API key.',
         type: 'password',
         required: true
+      },
+      region: {
+        label: 'Region',
+        description: 'The data region for your account.',
+        type: 'string',
+        required: false,
+        choices: [
+          { label: 'US', value: 'us' },
+          { label: 'EU', value: 'eu' },
+          { label: 'APAC', value: 'apac' }
+        ]
       }
     }
   },
