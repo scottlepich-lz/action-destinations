@@ -1,93 +1,72 @@
 {
+  "slug": "actions-xtremepush",
   "name": "Xtremepush (Actions)",
-  "basicOptions": ["url", "apiKey"],
-  "options": {
-    "url": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Xtremepush integration URL can be found on the Xtremepush integration overview page",
-      "encrypt": false,
-      "hidden": false,
-      "label": "URL",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The url property is required."]],
-      "uIMetadata": null
-    },
-    "apiKey": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Auth token for API can be found on the Xtremepush integration overview page",
-      "encrypt": true,
-      "hidden": false,
-      "label": "API Key",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The apiKey property is required."]],
-      "uIMetadata": null
+  "mode": "cloud",
+  "authentication": {
+    "scheme": "custom",
+    "fields": {
+      "url": {
+        "label": "URL",
+        "description": "Xtremepush integration URL can be found on the Xtremepush integration overview page",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "apiKey": {
+        "label": "API Key",
+        "description": "Auth token for API can be found on the Xtremepush integration overview page",
+        "type": "password",
+        "required": true,
+        "choices": null,
+        "default": null
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "custom",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "identify",
-      "name": "Identify",
+  "audienceConfig": null,
+  "actions": {
+    "identify": {
+      "title": "Identify",
       "description": "Send User Profile Data to XtremePush",
       "platform": "cloud",
+      "defaultSubscription": "type = \"identify\"",
       "hidden": false,
-      "defaultTrigger": "type = \"identify\"",
-      "fields": [
-        {
-          "fieldKey": "type",
-          "type": "string",
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "type": {
           "label": "Event type",
           "description": "The type of the event",
-          "defaultValue": {
-            "@path": "$.type"
-          },
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "type": {
-                "title": "Event type",
-                "description": "The type of the event",
-                "type": "string"
-              }
-            },
-            "required": ["type"]
+          "dynamic": false,
+          "default": {
+            "@path": "$.type"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "identifiers",
-          "type": "object",
+        "identifiers": {
           "label": "Identifiers",
           "description": "The unique identifiers for the user",
-          "defaultValue": {
+          "type": "object",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "userId": {
               "@path": "$.userId"
             },
@@ -101,187 +80,212 @@
               "@path": "$.traits.email"
             }
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "defaultObjectUI": "keyvalue",
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "identifiers": {
-                "title": "Identifiers",
-                "description": "The unique identifiers for the user",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": false,
-                "properties": {
-                  "userId": {
-                    "title": "User ID",
-                    "type": "string"
-                  },
-                  "anonymousId": {
-                    "title": "Anonymous ID",
-                    "type": "string"
-                  },
-                  "phone": {
-                    "title": "Phone",
-                    "type": "string"
-                  },
-                  "email": {
-                    "title": "Email",
-                    "type": "string",
-                    "format": "email"
-                  }
-                },
-                "required": []
-              }
+          "placeholder": null,
+          "properties": {
+            "userId": {
+              "label": "User ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             },
-            "required": []
+            "anonymousId": {
+              "label": "Anonymous ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "phone": {
+              "label": "Phone",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "email": {
+              "label": "Email",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": "keyvalue",
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "traits",
-          "type": "object",
+        "traits": {
           "label": "User Attributes",
           "description": "Attributes assocatiated with the user.",
-          "defaultValue": {
-            "@path": "$.traits"
-          },
+          "type": "object",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "traits": {
-                "title": "User Attributes",
-                "description": "Attributes assocatiated with the user.",
-                "type": "object"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.traits"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "timestamp",
-          "type": "string",
+        "timestamp": {
           "label": "Timestamp",
           "description": "The timestamp of the event.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.timestamp"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "timestamp": {
-                "title": "Timestamp",
-                "description": "The timestamp of the event.",
-                "type": "string"
-              }
-            },
-            "required": ["timestamp"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "messageId",
-          "type": "string",
+        "messageId": {
           "label": "Message ID",
           "description": "The message ID of the event.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.messageId"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "messageId": {
-                "title": "Message ID",
-                "description": "The message ID of the event.",
-                "type": "string"
-              }
-            },
-            "required": ["messageId"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     },
-    {
-      "slug": "track",
-      "name": "Track",
+    "track": {
+      "title": "Track",
       "description": "Send Analytics Events to XtremePush",
       "platform": "cloud",
+      "defaultSubscription": "type = \"track\"",
       "hidden": false,
-      "defaultTrigger": "type = \"track\"",
-      "fields": [
-        {
-          "fieldKey": "type",
-          "type": "string",
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "type": {
           "label": "Event type",
           "description": "The type of the event",
-          "defaultValue": {
-            "@path": "$.type"
-          },
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "type": {
-                "title": "Event type",
-                "description": "The type of the event",
-                "type": "string"
-              }
-            },
-            "required": ["type"]
+          "dynamic": false,
+          "default": {
+            "@path": "$.type"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "identifiers",
-          "type": "object",
+        "identifiers": {
           "label": "Identifiers",
           "description": "The unique identifiers for the user",
-          "defaultValue": {
+          "type": "object",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "userId": {
               "@path": "$.userId"
             },
@@ -295,178 +299,199 @@
               "@path": "$.context.traits.email"
             }
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "defaultObjectUI": "keyvalue",
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "identifiers": {
-                "title": "Identifiers",
-                "description": "The unique identifiers for the user",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": false,
-                "properties": {
-                  "userId": {
-                    "title": "User ID",
-                    "type": "string"
-                  },
-                  "anonymousId": {
-                    "title": "Anonymous ID",
-                    "type": "string"
-                  },
-                  "phone": {
-                    "title": "Phone",
-                    "type": "string"
-                  },
-                  "email": {
-                    "title": "Email",
-                    "type": "string",
-                    "format": "email"
-                  }
-                },
-                "required": []
-              }
+          "placeholder": null,
+          "properties": {
+            "userId": {
+              "label": "User ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             },
-            "required": []
+            "anonymousId": {
+              "label": "Anonymous ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "phone": {
+              "label": "Phone",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "email": {
+              "label": "Email",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": "keyvalue",
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "event",
-          "type": "string",
+        "event": {
           "label": "Event Name",
           "description": "The name of the Segment track() event.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.event"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event": {
-                "title": "Event Name",
-                "description": "The name of the Segment track() event.",
-                "type": "string"
-              }
-            },
-            "required": ["event"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "properties",
-          "type": "object",
+        "properties": {
           "label": "Event Properties",
           "description": "The properties of the Segment track() event.",
-          "defaultValue": {
-            "@path": "$.properties"
-          },
+          "type": "object",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "properties": {
-                "title": "Event Properties",
-                "description": "The properties of the Segment track() event.",
-                "type": "object"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "timestamp",
-          "type": "string",
+        "timestamp": {
           "label": "Timestamp",
           "description": "The timestamp of the event.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.timestamp"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "timestamp": {
-                "title": "Timestamp",
-                "description": "The timestamp of the event.",
-                "type": "string"
-              }
-            },
-            "required": ["timestamp"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "messageId",
-          "type": "string",
+        "messageId": {
           "label": "Message ID",
           "description": "The message ID of the event.",
-          "defaultValue": {
-            "@path": "$.messageId"
-          },
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "messageId": {
-                "title": "Message ID",
-                "description": "The message ID of the event.",
-                "type": "string"
-              }
-            },
-            "required": ["messageId"]
+          "dynamic": false,
+          "default": {
+            "@path": "$.messageId"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     }
-  ],
+  },
   "presets": [
     {
-      "partnerAction": "track",
       "name": "Send Analytics Events",
+      "type": "automatic",
+      "partnerAction": "track",
       "subscribe": "type = \"track\"",
       "mapping": {
         "type": {
@@ -499,11 +524,12 @@
           "@path": "$.messageId"
         }
       },
-      "type": "automatic"
+      "eventSlug": null
     },
     {
-      "partnerAction": "identify",
       "name": "Send User Profile Data",
+      "type": "automatic",
+      "partnerAction": "identify",
       "subscribe": "type = \"identify\"",
       "mapping": {
         "type": {
@@ -533,7 +559,7 @@
           "@path": "$.messageId"
         }
       },
-      "type": "automatic"
+      "eventSlug": null
     }
   ]
 }

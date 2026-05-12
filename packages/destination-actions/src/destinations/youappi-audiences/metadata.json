@@ -1,49 +1,42 @@
 {
+  "slug": "actions-youappi-audience",
   "name": "Youappi Audiences",
+  "mode": "cloud",
   "description": "Sync Segment Engage Audiences to Youappi",
-  "basicOptions": ["api_key"],
-  "options": {
-    "api_key": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Your Youappi API key.",
-      "encrypt": true,
-      "hidden": false,
-      "label": "API Key",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The api_key property is required."]],
-      "uIMetadata": null
+  "authentication": {
+    "scheme": "custom",
+    "fields": {
+      "api_key": {
+        "label": "API Key",
+        "description": "Your Youappi API key.",
+        "type": "password",
+        "required": true,
+        "choices": null,
+        "default": null
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "custom",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "sync",
-      "name": "Sync Audience",
+  "audienceConfig": null,
+  "actions": {
+    "sync": {
+      "title": "Sync Audience",
       "description": "Sync data to Vibe Audience.",
       "platform": "cloud",
+      "defaultSubscription": null,
       "hidden": false,
-      "defaultTrigger": null,
-      "fields": [
-        {
-          "fieldKey": "idfa",
-          "type": "string",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "idfa": {
           "label": "iOS Advertising ID (IDFA)",
-          "description": "User's IDFA",
-          "defaultValue": {
+          "description": "User's IDFA. Required if GAID is not provided.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.traits.idfa"
@@ -56,34 +49,27 @@
               }
             }
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "idfa": {
-                "title": "iOS Advertising ID (IDFA)",
-                "description": "User's IDFA",
-                "type": "string"
-              }
-            },
-            "required": ["idfa"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "gaid",
-          "type": "string",
+        "gaid": {
           "label": "Android Advertising ID (GAID)",
-          "description": "User's GAID",
-          "defaultValue": {
+          "description": "User's GAID. Required if IDFA is not provided.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.traits.gaid"
@@ -96,95 +82,73 @@
               }
             }
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "gaid": {
-                "title": "Android Advertising ID (GAID)",
-                "description": "User's GAID",
-                "type": "string"
-              }
-            },
-            "required": ["gaid"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "audience_name",
-          "type": "string",
+        "audience_name": {
           "label": "Audience Name",
           "description": "The name of the audience to which you want to add users.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.personas.computation_key"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "audience_name": {
-                "title": "Audience Name",
-                "description": "The name of the audience to which you want to add users.",
-                "type": "string"
-              }
-            },
-            "required": ["audience_name"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "audience_id",
-          "type": "string",
+        "audience_id": {
           "label": "Audience ID",
           "description": "The ID of the audience to which you want to add users.",
-          "defaultValue": {
-            "@path": "$.context.personas.computation_id"
-          },
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "readOnly": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "audience_id": {
-                "title": "Audience ID",
-                "description": "The ID of the audience to which you want to add users.",
-                "type": "string"
-              }
-            },
-            "required": ["audience_id"]
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.personas.computation_id"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": true,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "traits_or_props",
-          "type": "object",
+        "traits_or_props": {
           "label": "Traits or properties object",
           "description": "A computed object for track and identify events. This field should not need to be edited.",
-          "defaultValue": {
+          "type": "object",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.properties"
@@ -197,126 +161,92 @@
               }
             }
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "traits_or_props": {
-                "title": "Traits or properties object",
-                "description": "A computed object for track and identify events. This field should not need to be edited.",
-                "type": "object"
-              }
-            },
-            "required": ["traits_or_props"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Enable Batching",
           "description": "Enable batching of requests.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable batching of requests.",
-                "type": "boolean"
-              }
-            },
-            "required": ["enable_batching"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_size",
-          "type": "number",
+        "batch_size": {
           "label": "Batch Size",
           "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-          "defaultValue": 1000,
+          "type": "number",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": 1000,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size": {
-                "title": "Batch Size",
-                "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-                "type": "number"
-              }
-            },
-            "required": ["batch_size"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_keys",
-          "type": "string",
+        "batch_keys": {
           "label": "Batch Keys",
           "description": "The keys to use for batching the events.",
-          "defaultValue": ["audience_id", "audience_name"],
+          "type": "string",
           "required": false,
           "multiple": true,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": [
+            "audience_id",
+            "audience_name"
+          ],
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_keys": {
-                "title": "Batch Keys",
-                "description": "The keys to use for batching the events.",
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     }
-  ],
+  },
   "presets": [
     {
-      "partnerAction": "sync",
       "name": "Sync Engage Audience",
+      "type": "automatic",
+      "partnerAction": "sync",
       "subscribe": "type = \"identify\" or type = \"track\"",
       "mapping": {
         "idfa": {
@@ -366,9 +296,12 @@
         },
         "enable_batching": true,
         "batch_size": 1000,
-        "batch_keys": ["audience_id", "audience_name"]
+        "batch_keys": [
+          "audience_id",
+          "audience_name"
+        ]
       },
-      "type": "automatic"
+      "eventSlug": null
     }
   ]
 }

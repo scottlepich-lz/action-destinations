@@ -1,201 +1,156 @@
 {
+  "slug": "actions-lark",
   "name": "Lark",
+  "mode": "cloud",
   "description": "Send usage events to Lark for billing and metering purposes.",
-  "basicOptions": ["apiKey"],
-  "options": {
-    "apiKey": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Your Lark API key. You can find this in your Lark dashboard.",
-      "encrypt": true,
-      "hidden": false,
-      "label": "API Key",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The apiKey property is required."]],
-      "uIMetadata": null
+  "authentication": {
+    "scheme": "custom",
+    "fields": {
+      "apiKey": {
+        "label": "API Key",
+        "description": "Your Lark API key. You can find this in your Lark dashboard.",
+        "type": "password",
+        "required": true,
+        "choices": null,
+        "default": null
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "custom",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "createUsageEvent",
-      "name": "Create Usage Event",
+  "audienceConfig": null,
+  "actions": {
+    "createUsageEvent": {
+      "title": "Create Usage Event",
       "description": "Send a usage event to Lark for billing and metering purposes.",
       "platform": "cloud",
+      "defaultSubscription": "type = \"track\"",
       "hidden": false,
-      "defaultTrigger": "type = \"track\"",
-      "fields": [
-        {
-          "fieldKey": "event_name",
-          "type": "string",
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "event_name": {
           "label": "Event Name",
           "description": "The name of the event. This is used by pricing metrics to aggregate usage events.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.event"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event_name": {
-                "title": "Event Name",
-                "description": "The name of the event. This is used by pricing metrics to aggregate usage events.",
-                "type": "string"
-              }
-            },
-            "required": ["event_name"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "subject_id",
-          "type": "string",
+        "subject_id": {
           "label": "Subject ID",
           "description": "The ID or external ID of the subject that the usage event is for.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.userId"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "subject_id": {
-                "title": "Subject ID",
-                "description": "The ID or external ID of the subject that the usage event is for.",
-                "type": "string"
-              }
-            },
-            "required": ["subject_id"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "idempotency_key",
-          "type": "string",
+        "idempotency_key": {
           "label": "Idempotency Key",
           "description": "The idempotency key for the usage event. This ensures that the same event is not processed multiple times.",
-          "defaultValue": {
-            "@path": "$.messageId"
-          },
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "idempotency_key": {
-                "title": "Idempotency Key",
-                "description": "The idempotency key for the usage event. This ensures that the same event is not processed multiple times.",
-                "type": "string"
-              }
-            },
-            "required": ["idempotency_key"]
+          "dynamic": false,
+          "default": {
+            "@path": "$.messageId"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "timestamp",
-          "type": "datetime",
+        "timestamp": {
           "label": "Timestamp",
           "description": "The timestamp of the usage event (ISO 8601 format). If not provided, the current timestamp will be used.",
-          "defaultValue": {
+          "type": "datetime",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.timestamp"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "timestamp": {
-                "title": "Timestamp",
-                "description": "The timestamp of the usage event (ISO 8601 format). If not provided, the current timestamp will be used.",
-                "type": ["string", "number"],
-                "format": "date-like"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "data",
-          "type": "object",
+        "data": {
           "label": "Data",
           "description": "The data of the usage event. This should contain any data that is needed to aggregate the usage event.",
-          "defaultValue": {
-            "@path": "$.properties"
-          },
+          "type": "object",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "data": {
-                "title": "Data",
-                "description": "The data of the usage event. This should contain any data that is needed to aggregate the usage event.",
-                "type": "object"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     }
-  ],
+  },
   "presets": [
     {
-      "partnerAction": "createUsageEvent",
       "name": "Send Usage Event to Lark",
+      "type": "automatic",
+      "partnerAction": "createUsageEvent",
       "subscribe": "type = \"track\"",
       "mapping": {
         "event_name": {
@@ -214,7 +169,7 @@
           "@path": "$.properties"
         }
       },
-      "type": "automatic"
+      "eventSlug": null
     }
   ]
 }

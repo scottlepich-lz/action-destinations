@@ -1,49 +1,42 @@
 {
+  "slug": "actions-attentive",
   "name": "Attentive",
+  "mode": "cloud",
   "description": "Send Segment analytics events to Attentive.",
-  "basicOptions": ["apiKey"],
-  "options": {
-    "apiKey": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Your Attentive API Key.",
-      "encrypt": true,
-      "hidden": false,
-      "label": "API Key",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The apiKey property is required."]],
-      "uIMetadata": null
+  "authentication": {
+    "scheme": "custom",
+    "fields": {
+      "apiKey": {
+        "label": "API Key",
+        "description": "Your Attentive API Key.",
+        "type": "password",
+        "required": true,
+        "choices": null,
+        "default": null
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "custom",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "customEvents",
-      "name": "Send Custom Events",
+  "audienceConfig": null,
+  "actions": {
+    "customEvents": {
+      "title": "Send Custom Events",
       "description": "Send custom Segment analytics events to Attentive.",
       "platform": "cloud",
+      "defaultSubscription": "type = \"track\" and event != \"Product Viewed\" and event != \"Product Added\" and event != \"Order Completed\" and event != \"User Subscribed\"",
       "hidden": false,
-      "defaultTrigger": "type = \"track\" and event != \"Product Viewed\" and event != \"Product Added\" and event != \"Order Completed\" and event != \"User Subscribed\"",
-      "fields": [
-        {
-          "fieldKey": "userIdentifiers",
-          "type": "object",
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "userIdentifiers": {
           "label": "User Identifiers",
           "description": "At least one identifier is required. Custom identifiers can be added as additional key:value pairs.",
-          "defaultValue": {
+          "type": "object",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "phone": {
               "@if": {
                 "exists": {
@@ -74,186 +67,195 @@
               "@path": "$.userId"
             }
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "defaultObjectUI": "keyvalue:only",
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": true,
-            "properties": {
-              "userIdentifiers": {
-                "title": "User Identifiers",
-                "description": "At least one identifier is required. Custom identifiers can be added as additional key:value pairs.",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": true,
-                "properties": {
-                  "phone": {
-                    "title": "Phone",
-                    "description": "The user's phone number in E.164 format.",
-                    "type": "string"
-                  },
-                  "email": {
-                    "title": "Email",
-                    "description": "The user's email address.",
-                    "type": "string",
-                    "format": "email"
-                  },
-                  "clientUserId": {
-                    "title": "Client User ID",
-                    "description": "A primary ID for a user. Should be a UUID.",
-                    "type": "string"
-                  }
-                },
-                "required": []
-              }
+          "placeholder": null,
+          "properties": {
+            "phone": {
+              "label": "Phone",
+              "description": "The user's phone number in E.164 format.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             },
-            "required": ["userIdentifiers"]
+            "email": {
+              "label": "Email",
+              "description": "The user's email address.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "clientUserId": {
+              "label": "Client User ID",
+              "description": "A primary ID for a user. Should be a UUID.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": "keyvalue:only",
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "occurredAt",
-          "type": "string",
+        "occurredAt": {
           "label": "Occurred At",
           "description": "Timestamp for the event, ISO 8601 format.",
-          "defaultValue": {
-            "@path": "$.timestamp"
-          },
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "occurredAt": {
-                "title": "Occurred At",
-                "description": "Timestamp for the event, ISO 8601 format.",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.timestamp"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "externalEventId",
-          "type": "string",
+        "externalEventId": {
           "label": "External Event Id",
           "description": "A unique identifier representing this specific event.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.messageId"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "externalEventId": {
-                "title": "External Event Id",
-                "description": "A unique identifier representing this specific event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "type",
-          "type": "string",
+        "type": {
           "label": "Type",
           "description": "The type of event. This name is case sensitive. \"Order shipped\" and \"Order Shipped\" would be considered different event types.",
-          "defaultValue": {
-            "@path": "$.event"
-          },
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "type": {
-                "title": "Type",
-                "description": "The type of event. This name is case sensitive. \"Order shipped\" and \"Order Shipped\" would be considered different event types.",
-                "type": "string"
-              }
-            },
-            "required": ["type"]
+          "dynamic": false,
+          "default": {
+            "@path": "$.event"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "properties",
-          "type": "object",
+        "properties": {
           "label": "Properties",
           "description": "Metadata to associate with the event.",
-          "defaultValue": {
-            "@path": "$.properties"
-          },
+          "type": "object",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "properties": {
-                "title": "Properties",
-                "description": "Metadata to associate with the event.",
-                "type": "object"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     },
-    {
-      "slug": "ecommEvent",
-      "name": "Send Ecommerce Event",
+    "ecommEvent": {
+      "title": "Send Ecommerce Event",
       "description": "Send Segment ecommerce events to Attentive.",
       "platform": "cloud",
+      "defaultSubscription": "event = \"Product Viewed\" or event = \"Product Added\" or event = \"Order Completed\"",
       "hidden": false,
-      "defaultTrigger": "event = \"Product Viewed\" or event = \"Product Added\" or event = \"Order Completed\"",
-      "fields": [
-        {
-          "fieldKey": "userIdentifiers",
-          "type": "object",
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "userIdentifiers": {
           "label": "User Identifiers",
           "description": "At least one identifier is required. Custom identifiers can be added as additional key:value pairs.",
-          "defaultValue": {
+          "type": "object",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "phone": {
               "@if": {
                 "exists": {
@@ -284,87 +286,114 @@
               "@path": "$.userId"
             }
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "defaultObjectUI": "keyvalue:only",
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": true,
-            "properties": {
-              "userIdentifiers": {
-                "title": "User Identifiers",
-                "description": "At least one identifier is required. Custom identifiers can be added as additional key:value pairs.",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": true,
-                "properties": {
-                  "phone": {
-                    "title": "Phone",
-                    "description": "The user's phone number in E.164 format.",
-                    "type": "string"
-                  },
-                  "email": {
-                    "title": "Email",
-                    "description": "The user's email address.",
-                    "type": "string",
-                    "format": "email"
-                  },
-                  "clientUserId": {
-                    "title": "Client User ID",
-                    "description": "A primary ID for a user. Should be a UUID.",
-                    "type": "string"
-                  }
-                },
-                "required": []
-              }
+          "placeholder": null,
+          "properties": {
+            "phone": {
+              "label": "Phone",
+              "description": "The user's phone number in E.164 format.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             },
-            "required": ["userIdentifiers"]
+            "email": {
+              "label": "Email",
+              "description": "The user's email address.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "clientUserId": {
+              "label": "Client User ID",
+              "description": "A primary ID for a user. Should be a UUID.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": "keyvalue:only",
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "occurredAt",
-          "type": "string",
+        "occurredAt": {
           "label": "Occurred At",
           "description": "Timestamp for the event, ISO 8601 format.",
-          "defaultValue": {
-            "@path": "$.timestamp"
-          },
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "occurredAt": {
-                "title": "Occurred At",
-                "description": "Timestamp for the event, ISO 8601 format.",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.timestamp"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "eventType",
-          "type": "string",
+        "eventType": {
           "label": "Event Type",
           "description": "The type of ecommerce event",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": null,
           "choices": [
             {
               "label": "product-view",
@@ -379,32 +408,26 @@
               "value": "purchase"
             }
           ],
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "eventType": {
-                "title": "Event Type",
-                "description": "The type of ecommerce event",
-                "type": "string",
-                "enum": ["product-view", "add-to-cart", "purchase"]
-              }
-            },
-            "required": ["eventType"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "items",
-          "type": "object",
+        "items": {
           "label": "Items",
           "description": "List of items.",
-          "defaultValue": {
+          "type": "object",
+          "required": true,
+          "multiple": true,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@arrayPath": [
               "$.properties.products",
               {
@@ -435,95 +458,208 @@
               }
             ]
           },
-          "required": true,
-          "multiple": true,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "defaultObjectUI": "keyvalue",
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "items": {
-                "title": "Items",
-                "description": "List of items.",
-                "type": "array",
-                "items": {
-                  "$schema": "http://json-schema.org/schema#",
-                  "type": "object",
-                  "additionalProperties": false,
-                  "properties": {
-                    "productId": {
-                      "title": "productId",
-                      "description": "A unique identifier for the product (i.e. \"T-Shirt\").",
-                      "type": "string"
-                    },
-                    "productVariantId": {
-                      "title": "productVariantId",
-                      "description": "A unique identifier for the product variant (i.e. \"Medium Blue T-Shirt\").",
-                      "type": "string"
-                    },
-                    "value": {
-                      "title": "value",
-                      "description": "The price of the product.",
-                      "type": "number"
-                    },
-                    "productImage": {
-                      "title": "productImage",
-                      "description": "A link to the image of the product. The image should not be larger than 500kb. This image will be used when sending MMS text messages.",
-                      "type": "string",
-                      "format": "uri"
-                    },
-                    "productUrl": {
-                      "title": "productUrl",
-                      "description": "The URL for the product.",
-                      "type": "string",
-                      "format": "uri"
-                    },
-                    "name": {
-                      "title": "name",
-                      "description": "The name of the product. This should be in a format that could be used directly in a message.",
-                      "type": "string"
-                    },
-                    "currency": {
-                      "title": "currency",
-                      "description": "Default: \"USD\". The currency used for the price in ISO 4217 format.",
-                      "type": "string"
-                    },
-                    "quantity": {
-                      "title": "quantity",
-                      "description": "The number of products.",
-                      "type": "integer"
-                    }
-                  },
-                  "required": ["productId", "productVariantId", "value"]
-                }
-              }
+          "placeholder": null,
+          "properties": {
+            "productId": {
+              "label": "productId",
+              "description": "A unique identifier for the product (i.e. \"T-Shirt\").",
+              "type": "string",
+              "required": true,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             },
-            "required": ["items"]
+            "productVariantId": {
+              "label": "productVariantId",
+              "description": "A unique identifier for the product variant (i.e. \"Medium Blue T-Shirt\").",
+              "type": "string",
+              "required": true,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "value": {
+              "label": "value",
+              "description": "The price of the product.",
+              "type": "number",
+              "required": true,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "productImage": {
+              "label": "productImage",
+              "description": "A link to the image of the product. The image should not be larger than 500kb. This image will be used when sending MMS text messages.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "productUrl": {
+              "label": "productUrl",
+              "description": "The URL for the product.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "name": {
+              "label": "name",
+              "description": "The name of the product. This should be in a format that could be used directly in a message.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "currency": {
+              "label": "currency",
+              "description": "Default: \"USD\". The currency used for the price in ISO 4217 format.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "quantity": {
+              "label": "quantity",
+              "description": "The number of products.",
+              "type": "integer",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": "keyvalue",
+          "disabledInputMethods": null
         }
-      ]
+      }
     },
-    {
-      "slug": "subscribeUser",
-      "name": "Subscribe User to Attentive",
-      "description": "Send a subscription request to Attentive.",
+    "upsertUserAttributes": {
+      "title": "Upsert Custom Attributes",
+      "description": "Upserts custom attributes on a user profile in Attentive.",
       "platform": "cloud",
+      "defaultSubscription": "type = \"identify\"",
       "hidden": false,
-      "defaultTrigger": "type = \"track\" and event = \"User Subscibed\"",
-      "fields": [
-        {
-          "fieldKey": "userIdentifiers",
-          "type": "object",
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "userIdentifiers": {
           "label": "User Identifiers",
           "description": "At least one identifier is required. Custom identifiers can be added as additional key:value pairs.",
-          "defaultValue": {
+          "type": "object",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "phone": {
               "@if": {
                 "exists": {
@@ -554,118 +690,287 @@
               "@path": "$.userId"
             }
           },
+          "choices": null,
+          "placeholder": null,
+          "properties": {
+            "phone": {
+              "label": "Phone",
+              "description": "The user's phone number in E.164 format.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "email": {
+              "label": "Email",
+              "description": "The user's email address.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "clientUserId": {
+              "label": "Client User ID",
+              "description": "A primary ID for a user. Should be a UUID.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
+          },
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": "keyvalue:only",
+          "disabledInputMethods": null
+        },
+        "properties": {
+          "label": "Properties",
+          "description": "Metadata to associate with the event.",
+          "type": "object",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "defaultObjectUI": "keyvalue:only",
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": true,
-            "properties": {
-              "userIdentifiers": {
-                "title": "User Identifiers",
-                "description": "At least one identifier is required. Custom identifiers can be added as additional key:value pairs.",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": true,
-                "properties": {
-                  "phone": {
-                    "title": "Phone",
-                    "description": "The user's phone number in E.164 format.",
-                    "type": "string"
-                  },
-                  "email": {
-                    "title": "Email",
-                    "description": "The user's email address.",
-                    "type": "string",
-                    "format": "email"
-                  },
-                  "clientUserId": {
-                    "title": "Client User ID",
-                    "description": "A primary ID for a user. Should be a UUID.",
-                    "type": "string"
-                  }
+          "dynamic": false,
+          "default": {
+            "@path": "$.traits"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        }
+      }
+    },
+    "subscribeUser": {
+      "title": "Subscribe User to Attentive",
+      "description": "Send a subscription request to Attentive.",
+      "platform": "cloud",
+      "defaultSubscription": "type = \"track\" and event = \"User Subscibed\"",
+      "hidden": false,
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "userIdentifiers": {
+          "label": "User Identifiers",
+          "description": "At least one identifier is required. Custom identifiers can be added as additional key:value pairs.",
+          "type": "object",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "phone": {
+              "@if": {
+                "exists": {
+                  "@path": "$.context.traits.phone"
                 },
-                "required": []
+                "then": {
+                  "@path": "$.context.traits.phone"
+                },
+                "else": {
+                  "@path": "$.properties.phone"
+                }
               }
             },
-            "required": ["userIdentifiers"]
+            "email": {
+              "@if": {
+                "exists": {
+                  "@path": "$.context.traits.email"
+                },
+                "then": {
+                  "@path": "$.context.traits.email"
+                },
+                "else": {
+                  "@path": "$.properties.email"
+                }
+              }
+            },
+            "clientUserId": {
+              "@path": "$.userId"
+            }
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": {
+            "phone": {
+              "label": "Phone",
+              "description": "The user's phone number in E.164 format.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "email": {
+              "label": "Email",
+              "description": "The user's email address.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "clientUserId": {
+              "label": "Client User ID",
+              "description": "A primary ID for a user. Should be a UUID.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
+          },
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": "keyvalue:only",
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "occurredAt",
-          "type": "string",
+        "occurredAt": {
           "label": "Occurred At",
           "description": "Timestamp for the event, ISO 8601 format.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.timestamp"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "occurredAt": {
-                "title": "Occurred At",
-                "description": "Timestamp for the event, ISO 8601 format.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "externalEventId",
-          "type": "string",
+        "externalEventId": {
           "label": "External Event Id",
           "description": "A unique identifier representing this specific event.",
-          "defaultValue": {
-            "@path": "$.messageId"
-          },
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "externalEventId": {
-                "title": "External Event Id",
-                "description": "A unique identifier representing this specific event.",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.messageId"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "subscriptionType",
-          "type": "string",
+        "subscriptionType": {
           "label": "Subscription Type",
           "description": "Type of subscription",
-          "defaultValue": "TRANSACTIONAL",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": "TRANSACTIONAL",
           "choices": [
             {
               "label": "MARKETING",
@@ -676,238 +981,254 @@
               "value": "TRANSACTIONAL"
             }
           ],
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "subscriptionType": {
-                "title": "Subscription Type",
-                "description": "Type of subscription",
-                "type": "string",
-                "enum": ["MARKETING", "TRANSACTIONAL"]
-              }
-            },
-            "required": ["subscriptionType"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "locale",
-          "type": "string",
+        "locale": {
           "label": "Locale",
           "description": "User locale. e.g. \"en-US\". Either Locale or Signup Source ID is required.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.locale"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "locale": {
-                "title": "Locale",
-                "description": "User locale. e.g. \"en-US\". Either Locale or Signup Source ID is required.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "signUpSourceId",
-          "type": "string",
+        "signUpSourceId": {
           "label": "Signup Source ID",
           "description": "A unique identifier for the sign up source. Talk to your Attentive represenative. Either Locale or Signup Source ID is required.",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "signUpSourceId": {
-                "title": "Signup Source ID",
-                "description": "A unique identifier for the sign up source. Talk to your Attentive represenative. Either Locale or Signup Source ID is required.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "singleOptIn",
-          "type": "boolean",
+        "singleOptIn": {
           "label": "Single Opt-In",
           "description": "Whether to use single opt-in for the subscription.",
-          "defaultValue": false,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "singleOptIn": {
-                "title": "Single Opt-In",
-                "description": "Whether to use single opt-in for the subscription.",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": false,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
-    },
-    {
-      "slug": "upsertUserAttributes",
-      "name": "Upsert Custom Attributes",
-      "description": "Upserts custom attributes on a user profile in Attentive.",
-      "platform": "cloud",
-      "hidden": false,
-      "defaultTrigger": "type = \"identify\"",
-      "fields": [
-        {
-          "fieldKey": "userIdentifiers",
-          "type": "object",
-          "label": "User Identifiers",
-          "description": "At least one identifier is required. Custom identifiers can be added as additional key:value pairs.",
-          "defaultValue": {
-            "phone": {
-              "@if": {
-                "exists": {
-                  "@path": "$.context.traits.phone"
-                },
-                "then": {
-                  "@path": "$.context.traits.phone"
-                },
-                "else": {
-                  "@path": "$.properties.phone"
-                }
-              }
-            },
-            "email": {
-              "@if": {
-                "exists": {
-                  "@path": "$.context.traits.email"
-                },
-                "then": {
-                  "@path": "$.context.traits.email"
-                },
-                "else": {
-                  "@path": "$.properties.email"
-                }
-              }
-            },
-            "clientUserId": {
-              "@path": "$.userId"
-            }
-          },
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "defaultObjectUI": "keyvalue:only",
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": true,
-            "properties": {
-              "userIdentifiers": {
-                "title": "User Identifiers",
-                "description": "At least one identifier is required. Custom identifiers can be added as additional key:value pairs.",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": true,
-                "properties": {
-                  "phone": {
-                    "title": "Phone",
-                    "description": "The user's phone number in E.164 format.",
-                    "type": "string"
-                  },
-                  "email": {
-                    "title": "Email",
-                    "description": "The user's email address.",
-                    "type": "string",
-                    "format": "email"
-                  },
-                  "clientUserId": {
-                    "title": "Client User ID",
-                    "description": "A primary ID for a user. Should be a UUID.",
-                    "type": "string"
-                  }
-                },
-                "required": []
-              }
-            },
-            "required": ["userIdentifiers"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "properties",
-          "type": "object",
-          "label": "Properties",
-          "description": "Metadata to associate with the event.",
-          "defaultValue": {
-            "@path": "$.traits"
-          },
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "properties": {
-                "title": "Properties",
-                "description": "Metadata to associate with the event.",
-                "type": "object"
-              }
-            },
-            "required": ["properties"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        }
-      ]
+      }
     }
-  ],
+  },
   "presets": [
     {
+      "name": "Subscribe User",
+      "type": "automatic",
+      "partnerAction": "subscribeUser",
+      "subscribe": "type = \"track\" and event = \"User Subscribed\"",
+      "mapping": {
+        "userIdentifiers": {
+          "phone": {
+            "@if": {
+              "exists": {
+                "@path": "$.context.traits.phone"
+              },
+              "then": {
+                "@path": "$.context.traits.phone"
+              },
+              "else": {
+                "@path": "$.properties.phone"
+              }
+            }
+          },
+          "email": {
+            "@if": {
+              "exists": {
+                "@path": "$.context.traits.email"
+              },
+              "then": {
+                "@path": "$.context.traits.email"
+              },
+              "else": {
+                "@path": "$.properties.email"
+              }
+            }
+          },
+          "clientUserId": {
+            "@path": "$.userId"
+          }
+        },
+        "occurredAt": {
+          "@path": "$.timestamp"
+        },
+        "externalEventId": {
+          "@path": "$.messageId"
+        },
+        "subscriptionType": "TRANSACTIONAL",
+        "locale": {
+          "@path": "$.context.locale"
+        },
+        "singleOptIn": false
+      },
+      "eventSlug": null
+    },
+    {
+      "name": "Upsert User Attributes",
+      "type": "automatic",
+      "partnerAction": "upsertUserAttributes",
+      "subscribe": "type = \"identify\"",
+      "mapping": {
+        "userIdentifiers": {
+          "phone": {
+            "@if": {
+              "exists": {
+                "@path": "$.context.traits.phone"
+              },
+              "then": {
+                "@path": "$.context.traits.phone"
+              },
+              "else": {
+                "@path": "$.properties.phone"
+              }
+            }
+          },
+          "email": {
+            "@if": {
+              "exists": {
+                "@path": "$.context.traits.email"
+              },
+              "then": {
+                "@path": "$.context.traits.email"
+              },
+              "else": {
+                "@path": "$.properties.email"
+              }
+            }
+          },
+          "clientUserId": {
+            "@path": "$.userId"
+          }
+        },
+        "properties": {
+          "@path": "$.traits"
+        }
+      },
+      "eventSlug": null
+    },
+    {
+      "name": "View Item",
+      "type": "automatic",
       "partnerAction": "ecommEvent",
+      "subscribe": "event = \"Product Viewed\"",
+      "mapping": {
+        "userIdentifiers": {
+          "phone": {
+            "@if": {
+              "exists": {
+                "@path": "$.context.traits.phone"
+              },
+              "then": {
+                "@path": "$.context.traits.phone"
+              },
+              "else": {
+                "@path": "$.properties.phone"
+              }
+            }
+          },
+          "email": {
+            "@if": {
+              "exists": {
+                "@path": "$.context.traits.email"
+              },
+              "then": {
+                "@path": "$.context.traits.email"
+              },
+              "else": {
+                "@path": "$.properties.email"
+              }
+            }
+          },
+          "clientUserId": {
+            "@path": "$.userId"
+          }
+        },
+        "occurredAt": {
+          "@path": "$.timestamp"
+        },
+        "items": {
+          "productId": {
+            "@path": "$.properties.product_id"
+          },
+          "productVariantId": {
+            "@path": "$.properties.variant"
+          },
+          "value": {
+            "@path": "$.properties.price"
+          },
+          "productImage": {
+            "@path": "$.properties.image_url"
+          },
+          "productUrl": {
+            "@path": "$.properties.url"
+          },
+          "name": {
+            "@path": "$.properties.name"
+          },
+          "currency": {
+            "@path": "$.properties.currency"
+          },
+          "quantity": {
+            "@path": "$.properties.quantity"
+          }
+        },
+        "eventType": "view-item"
+      },
+      "eventSlug": null
+    },
+    {
       "name": "Add to Cart",
+      "type": "automatic",
+      "partnerAction": "ecommEvent",
       "subscribe": "event = \"Product Added\"",
       "mapping": {
         "userIdentifiers": {
@@ -972,11 +1293,12 @@
         },
         "eventType": "add-to-cart"
       },
-      "type": "automatic"
+      "eventSlug": null
     },
     {
-      "partnerAction": "ecommEvent",
       "name": "Purchase",
+      "type": "automatic",
+      "partnerAction": "ecommEvent",
       "subscribe": "event = \"Order Completed\"",
       "mapping": {
         "userIdentifiers": {
@@ -1046,168 +1368,7 @@
         },
         "eventType": "purchase"
       },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "subscribeUser",
-      "name": "Subscribe User",
-      "subscribe": "type = \"track\" and event = \"User Subscribed\"",
-      "mapping": {
-        "userIdentifiers": {
-          "phone": {
-            "@if": {
-              "exists": {
-                "@path": "$.context.traits.phone"
-              },
-              "then": {
-                "@path": "$.context.traits.phone"
-              },
-              "else": {
-                "@path": "$.properties.phone"
-              }
-            }
-          },
-          "email": {
-            "@if": {
-              "exists": {
-                "@path": "$.context.traits.email"
-              },
-              "then": {
-                "@path": "$.context.traits.email"
-              },
-              "else": {
-                "@path": "$.properties.email"
-              }
-            }
-          },
-          "clientUserId": {
-            "@path": "$.userId"
-          }
-        },
-        "occurredAt": {
-          "@path": "$.timestamp"
-        },
-        "externalEventId": {
-          "@path": "$.messageId"
-        },
-        "subscriptionType": "TRANSACTIONAL",
-        "locale": {
-          "@path": "$.context.locale"
-        },
-        "singleOptIn": false
-      },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "upsertUserAttributes",
-      "name": "Upsert User Attributes",
-      "subscribe": "type = \"identify\"",
-      "mapping": {
-        "userIdentifiers": {
-          "phone": {
-            "@if": {
-              "exists": {
-                "@path": "$.context.traits.phone"
-              },
-              "then": {
-                "@path": "$.context.traits.phone"
-              },
-              "else": {
-                "@path": "$.properties.phone"
-              }
-            }
-          },
-          "email": {
-            "@if": {
-              "exists": {
-                "@path": "$.context.traits.email"
-              },
-              "then": {
-                "@path": "$.context.traits.email"
-              },
-              "else": {
-                "@path": "$.properties.email"
-              }
-            }
-          },
-          "clientUserId": {
-            "@path": "$.userId"
-          }
-        },
-        "properties": {
-          "@path": "$.traits"
-        }
-      },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "ecommEvent",
-      "name": "View Item",
-      "subscribe": "event = \"Product Viewed\"",
-      "mapping": {
-        "userIdentifiers": {
-          "phone": {
-            "@if": {
-              "exists": {
-                "@path": "$.context.traits.phone"
-              },
-              "then": {
-                "@path": "$.context.traits.phone"
-              },
-              "else": {
-                "@path": "$.properties.phone"
-              }
-            }
-          },
-          "email": {
-            "@if": {
-              "exists": {
-                "@path": "$.context.traits.email"
-              },
-              "then": {
-                "@path": "$.context.traits.email"
-              },
-              "else": {
-                "@path": "$.properties.email"
-              }
-            }
-          },
-          "clientUserId": {
-            "@path": "$.userId"
-          }
-        },
-        "occurredAt": {
-          "@path": "$.timestamp"
-        },
-        "items": {
-          "productId": {
-            "@path": "$.properties.product_id"
-          },
-          "productVariantId": {
-            "@path": "$.properties.variant"
-          },
-          "value": {
-            "@path": "$.properties.price"
-          },
-          "productImage": {
-            "@path": "$.properties.image_url"
-          },
-          "productUrl": {
-            "@path": "$.properties.url"
-          },
-          "name": {
-            "@path": "$.properties.name"
-          },
-          "currency": {
-            "@path": "$.properties.currency"
-          },
-          "quantity": {
-            "@path": "$.properties.quantity"
-          }
-        },
-        "eventType": "view-item"
-      },
-      "type": "automatic"
+      "eventSlug": null
     }
   ]
 }

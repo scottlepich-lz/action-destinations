@@ -1,1118 +1,148 @@
 {
+  "slug": "actions-saleswings",
   "name": "Saleswings (Actions)",
-  "basicOptions": ["apiKey", "environment"],
-  "options": {
-    "apiKey": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Segment.io API key for your SalesWings project.",
-      "encrypt": true,
-      "hidden": false,
-      "label": "API Key",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The apiKey property is required."]],
-      "uIMetadata": null
-    },
-    "environment": {
-      "tags": ["authentication:test"],
-      "default": "helium",
-      "description": "SalesWings environment this destination is connected with.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Environment",
-      "private": true,
-      "scope": "event_destination",
-      "type": "select",
-      "options": [
-        {
-          "value": "helium",
-          "label": "Helium (live environment)",
-          "text": "Helium (live environment)"
-        },
-        {
-          "value": "ozone",
-          "label": "Ozone (test environment)",
-          "text": "Ozone (test environment)"
-        }
-      ],
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The environment property is required."]],
-      "uIMetadata": null
+  "mode": "cloud",
+  "authentication": {
+    "scheme": "custom",
+    "fields": {
+      "apiKey": {
+        "label": "API Key",
+        "description": "Segment.io API key for your SalesWings project.",
+        "type": "password",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "environment": {
+        "label": "Environment",
+        "description": "SalesWings environment this destination is connected with.",
+        "type": "string",
+        "required": true,
+        "choices": [
+          {
+            "value": "helium",
+            "label": "Helium (live environment)"
+          },
+          {
+            "value": "ozone",
+            "label": "Ozone (test environment)"
+          }
+        ],
+        "default": "helium"
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "custom",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "submitIdentifyEvent",
-      "name": "Submit Identify Event",
-      "description": "Send your Segment Identify events to SalesWings to use them for tagging, scoring and prioritising your leads.",
-      "platform": "cloud",
-      "hidden": false,
-      "defaultTrigger": "type = \"identify\"",
-      "fields": [
-        {
-          "fieldKey": "kind",
-          "type": "string",
-          "label": "Custom Event Kind",
-          "description": "Type of the SalesWings custom event (a custom event is visualized in SalesWings cockpit and SalesForce Lead Intent View as \"[[Kind]] Data\").",
-          "defaultValue": "Identify",
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "kind": {
-                "title": "Custom Event Kind",
-                "description": "Type of the SalesWings custom event (a custom event is visualized in SalesWings cockpit and SalesForce Lead Intent View as \"[[Kind]] Data\").",
-                "type": "string"
-              }
-            },
-            "required": ["kind"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "data",
-          "type": "string",
-          "label": "Custom Event Data",
-          "description": "String description of the SalesWings custom event payload (a custom event is visualized in SalesWings cockpit and SalesForce Lead Intent View as \"[[Kind]] Data\").",
-          "defaultValue": {
-            "@path": "$.traits.email"
-          },
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "data": {
-                "title": "Custom Event Data",
-                "description": "String description of the SalesWings custom event payload (a custom event is visualized in SalesWings cockpit and SalesForce Lead Intent View as \"[[Kind]] Data\").",
-                "type": "string"
-              }
-            },
-            "required": ["data"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "userID",
-          "type": "string",
-          "label": "Segment User ID",
-          "description": "Permanent identifier of a Segment user the event is attributed to.",
-          "defaultValue": {
-            "@path": "$.userId"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": true,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "userID": {
-                "title": "Segment User ID",
-                "description": "Permanent identifier of a Segment user the event is attributed to.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "anonymousID",
-          "type": "string",
-          "label": "Segment Anonymous User ID",
-          "description": "A pseudo-unique substitute for a Segment user ID the event is attributed to.",
-          "defaultValue": {
-            "@path": "$.anonymousId"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "anonymousID": {
-                "title": "Segment Anonymous User ID",
-                "description": "A pseudo-unique substitute for a Segment user ID the event is attributed to.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "email",
-          "type": "string",
-          "label": "Email",
-          "description": "Identified email of the Segment User.",
-          "defaultValue": {
-            "@if": {
-              "exists": {
-                "@path": "$.traits.email"
-              },
-              "then": {
-                "@path": "$.traits.email"
-              },
-              "else": {
-                "@path": "$.properties.email"
-              }
-            }
-          },
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "email": {
-                "title": "Email",
-                "description": "Identified email of the Segment User.",
-                "type": "string"
-              }
-            },
-            "required": ["email"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "url",
-          "type": "string",
-          "label": "URL",
-          "description": "URL associated with the event.",
-          "defaultValue": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.url"
-              },
-              "then": {
-                "@path": "$.properties.url"
-              },
-              "else": {
-                "@path": "$.context.page.url"
-              }
-            }
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "url": {
-                "title": "URL",
-                "description": "URL associated with the event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "referrerUrl",
-          "type": "string",
-          "label": "Referrer URL",
-          "description": "Referrer URL associated with the event.",
-          "defaultValue": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.referrer"
-              },
-              "then": {
-                "@path": "$.properties.referrer"
-              },
-              "else": {
-                "@path": "$.context.page.referrer"
-              }
-            }
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "referrerUrl": {
-                "title": "Referrer URL",
-                "description": "Referrer URL associated with the event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "userAgent",
-          "type": "string",
-          "label": "User Agent",
-          "description": "User Agent associated with the event.",
-          "defaultValue": {
-            "@path": "$.context.userAgent"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "userAgent": {
-                "title": "User Agent",
-                "description": "User Agent associated with the event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "timestamp",
-          "type": "datetime",
-          "label": "Event Timestamp",
-          "description": "When the event was sent.",
-          "defaultValue": {
-            "@path": "$.timestamp"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "timestamp": {
-                "title": "Event Timestamp",
-                "description": "When the event was sent.",
-                "type": ["string", "number"],
-                "format": "date-like"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "values",
-          "type": "object",
-          "label": "Custom Attribute Values",
-          "description": "Custom attribute values associated with the SalesWings custom event.",
-          "defaultValue": {
-            "@path": "$.traits"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "values": {
-                "title": "Custom Attribute Values",
-                "description": "Custom attribute values associated with the SalesWings custom event.",
-                "type": "object"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
-          "label": "Enable Batching?",
-          "description": "When enabled, Segment will send events in batches.",
-          "defaultValue": false,
-          "required": false,
-          "multiple": false,
-          "dynamic": false,
-          "allowNull": false,
-          "choices": null
-        }
-      ]
-    },
-    {
-      "slug": "submitPageEvent",
-      "name": "Submit Page Event",
-      "description": "Send your Segment Page events to SalesWings to use them for tagging, scoring and prioritising your leads.",
-      "platform": "cloud",
-      "hidden": false,
-      "defaultTrigger": "type = \"page\"",
-      "fields": [
-        {
-          "fieldKey": "userID",
-          "type": "string",
-          "label": "Segment User ID",
-          "description": "Permanent identifier of a Segment user the event is attributed to.",
-          "defaultValue": {
-            "@path": "$.userId"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": true,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "userID": {
-                "title": "Segment User ID",
-                "description": "Permanent identifier of a Segment user the event is attributed to.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "anonymousID",
-          "type": "string",
-          "label": "Segment Anonymous User ID",
-          "description": "A pseudo-unique substitute for a Segment user ID the event is attributed to.",
-          "defaultValue": {
-            "@path": "$.anonymousId"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "anonymousID": {
-                "title": "Segment Anonymous User ID",
-                "description": "A pseudo-unique substitute for a Segment user ID the event is attributed to.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "url",
-          "type": "string",
-          "label": "URL",
-          "description": "URL associated with the event.",
-          "defaultValue": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.url"
-              },
-              "then": {
-                "@path": "$.properties.url"
-              },
-              "else": {
-                "@path": "$.context.page.url"
-              }
-            }
-          },
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "url": {
-                "title": "URL",
-                "description": "URL associated with the event.",
-                "type": "string"
-              }
-            },
-            "required": ["url"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "referrerUrl",
-          "type": "string",
-          "label": "Referrer URL",
-          "description": "Referrer URL associated with the event.",
-          "defaultValue": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.referrer"
-              },
-              "then": {
-                "@path": "$.properties.referrer"
-              },
-              "else": {
-                "@path": "$.context.page.referrer"
-              }
-            }
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "referrerUrl": {
-                "title": "Referrer URL",
-                "description": "Referrer URL associated with the event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "userAgent",
-          "type": "string",
-          "label": "User Agent",
-          "description": "User Agent associated with the event.",
-          "defaultValue": {
-            "@path": "$.context.userAgent"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "userAgent": {
-                "title": "User Agent",
-                "description": "User Agent associated with the event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "timestamp",
-          "type": "datetime",
-          "label": "Event Timestamp",
-          "description": "When the event was sent.",
-          "defaultValue": {
-            "@path": "$.timestamp"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "timestamp": {
-                "title": "Event Timestamp",
-                "description": "When the event was sent.",
-                "type": ["string", "number"],
-                "format": "date-like"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
-          "label": "Enable Batching?",
-          "description": "When enabled, Segment will send events in batches.",
-          "defaultValue": false,
-          "required": false,
-          "multiple": false,
-          "dynamic": false,
-          "allowNull": false,
-          "choices": null
-        }
-      ]
-    },
-    {
-      "slug": "submitScreenEvent",
-      "name": "Submit Screen Event",
-      "description": "Send your Segment Screen events to SalesWings to use them for tagging, scoring and prioritising your leads.",
-      "platform": "cloud",
-      "hidden": false,
-      "defaultTrigger": "type = \"screen\"",
-      "fields": [
-        {
-          "fieldKey": "kind",
-          "type": "string",
-          "label": "Custom Event Kind",
-          "description": "Type of the SalesWings custom event (a custom event is visualized in SalesWings cockpit and SalesForce Lead Intent View as \"[[Kind]] Data\").",
-          "defaultValue": "Screen",
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "kind": {
-                "title": "Custom Event Kind",
-                "description": "Type of the SalesWings custom event (a custom event is visualized in SalesWings cockpit and SalesForce Lead Intent View as \"[[Kind]] Data\").",
-                "type": "string"
-              }
-            },
-            "required": ["kind"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "data",
-          "type": "string",
-          "label": "Custom Event Data",
-          "description": "String description of the SalesWings custom event payload (a custom event is visualized in SalesWings cockpit and SalesForce Lead Intent View as \"[[Kind]] Data\").",
-          "defaultValue": {
-            "@path": "$.name"
-          },
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "data": {
-                "title": "Custom Event Data",
-                "description": "String description of the SalesWings custom event payload (a custom event is visualized in SalesWings cockpit and SalesForce Lead Intent View as \"[[Kind]] Data\").",
-                "type": "string"
-              }
-            },
-            "required": ["data"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "userID",
-          "type": "string",
-          "label": "Segment User ID",
-          "description": "Permanent identifier of a Segment user the event is attributed to.",
-          "defaultValue": {
-            "@path": "$.userId"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": true,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "userID": {
-                "title": "Segment User ID",
-                "description": "Permanent identifier of a Segment user the event is attributed to.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "anonymousID",
-          "type": "string",
-          "label": "Segment Anonymous User ID",
-          "description": "A pseudo-unique substitute for a Segment user ID the event is attributed to.",
-          "defaultValue": {
-            "@path": "$.anonymousId"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "anonymousID": {
-                "title": "Segment Anonymous User ID",
-                "description": "A pseudo-unique substitute for a Segment user ID the event is attributed to.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "email",
-          "type": "string",
-          "label": "Email",
-          "description": "Identified email of the Segment User.",
-          "defaultValue": {
-            "@if": {
-              "exists": {
-                "@path": "$.traits.email"
-              },
-              "then": {
-                "@path": "$.traits.email"
-              },
-              "else": {
-                "@path": "$.properties.email"
-              }
-            }
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "email": {
-                "title": "Email",
-                "description": "Identified email of the Segment User.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "url",
-          "type": "string",
-          "label": "URL",
-          "description": "URL associated with the event.",
-          "defaultValue": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.url"
-              },
-              "then": {
-                "@path": "$.properties.url"
-              },
-              "else": {
-                "@path": "$.context.page.url"
-              }
-            }
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "url": {
-                "title": "URL",
-                "description": "URL associated with the event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "referrerUrl",
-          "type": "string",
-          "label": "Referrer URL",
-          "description": "Referrer URL associated with the event.",
-          "defaultValue": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.referrer"
-              },
-              "then": {
-                "@path": "$.properties.referrer"
-              },
-              "else": {
-                "@path": "$.context.page.referrer"
-              }
-            }
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "referrerUrl": {
-                "title": "Referrer URL",
-                "description": "Referrer URL associated with the event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "userAgent",
-          "type": "string",
-          "label": "User Agent",
-          "description": "User Agent associated with the event.",
-          "defaultValue": {
-            "@path": "$.context.userAgent"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "userAgent": {
-                "title": "User Agent",
-                "description": "User Agent associated with the event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "timestamp",
-          "type": "datetime",
-          "label": "Event Timestamp",
-          "description": "When the event was sent.",
-          "defaultValue": {
-            "@path": "$.timestamp"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "timestamp": {
-                "title": "Event Timestamp",
-                "description": "When the event was sent.",
-                "type": ["string", "number"],
-                "format": "date-like"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "values",
-          "type": "object",
-          "label": "Custom Attribute Values",
-          "description": "Custom attribute values associated with the SalesWings custom event.",
-          "defaultValue": {
-            "@path": "$.properties"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "values": {
-                "title": "Custom Attribute Values",
-                "description": "Custom attribute values associated with the SalesWings custom event.",
-                "type": "object"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
-          "label": "Enable Batching?",
-          "description": "When enabled, Segment will send events in batches.",
-          "defaultValue": false,
-          "required": false,
-          "multiple": false,
-          "dynamic": false,
-          "allowNull": false,
-          "choices": null
-        }
-      ]
-    },
-    {
-      "slug": "submitTrackEvent",
-      "name": "Submit Track Event",
+  "audienceConfig": null,
+  "actions": {
+    "submitTrackEvent": {
+      "title": "Submit Track Event",
       "description": "Send your Segment Track events to SalesWings to use them for tagging, scoring and prioritising your leads.",
       "platform": "cloud",
+      "defaultSubscription": "type = \"track\"",
       "hidden": false,
-      "defaultTrigger": "type = \"track\"",
-      "fields": [
-        {
-          "fieldKey": "kind",
-          "type": "string",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "kind": {
           "label": "Custom Event Kind",
           "description": "Type of the SalesWings custom event (a custom event is visualized in SalesWings cockpit and SalesForce Lead Intent View as \"[[Kind]] Data\").",
-          "defaultValue": "Track",
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "kind": {
-                "title": "Custom Event Kind",
-                "description": "Type of the SalesWings custom event (a custom event is visualized in SalesWings cockpit and SalesForce Lead Intent View as \"[[Kind]] Data\").",
-                "type": "string"
-              }
-            },
-            "required": ["kind"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": "Track",
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "data",
-          "type": "string",
+        "data": {
           "label": "Custom Event Data",
           "description": "String description of the SalesWings custom event payload (a custom event is visualized in SalesWings cockpit and SalesForce Lead Intent View as \"[[Kind]] Data\").",
-          "defaultValue": {
-            "@path": "$.event"
-          },
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "data": {
-                "title": "Custom Event Data",
-                "description": "String description of the SalesWings custom event payload (a custom event is visualized in SalesWings cockpit and SalesForce Lead Intent View as \"[[Kind]] Data\").",
-                "type": "string"
-              }
-            },
-            "required": ["data"]
+          "dynamic": false,
+          "default": {
+            "@path": "$.event"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "userID",
-          "type": "string",
+        "userID": {
           "label": "Segment User ID",
           "description": "Permanent identifier of a Segment user the event is attributed to.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": true,
+          "default": {
             "@path": "$.userId"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": true,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "userID": {
-                "title": "Segment User ID",
-                "description": "Permanent identifier of a Segment user the event is attributed to.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "anonymousID",
-          "type": "string",
+        "anonymousID": {
           "label": "Segment Anonymous User ID",
           "description": "A pseudo-unique substitute for a Segment user ID the event is attributed to.",
-          "defaultValue": {
-            "@path": "$.anonymousId"
-          },
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "anonymousID": {
-                "title": "Segment Anonymous User ID",
-                "description": "A pseudo-unique substitute for a Segment user ID the event is attributed to.",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.anonymousId"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "email",
-          "type": "string",
+        "email": {
           "label": "Email",
           "description": "Identified email of the Segment User.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.traits.email"
@@ -1125,34 +155,27 @@
               }
             }
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "email": {
-                "title": "Email",
-                "description": "Identified email of the Segment User.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "url",
-          "type": "string",
+        "url": {
           "label": "URL",
           "description": "URL associated with the event.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.properties.url"
@@ -1165,34 +188,27 @@
               }
             }
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "url": {
-                "title": "URL",
-                "description": "URL associated with the event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "referrerUrl",
-          "type": "string",
+        "referrerUrl": {
           "label": "Referrer URL",
           "description": "Referrer URL associated with the event.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.properties.referrer"
@@ -1205,316 +221,805 @@
               }
             }
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "referrerUrl": {
-                "title": "Referrer URL",
-                "description": "Referrer URL associated with the event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "userAgent",
-          "type": "string",
+        "userAgent": {
           "label": "User Agent",
           "description": "User Agent associated with the event.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.userAgent"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "userAgent": {
-                "title": "User Agent",
-                "description": "User Agent associated with the event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "timestamp",
-          "type": "datetime",
+        "timestamp": {
           "label": "Event Timestamp",
           "description": "When the event was sent.",
-          "defaultValue": {
+          "type": "datetime",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.timestamp"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "timestamp": {
-                "title": "Event Timestamp",
-                "description": "When the event was sent.",
-                "type": ["string", "number"],
-                "format": "date-like"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "values",
-          "type": "object",
+        "values": {
           "label": "Custom Attribute Values",
           "description": "Custom attribute values associated with the SalesWings custom event.",
-          "defaultValue": {
+          "type": "object",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.properties"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        }
+      }
+    },
+    "submitIdentifyEvent": {
+      "title": "Submit Identify Event",
+      "description": "Send your Segment Identify events to SalesWings to use them for tagging, scoring and prioritising your leads.",
+      "platform": "cloud",
+      "defaultSubscription": "type = \"identify\"",
+      "hidden": false,
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "kind": {
+          "label": "Custom Event Kind",
+          "description": "Type of the SalesWings custom event (a custom event is visualized in SalesWings cockpit and SalesForce Lead Intent View as \"[[Kind]] Data\").",
+          "type": "string",
+          "required": true,
+          "multiple": false,
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "values": {
-                "title": "Custom Attribute Values",
-                "description": "Custom attribute values associated with the SalesWings custom event.",
-                "type": "object"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": "Identify",
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
-          "label": "Enable Batching?",
-          "description": "When enabled, Segment will send events in batches.",
-          "defaultValue": false,
+        "data": {
+          "label": "Custom Event Data",
+          "description": "String description of the SalesWings custom event payload (a custom event is visualized in SalesWings cockpit and SalesForce Lead Intent View as \"[[Kind]] Data\").",
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.traits.email"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "userID": {
+          "label": "Segment User ID",
+          "description": "Permanent identifier of a Segment user the event is attributed to.",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "dynamic": false,
           "allowNull": false,
-          "choices": null
+          "dynamic": true,
+          "default": {
+            "@path": "$.userId"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "anonymousID": {
+          "label": "Segment Anonymous User ID",
+          "description": "A pseudo-unique substitute for a Segment user ID the event is attributed to.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.anonymousId"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "email": {
+          "label": "Email",
+          "description": "Identified email of the Segment User.",
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@if": {
+              "exists": {
+                "@path": "$.traits.email"
+              },
+              "then": {
+                "@path": "$.traits.email"
+              },
+              "else": {
+                "@path": "$.properties.email"
+              }
+            }
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "url": {
+          "label": "URL",
+          "description": "URL associated with the event.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.url"
+              },
+              "then": {
+                "@path": "$.properties.url"
+              },
+              "else": {
+                "@path": "$.context.page.url"
+              }
+            }
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "referrerUrl": {
+          "label": "Referrer URL",
+          "description": "Referrer URL associated with the event.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.referrer"
+              },
+              "then": {
+                "@path": "$.properties.referrer"
+              },
+              "else": {
+                "@path": "$.context.page.referrer"
+              }
+            }
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "userAgent": {
+          "label": "User Agent",
+          "description": "User Agent associated with the event.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.userAgent"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "timestamp": {
+          "label": "Event Timestamp",
+          "description": "When the event was sent.",
+          "type": "datetime",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.timestamp"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "values": {
+          "label": "Custom Attribute Values",
+          "description": "Custom attribute values associated with the SalesWings custom event.",
+          "type": "object",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.traits"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
+    },
+    "submitPageEvent": {
+      "title": "Submit Page Event",
+      "description": "Send your Segment Page events to SalesWings to use them for tagging, scoring and prioritising your leads.",
+      "platform": "cloud",
+      "defaultSubscription": "type = \"page\"",
+      "hidden": false,
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "userID": {
+          "label": "Segment User ID",
+          "description": "Permanent identifier of a Segment user the event is attributed to.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": true,
+          "default": {
+            "@path": "$.userId"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "anonymousID": {
+          "label": "Segment Anonymous User ID",
+          "description": "A pseudo-unique substitute for a Segment user ID the event is attributed to.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.anonymousId"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "url": {
+          "label": "URL",
+          "description": "URL associated with the event.",
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.url"
+              },
+              "then": {
+                "@path": "$.properties.url"
+              },
+              "else": {
+                "@path": "$.context.page.url"
+              }
+            }
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "referrerUrl": {
+          "label": "Referrer URL",
+          "description": "Referrer URL associated with the event.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.referrer"
+              },
+              "then": {
+                "@path": "$.properties.referrer"
+              },
+              "else": {
+                "@path": "$.context.page.referrer"
+              }
+            }
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "userAgent": {
+          "label": "User Agent",
+          "description": "User Agent associated with the event.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.userAgent"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "timestamp": {
+          "label": "Event Timestamp",
+          "description": "When the event was sent.",
+          "type": "datetime",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.timestamp"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        }
+      }
+    },
+    "submitScreenEvent": {
+      "title": "Submit Screen Event",
+      "description": "Send your Segment Screen events to SalesWings to use them for tagging, scoring and prioritising your leads.",
+      "platform": "cloud",
+      "defaultSubscription": "type = \"screen\"",
+      "hidden": false,
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "kind": {
+          "label": "Custom Event Kind",
+          "description": "Type of the SalesWings custom event (a custom event is visualized in SalesWings cockpit and SalesForce Lead Intent View as \"[[Kind]] Data\").",
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": "Screen",
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "data": {
+          "label": "Custom Event Data",
+          "description": "String description of the SalesWings custom event payload (a custom event is visualized in SalesWings cockpit and SalesForce Lead Intent View as \"[[Kind]] Data\").",
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.name"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "userID": {
+          "label": "Segment User ID",
+          "description": "Permanent identifier of a Segment user the event is attributed to.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": true,
+          "default": {
+            "@path": "$.userId"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "anonymousID": {
+          "label": "Segment Anonymous User ID",
+          "description": "A pseudo-unique substitute for a Segment user ID the event is attributed to.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.anonymousId"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "email": {
+          "label": "Email",
+          "description": "Identified email of the Segment User.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@if": {
+              "exists": {
+                "@path": "$.traits.email"
+              },
+              "then": {
+                "@path": "$.traits.email"
+              },
+              "else": {
+                "@path": "$.properties.email"
+              }
+            }
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "url": {
+          "label": "URL",
+          "description": "URL associated with the event.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.url"
+              },
+              "then": {
+                "@path": "$.properties.url"
+              },
+              "else": {
+                "@path": "$.context.page.url"
+              }
+            }
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "referrerUrl": {
+          "label": "Referrer URL",
+          "description": "Referrer URL associated with the event.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.referrer"
+              },
+              "then": {
+                "@path": "$.properties.referrer"
+              },
+              "else": {
+                "@path": "$.context.page.referrer"
+              }
+            }
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "userAgent": {
+          "label": "User Agent",
+          "description": "User Agent associated with the event.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.userAgent"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "timestamp": {
+          "label": "Event Timestamp",
+          "description": "When the event was sent.",
+          "type": "datetime",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.timestamp"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "values": {
+          "label": "Custom Attribute Values",
+          "description": "Custom attribute values associated with the SalesWings custom event.",
+          "type": "object",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        }
+      }
     }
-  ],
+  },
   "presets": [
     {
-      "partnerAction": "submitIdentifyEvent",
-      "name": "Submit Identify Event",
-      "subscribe": "type = \"identify\"",
-      "mapping": {
-        "kind": "Identify",
-        "data": {
-          "@path": "$.traits.email"
-        },
-        "userID": {
-          "@path": "$.userId"
-        },
-        "anonymousID": {
-          "@path": "$.anonymousId"
-        },
-        "email": {
-          "@if": {
-            "exists": {
-              "@path": "$.traits.email"
-            },
-            "then": {
-              "@path": "$.traits.email"
-            },
-            "else": {
-              "@path": "$.properties.email"
-            }
-          }
-        },
-        "url": {
-          "@if": {
-            "exists": {
-              "@path": "$.properties.url"
-            },
-            "then": {
-              "@path": "$.properties.url"
-            },
-            "else": {
-              "@path": "$.context.page.url"
-            }
-          }
-        },
-        "referrerUrl": {
-          "@if": {
-            "exists": {
-              "@path": "$.properties.referrer"
-            },
-            "then": {
-              "@path": "$.properties.referrer"
-            },
-            "else": {
-              "@path": "$.context.page.referrer"
-            }
-          }
-        },
-        "userAgent": {
-          "@path": "$.context.userAgent"
-        },
-        "timestamp": {
-          "@path": "$.timestamp"
-        },
-        "values": {
-          "@path": "$.traits"
-        }
-      },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "submitPageEvent",
-      "name": "Submit Page Event",
-      "subscribe": "type = \"page\"",
-      "mapping": {
-        "userID": {
-          "@path": "$.userId"
-        },
-        "anonymousID": {
-          "@path": "$.anonymousId"
-        },
-        "url": {
-          "@if": {
-            "exists": {
-              "@path": "$.properties.url"
-            },
-            "then": {
-              "@path": "$.properties.url"
-            },
-            "else": {
-              "@path": "$.context.page.url"
-            }
-          }
-        },
-        "referrerUrl": {
-          "@if": {
-            "exists": {
-              "@path": "$.properties.referrer"
-            },
-            "then": {
-              "@path": "$.properties.referrer"
-            },
-            "else": {
-              "@path": "$.context.page.referrer"
-            }
-          }
-        },
-        "userAgent": {
-          "@path": "$.context.userAgent"
-        },
-        "timestamp": {
-          "@path": "$.timestamp"
-        }
-      },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "submitScreenEvent",
-      "name": "Submit Screen Event",
-      "subscribe": "type = \"screen\"",
-      "mapping": {
-        "kind": "Screen",
-        "data": {
-          "@path": "$.name"
-        },
-        "userID": {
-          "@path": "$.userId"
-        },
-        "anonymousID": {
-          "@path": "$.anonymousId"
-        },
-        "email": {
-          "@if": {
-            "exists": {
-              "@path": "$.traits.email"
-            },
-            "then": {
-              "@path": "$.traits.email"
-            },
-            "else": {
-              "@path": "$.properties.email"
-            }
-          }
-        },
-        "url": {
-          "@if": {
-            "exists": {
-              "@path": "$.properties.url"
-            },
-            "then": {
-              "@path": "$.properties.url"
-            },
-            "else": {
-              "@path": "$.context.page.url"
-            }
-          }
-        },
-        "referrerUrl": {
-          "@if": {
-            "exists": {
-              "@path": "$.properties.referrer"
-            },
-            "then": {
-              "@path": "$.properties.referrer"
-            },
-            "else": {
-              "@path": "$.context.page.referrer"
-            }
-          }
-        },
-        "userAgent": {
-          "@path": "$.context.userAgent"
-        },
-        "timestamp": {
-          "@path": "$.timestamp"
-        },
-        "values": {
-          "@path": "$.properties"
-        }
-      },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "submitTrackEvent",
       "name": "Submit Track Event",
+      "type": "automatic",
+      "partnerAction": "submitTrackEvent",
       "subscribe": "type = \"track\"",
       "mapping": {
         "kind": "Track",
@@ -1576,7 +1081,188 @@
           "@path": "$.properties"
         }
       },
-      "type": "automatic"
+      "eventSlug": null
+    },
+    {
+      "name": "Submit Identify Event",
+      "type": "automatic",
+      "partnerAction": "submitIdentifyEvent",
+      "subscribe": "type = \"identify\"",
+      "mapping": {
+        "kind": "Identify",
+        "data": {
+          "@path": "$.traits.email"
+        },
+        "userID": {
+          "@path": "$.userId"
+        },
+        "anonymousID": {
+          "@path": "$.anonymousId"
+        },
+        "email": {
+          "@if": {
+            "exists": {
+              "@path": "$.traits.email"
+            },
+            "then": {
+              "@path": "$.traits.email"
+            },
+            "else": {
+              "@path": "$.properties.email"
+            }
+          }
+        },
+        "url": {
+          "@if": {
+            "exists": {
+              "@path": "$.properties.url"
+            },
+            "then": {
+              "@path": "$.properties.url"
+            },
+            "else": {
+              "@path": "$.context.page.url"
+            }
+          }
+        },
+        "referrerUrl": {
+          "@if": {
+            "exists": {
+              "@path": "$.properties.referrer"
+            },
+            "then": {
+              "@path": "$.properties.referrer"
+            },
+            "else": {
+              "@path": "$.context.page.referrer"
+            }
+          }
+        },
+        "userAgent": {
+          "@path": "$.context.userAgent"
+        },
+        "timestamp": {
+          "@path": "$.timestamp"
+        },
+        "values": {
+          "@path": "$.traits"
+        }
+      },
+      "eventSlug": null
+    },
+    {
+      "name": "Submit Page Event",
+      "type": "automatic",
+      "partnerAction": "submitPageEvent",
+      "subscribe": "type = \"page\"",
+      "mapping": {
+        "userID": {
+          "@path": "$.userId"
+        },
+        "anonymousID": {
+          "@path": "$.anonymousId"
+        },
+        "url": {
+          "@if": {
+            "exists": {
+              "@path": "$.properties.url"
+            },
+            "then": {
+              "@path": "$.properties.url"
+            },
+            "else": {
+              "@path": "$.context.page.url"
+            }
+          }
+        },
+        "referrerUrl": {
+          "@if": {
+            "exists": {
+              "@path": "$.properties.referrer"
+            },
+            "then": {
+              "@path": "$.properties.referrer"
+            },
+            "else": {
+              "@path": "$.context.page.referrer"
+            }
+          }
+        },
+        "userAgent": {
+          "@path": "$.context.userAgent"
+        },
+        "timestamp": {
+          "@path": "$.timestamp"
+        }
+      },
+      "eventSlug": null
+    },
+    {
+      "name": "Submit Screen Event",
+      "type": "automatic",
+      "partnerAction": "submitScreenEvent",
+      "subscribe": "type = \"screen\"",
+      "mapping": {
+        "kind": "Screen",
+        "data": {
+          "@path": "$.name"
+        },
+        "userID": {
+          "@path": "$.userId"
+        },
+        "anonymousID": {
+          "@path": "$.anonymousId"
+        },
+        "email": {
+          "@if": {
+            "exists": {
+              "@path": "$.traits.email"
+            },
+            "then": {
+              "@path": "$.traits.email"
+            },
+            "else": {
+              "@path": "$.properties.email"
+            }
+          }
+        },
+        "url": {
+          "@if": {
+            "exists": {
+              "@path": "$.properties.url"
+            },
+            "then": {
+              "@path": "$.properties.url"
+            },
+            "else": {
+              "@path": "$.context.page.url"
+            }
+          }
+        },
+        "referrerUrl": {
+          "@if": {
+            "exists": {
+              "@path": "$.properties.referrer"
+            },
+            "then": {
+              "@path": "$.properties.referrer"
+            },
+            "else": {
+              "@path": "$.context.page.referrer"
+            }
+          }
+        },
+        "userAgent": {
+          "@path": "$.context.userAgent"
+        },
+        "timestamp": {
+          "@path": "$.timestamp"
+        },
+        "values": {
+          "@path": "$.properties"
+        }
+      },
+      "eventSlug": null
     }
   ]
 }

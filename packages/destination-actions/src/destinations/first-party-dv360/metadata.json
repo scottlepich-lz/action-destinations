@@ -1,1217 +1,797 @@
 {
+  "slug": "actions-first-party-dv360",
   "name": "First Party Dv360",
-  "basicOptions": [
-    "advertiserId",
-    "audienceType",
-    "description",
-    "appId",
-    "membershipDurationDays",
-    "__segment_internal_engage_batch_sync",
-    "__segment_internal_engage_support_audience_functions"
-  ],
-  "options": {
-    "advertiserId": {
-      "tags": [],
-      "default": "",
-      "description": "The ID of your advertiser, used throughout Display & Video 360. Use this ID when you contact Display & Video 360 support to help our teams locate your specific account.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Advertiser ID",
-      "private": false,
-      "scope": "audience_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The advertiserId property is required."]],
-      "uIMetadata": null
+  "mode": "cloud",
+  "authentication": {
+    "scheme": "oauth2",
+    "fields": {}
+  },
+  "audienceConfig": {
+    "mode": {
+      "type": "synced",
+      "full_audience_sync": false
     },
-    "audienceType": {
-      "tags": [],
-      "default": "",
-      "description": "The type of the audience.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Audience Type",
-      "private": false,
-      "scope": "audience_destination",
-      "type": "select",
-      "options": [
-        {
-          "value": "CUSTOMER_MATCH_CONTACT_INFO",
-          "label": "CUSTOMER MATCH CONTACT INFO",
-          "text": "CUSTOMER MATCH CONTACT INFO"
-        },
-        {
-          "value": "CUSTOMER_MATCH_DEVICE_ID",
-          "label": "CUSTOMER MATCH DEVICE ID",
-          "text": "CUSTOMER MATCH DEVICE ID"
-        }
-      ],
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The audienceType property is required."]],
-      "uIMetadata": null
-    },
-    "description": {
-      "tags": [],
-      "default": "",
-      "description": "The description of the audience.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Description",
-      "private": false,
-      "scope": "audience_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [],
-      "uIMetadata": null
-    },
-    "appId": {
-      "tags": [],
-      "default": "",
-      "description": "The appId matches with the type of the mobileDeviceIds being uploaded. **Required for CUSTOMER_MATCH_DEVICE_ID Audience Types.**",
-      "encrypt": false,
-      "hidden": false,
-      "label": "App ID",
-      "private": false,
-      "scope": "audience_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [],
-      "uIMetadata": null
-    },
-    "membershipDurationDays": {
-      "tags": [],
-      "default": "",
-      "description": "The duration in days that an entry remains in the audience after the qualifying event. The set value must be greater than 0 and less than or equal to 540.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Membership Duration Days",
-      "private": false,
-      "scope": "audience_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The membershipDurationDays property is required."]],
-      "uIMetadata": null
-    },
-    "oauth": {
-      "default": {},
-      "description": "Authorizes Segment to OAuth to the Destination API",
-      "encrypt": false,
-      "hidden": true,
-      "label": "OAuth",
-      "private": true,
-      "scope": "event_destination",
-      "type": "oauth",
-      "fields": [
-        {
-          "access-token": {
-            "description": "The (legacy) access token provided by Destination API after the OAuth handshake.",
-            "type": "string"
+    "audienceFields": {
+      "advertiserId": {
+        "label": "Advertiser ID",
+        "description": "The ID of your advertiser, used throughout Display & Video 360. Use this ID when you contact Display & Video 360 support to help our teams locate your specific account.",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "audienceType": {
+        "label": "Audience Type",
+        "description": "The type of the audience.",
+        "type": "string",
+        "required": true,
+        "choices": [
+          {
+            "label": "CUSTOMER MATCH CONTACT INFO",
+            "value": "CUSTOMER_MATCH_CONTACT_INFO"
           },
-          "access_token": {
-            "description": "The access token provided by Destination API after the OAuth handshake.",
-            "type": "string"
-          },
-          "appId": {
-            "description": "The App ID, retrieved via Destination API post-auth.",
-            "type": "string"
-          },
-          "appName": {
-            "description": "The authorized user App, retrieved via Destination API on settings view load.",
-            "type": "string"
-          },
-          "createdAt": {
-            "description": "Date of OAuth connection.",
-            "type": "string"
-          },
-          "createdBy": {
-            "description": "Email address of segment user who connected OAuth.",
-            "type": "string"
-          },
-          "displayName": {
-            "description": "The authorized user, retrieved via Destination API on settings view load.",
-            "type": "string"
-          },
-          "refresh_token": {
-            "description": "The refresh token provided by Destination API after the OAuth handshake.",
-            "type": "string"
-          },
-          "token_type": {
-            "description": "",
-            "type": "string"
+          {
+            "label": "CUSTOMER MATCH DEVICE ID",
+            "value": "CUSTOMER_MATCH_DEVICE_ID"
           }
-        }
-      ]
-    },
-    "__segment_internal_engage_batch_sync": {
-      "private": true,
-      "hidden": true,
-      "encrypt": false,
-      "readOnly": true,
-      "validators": [],
-      "label": "Indicates that this is a batched (or synced) destination on some schedule",
-      "type": "boolean",
-      "description": "Indicates that this is a batched (or synced) destination on some schedule",
-      "default": true,
-      "scope": "event_destination"
-    },
-    "__segment_internal_engage_support_audience_functions": {
-      "private": true,
-      "hidden": true,
-      "encrypt": false,
-      "readOnly": true,
-      "validators": [],
-      "label": "Supports Audience Functions (getAudience/createAudience)",
-      "type": "boolean",
-      "description": "Supports Audience Functions (getAudience/createAudience)",
-      "default": true,
-      "scope": "event_destination"
+        ],
+        "default": null
+      },
+      "description": {
+        "label": "Description",
+        "description": "The description of the audience.",
+        "type": "string",
+        "required": false,
+        "choices": null,
+        "default": null
+      },
+      "appId": {
+        "label": "App ID",
+        "description": "The appId matches with the type of the mobileDeviceIds being uploaded. **Required for CUSTOMER_MATCH_DEVICE_ID Audience Types.**",
+        "type": "string",
+        "required": false,
+        "choices": null,
+        "default": null
+      },
+      "membershipDurationDays": {
+        "label": "Membership Duration Days",
+        "description": "The duration in days that an entry remains in the audience after the qualifying event. The set value must be greater than 0 and less than or equal to 540.",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "oauth2",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": true,
-  "actions": [
-    {
-      "slug": "addToAudContactInfo",
-      "name": "Edit Customer Match Members - Contact Info List",
+  "actions": {
+    "addToAudContactInfo": {
+      "title": "Edit Customer Match Members - Contact Info List",
       "description": "Add or update customer match members in Google Display & Video 360 Contact Info List Audience.",
       "platform": "cloud",
+      "defaultSubscription": "event = \"Audience Entered\"",
       "hidden": false,
-      "defaultTrigger": "event = \"Audience Entered\"",
-      "fields": [
-        {
-          "fieldKey": "emails",
-          "type": "string",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "emails": {
           "label": "Emails",
-          "description": "A list of the user's emails. If not already hashed, the system will hash them before use. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "description": "A list of the user's emails. If not already hashed, the system will hash them before use.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.traits.emails"
           },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "phoneNumbers": {
+          "label": "Phone Numbers",
+          "description": "A list of the user's phone numbers. If not already hashed, the system will hash them before use.",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "emails": {
-                "title": "Emails",
-                "description": "A list of the user's emails. If not already hashed, the system will hash them before use. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
-        },
-        {
-          "fieldKey": "phoneNumbers",
-          "type": "string",
-          "label": "Phone Numbers",
-          "description": "A list of the user's phone numbers. If not already hashed, the system will hash them before use. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "dynamic": false,
+          "default": {
             "@path": "$.context.traits.phoneNumbers"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "phoneNumbers": {
-                "title": "Phone Numbers",
-                "description": "A list of the user's phone numbers. If not already hashed, the system will hash them before use. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "zipCodes",
-          "type": "string",
+        "zipCodes": {
           "label": "ZIP Codes",
           "description": "A list of the user's zip codes.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.traits.zipCodes"
           },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "firstName": {
+          "label": "First Name",
+          "description": "The user's first name. If not already hashed, the system will hash it before use.",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "zipCodes": {
-                "title": "ZIP Codes",
-                "description": "A list of the user's zip codes.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "firstName",
-          "type": "string",
-          "label": "First Name",
-          "description": "The user's first name. If not already hashed, the system will hash it before use. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "dynamic": false,
+          "default": {
             "@path": "$.context.traits.firstName"
           },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "lastName": {
+          "label": "Last Name",
+          "description": "The user's last name. If not already hashed, the system will hash it before use.",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "firstName": {
-                "title": "First Name",
-                "description": "The user's first name. If not already hashed, the system will hash it before use. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
-        },
-        {
-          "fieldKey": "lastName",
-          "type": "string",
-          "label": "Last Name",
-          "description": "The user's last name. If not already hashed, the system will hash it before use. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "dynamic": false,
+          "default": {
             "@path": "$.context.traits.lastName"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "lastName": {
-                "title": "Last Name",
-                "description": "The user's last name. If not already hashed, the system will hash it before use. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "countryCode",
-          "type": "string",
+        "countryCode": {
           "label": "Country Code",
           "description": "The country code of the user.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.traits..countryCode"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "countryCode": {
-                "title": "Country Code",
-                "description": "The country code of the user.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "external_id",
-          "type": "string",
+        "external_id": {
           "label": "External ID",
           "description": "The ID of the DV360 Audience.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.personas.external_audience_id"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "external_id": {
-                "title": "External ID",
-                "description": "The ID of the DV360 Audience.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "advertiser_id",
-          "type": "string",
+        "advertiser_id": {
           "label": "Advertiser ID",
           "description": "The Advertiser ID associated with the DV360 Audience.",
-          "defaultValue": {
-            "@path": "$.context.personas.audience_settings.advertiserId"
-          },
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "advertiser_id": {
-                "title": "Advertiser ID",
-                "description": "The Advertiser ID associated with the DV360 Audience.",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.personas.audience_settings.advertiserId"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": true,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Enable Batching",
           "description": "Enable batching of requests.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable batching of requests.",
-                "type": "boolean"
-              }
-            },
-            "required": ["enable_batching"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_size",
-          "type": "number",
+        "batch_size": {
           "label": "Batch Size",
           "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-          "defaultValue": 500000,
+          "type": "number",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": 500000,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size": {
-                "title": "Batch Size",
-                "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-                "type": "number"
-              }
-            },
-            "required": ["batch_size"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     },
-    {
-      "slug": "addToAudMobileDeviceId",
-      "name": "Edit Customer Match Members - Mobile Device Id List",
+    "addToAudMobileDeviceId": {
+      "title": "Edit Customer Match Members - Mobile Device Id List",
       "description": "Add or update customer match members in Google Display & Video 360 Mobile Device Id List Audience.",
       "platform": "cloud",
+      "defaultSubscription": "event = \"Audience Entered\"",
       "hidden": false,
-      "defaultTrigger": "event = \"Audience Entered\"",
-      "fields": [
-        {
-          "fieldKey": "mobileDeviceIds",
-          "type": "string",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "mobileDeviceIds": {
           "label": "Mobile Device IDs",
           "description": "A list of mobile device IDs defining Customer Match audience members. The size of mobileDeviceIds mustn't be greater than 500,000.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.traits.mobileDeviceIds"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "mobileDeviceIds": {
-                "title": "Mobile Device IDs",
-                "description": "A list of mobile device IDs defining Customer Match audience members. The size of mobileDeviceIds mustn't be greater than 500,000.",
-                "type": "string"
-              }
-            },
-            "required": ["mobileDeviceIds"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "external_id",
-          "type": "string",
+        "external_id": {
           "label": "External ID",
           "description": "The ID of the DV360 Audience.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.personas.external_audience_id"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "external_id": {
-                "title": "External ID",
-                "description": "The ID of the DV360 Audience.",
-                "type": "string"
-              }
-            },
-            "required": ["external_id"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "advertiser_id",
-          "type": "string",
+        "advertiser_id": {
           "label": "Advertiser ID",
           "description": "The Advertiser ID associated with the DV360 Audience.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.personas.audience_settings.advertiserId"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "advertiser_id": {
-                "title": "Advertiser ID",
-                "description": "The Advertiser ID associated with the DV360 Audience.",
-                "type": "string"
-              }
-            },
-            "required": ["advertiser_id"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Enable Batching",
           "description": "Enable batching of requests.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable batching of requests.",
-                "type": "boolean"
-              }
-            },
-            "required": ["enable_batching"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_size",
-          "type": "number",
+        "batch_size": {
           "label": "Batch Size",
           "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-          "defaultValue": 500000,
+          "type": "number",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": 500000,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size": {
-                "title": "Batch Size",
-                "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-                "type": "number"
-              }
-            },
-            "required": ["batch_size"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     },
-    {
-      "slug": "removeFromAudContactInfo",
-      "name": "Remove Customer Match Members - Contact Info List",
+    "removeFromAudContactInfo": {
+      "title": "Remove Customer Match Members - Contact Info List",
       "description": "Remove customer match members in Google Display & Video 360 Contact Info List Audience.",
       "platform": "cloud",
+      "defaultSubscription": "event = \"Audience Exited\"",
       "hidden": false,
-      "defaultTrigger": "event = \"Audience Exited\"",
-      "fields": [
-        {
-          "fieldKey": "emails",
-          "type": "string",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "emails": {
           "label": "Emails",
-          "description": "A list of the user's emails. If not already hashed, the system will hash them before use. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "description": "A list of the user's emails. If not already hashed, the system will hash them before use.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.traits.emails"
           },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "phoneNumbers": {
+          "label": "Phone Numbers",
+          "description": "A list of the user's phone numbers. If not already hashed, the system will hash them before use.",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "emails": {
-                "title": "Emails",
-                "description": "A list of the user's emails. If not already hashed, the system will hash them before use. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
-        },
-        {
-          "fieldKey": "phoneNumbers",
-          "type": "string",
-          "label": "Phone Numbers",
-          "description": "A list of the user's phone numbers. If not already hashed, the system will hash them before use. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "dynamic": false,
+          "default": {
             "@path": "$.context.traits.phoneNumbers"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "phoneNumbers": {
-                "title": "Phone Numbers",
-                "description": "A list of the user's phone numbers. If not already hashed, the system will hash them before use. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "zipCodes",
-          "type": "string",
+        "zipCodes": {
           "label": "ZIP Codes",
           "description": "A list of the user's zip codes.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.traits.zipCodes"
           },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "firstName": {
+          "label": "First Name",
+          "description": "The user's first name. If not already hashed, the system will hash it before use.",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "zipCodes": {
-                "title": "ZIP Codes",
-                "description": "A list of the user's zip codes.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "firstName",
-          "type": "string",
-          "label": "First Name",
-          "description": "The user's first name. If not already hashed, the system will hash it before use. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "dynamic": false,
+          "default": {
             "@path": "$.context.traits.firstName"
           },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "lastName": {
+          "label": "Last Name",
+          "description": "The user's last name. If not already hashed, the system will hash it before use.",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "firstName": {
-                "title": "First Name",
-                "description": "The user's first name. If not already hashed, the system will hash it before use. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
-        },
-        {
-          "fieldKey": "lastName",
-          "type": "string",
-          "label": "Last Name",
-          "description": "The user's last name. If not already hashed, the system will hash it before use. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "dynamic": false,
+          "default": {
             "@path": "$.context.traits.lastName"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "lastName": {
-                "title": "Last Name",
-                "description": "The user's last name. If not already hashed, the system will hash it before use. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "countryCode",
-          "type": "string",
+        "countryCode": {
           "label": "Country Code",
           "description": "The country code of the user.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.traits..countryCode"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "countryCode": {
-                "title": "Country Code",
-                "description": "The country code of the user.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "external_id",
-          "type": "string",
+        "external_id": {
           "label": "External ID",
           "description": "The ID of the DV360 Audience.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.personas.external_audience_id"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "external_id": {
-                "title": "External ID",
-                "description": "The ID of the DV360 Audience.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "advertiser_id",
-          "type": "string",
+        "advertiser_id": {
           "label": "Advertiser ID",
           "description": "The Advertiser ID associated with the DV360 Audience.",
-          "defaultValue": {
-            "@path": "$.context.personas.audience_settings.advertiserId"
-          },
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "advertiser_id": {
-                "title": "Advertiser ID",
-                "description": "The Advertiser ID associated with the DV360 Audience.",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.personas.audience_settings.advertiserId"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": true,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Enable Batching",
           "description": "Enable batching of requests.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable batching of requests.",
-                "type": "boolean"
-              }
-            },
-            "required": ["enable_batching"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_size",
-          "type": "number",
+        "batch_size": {
           "label": "Batch Size",
           "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-          "defaultValue": 500000,
+          "type": "number",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": 500000,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size": {
-                "title": "Batch Size",
-                "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-                "type": "number"
-              }
-            },
-            "required": ["batch_size"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     },
-    {
-      "slug": "removeFromAudMobileDeviceId",
-      "name": "Remove Customer Match Members - Mobile Device Id List",
+    "removeFromAudMobileDeviceId": {
+      "title": "Remove Customer Match Members - Mobile Device Id List",
       "description": "Remove customer match members in Google Display & Video 360 Mobile Device Id List Audience.",
       "platform": "cloud",
+      "defaultSubscription": "event = \"Audience Entered\"",
       "hidden": false,
-      "defaultTrigger": "event = \"Audience Entered\"",
-      "fields": [
-        {
-          "fieldKey": "mobileDeviceIds",
-          "type": "string",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "mobileDeviceIds": {
           "label": "Mobile Device IDs",
           "description": "A list of mobile device IDs defining Customer Match audience members. The size of mobileDeviceIds mustn't be greater than 500,000.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.traits.mobileDeviceIds"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "mobileDeviceIds": {
-                "title": "Mobile Device IDs",
-                "description": "A list of mobile device IDs defining Customer Match audience members. The size of mobileDeviceIds mustn't be greater than 500,000.",
-                "type": "string"
-              }
-            },
-            "required": ["mobileDeviceIds"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "external_id",
-          "type": "string",
+        "external_id": {
           "label": "External ID",
           "description": "The ID of the DV360 Audience.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.personas.external_audience_id"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "external_id": {
-                "title": "External ID",
-                "description": "The ID of the DV360 Audience.",
-                "type": "string"
-              }
-            },
-            "required": ["external_id"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "advertiser_id",
-          "type": "string",
+        "advertiser_id": {
           "label": "Advertiser ID",
           "description": "The Advertiser ID associated with the DV360 Audience.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.personas.audience_settings.advertiserId"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "advertiser_id": {
-                "title": "Advertiser ID",
-                "description": "The Advertiser ID associated with the DV360 Audience.",
-                "type": "string"
-              }
-            },
-            "required": ["advertiser_id"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Enable Batching",
           "description": "Enable batching of requests.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable batching of requests.",
-                "type": "boolean"
-              }
-            },
-            "required": ["enable_batching"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_size",
-          "type": "number",
+        "batch_size": {
           "label": "Batch Size",
           "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-          "defaultValue": 500000,
+          "type": "number",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": 500000,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size": {
-                "title": "Batch Size",
-                "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-                "type": "number"
-              }
-            },
-            "required": ["batch_size"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     }
-  ],
+  },
   "presets": [
     {
-      "partnerAction": "addToAudContactInfo",
-      "name": "Associated Entity Added",
-      "mapping": {
-        "emails": {
-          "@path": "$.context.traits.emails"
-        },
-        "phoneNumbers": {
-          "@path": "$.context.traits.phoneNumbers"
-        },
-        "zipCodes": {
-          "@path": "$.context.traits.zipCodes"
-        },
-        "firstName": {
-          "@path": "$.context.traits.firstName"
-        },
-        "lastName": {
-          "@path": "$.context.traits.lastName"
-        },
-        "countryCode": {
-          "@path": "$.context.traits..countryCode"
-        },
-        "external_id": {
-          "@path": "$.context.personas.external_audience_id"
-        },
-        "advertiser_id": {
-          "@path": "$.context.personas.audience_settings.advertiserId"
-        },
-        "enable_batching": true,
-        "batch_size": 500000
-      },
-      "type": "specificEvent",
-      "eventSlug": "warehouse_entity_added_track"
-    },
-    {
-      "partnerAction": "removeFromAudContactInfo",
-      "name": "Associated Entity Removed",
-      "mapping": {
-        "emails": {
-          "@path": "$.context.traits.emails"
-        },
-        "phoneNumbers": {
-          "@path": "$.context.traits.phoneNumbers"
-        },
-        "zipCodes": {
-          "@path": "$.context.traits.zipCodes"
-        },
-        "firstName": {
-          "@path": "$.context.traits.firstName"
-        },
-        "lastName": {
-          "@path": "$.context.traits.lastName"
-        },
-        "countryCode": {
-          "@path": "$.context.traits..countryCode"
-        },
-        "external_id": {
-          "@path": "$.context.personas.external_audience_id"
-        },
-        "advertiser_id": {
-          "@path": "$.context.personas.audience_settings.advertiserId"
-        },
-        "enable_batching": true,
-        "batch_size": 500000
-      },
-      "type": "specificEvent",
-      "eventSlug": "warehouse_entity_removed_track"
-    },
-    {
-      "partnerAction": "addToAudContactInfo",
       "name": "Entities Audience Entered",
+      "type": "specificEvent",
+      "partnerAction": "addToAudContactInfo",
       "mapping": {
         "emails": {
           "@path": "$.context.traits.emails"
@@ -1240,12 +820,12 @@
         "enable_batching": true,
         "batch_size": 500000
       },
-      "type": "specificEvent",
       "eventSlug": "warehouse_audience_entered_track"
     },
     {
-      "partnerAction": "removeFromAudContactInfo",
       "name": "Entities Audience Exited",
+      "type": "specificEvent",
+      "partnerAction": "removeFromAudContactInfo",
       "mapping": {
         "emails": {
           "@path": "$.context.traits.emails"
@@ -1274,12 +854,12 @@
         "enable_batching": true,
         "batch_size": 500000
       },
-      "type": "specificEvent",
       "eventSlug": "warehouse_audience_exited_track"
     },
     {
+      "name": "Associated Entity Added",
+      "type": "specificEvent",
       "partnerAction": "addToAudContactInfo",
-      "name": "Journeys Step Entered",
       "mapping": {
         "emails": {
           "@path": "$.context.traits.emails"
@@ -1308,7 +888,74 @@
         "enable_batching": true,
         "batch_size": 500000
       },
+      "eventSlug": "warehouse_entity_added_track"
+    },
+    {
+      "name": "Associated Entity Removed",
       "type": "specificEvent",
+      "partnerAction": "removeFromAudContactInfo",
+      "mapping": {
+        "emails": {
+          "@path": "$.context.traits.emails"
+        },
+        "phoneNumbers": {
+          "@path": "$.context.traits.phoneNumbers"
+        },
+        "zipCodes": {
+          "@path": "$.context.traits.zipCodes"
+        },
+        "firstName": {
+          "@path": "$.context.traits.firstName"
+        },
+        "lastName": {
+          "@path": "$.context.traits.lastName"
+        },
+        "countryCode": {
+          "@path": "$.context.traits..countryCode"
+        },
+        "external_id": {
+          "@path": "$.context.personas.external_audience_id"
+        },
+        "advertiser_id": {
+          "@path": "$.context.personas.audience_settings.advertiserId"
+        },
+        "enable_batching": true,
+        "batch_size": 500000
+      },
+      "eventSlug": "warehouse_entity_removed_track"
+    },
+    {
+      "name": "Journeys Step Entered",
+      "type": "specificEvent",
+      "partnerAction": "addToAudContactInfo",
+      "mapping": {
+        "emails": {
+          "@path": "$.context.traits.emails"
+        },
+        "phoneNumbers": {
+          "@path": "$.context.traits.phoneNumbers"
+        },
+        "zipCodes": {
+          "@path": "$.context.traits.zipCodes"
+        },
+        "firstName": {
+          "@path": "$.context.traits.firstName"
+        },
+        "lastName": {
+          "@path": "$.context.traits.lastName"
+        },
+        "countryCode": {
+          "@path": "$.context.traits..countryCode"
+        },
+        "external_id": {
+          "@path": "$.context.personas.external_audience_id"
+        },
+        "advertiser_id": {
+          "@path": "$.context.personas.audience_settings.advertiserId"
+        },
+        "enable_batching": true,
+        "batch_size": 500000
+      },
       "eventSlug": "journeys_step_entered_track"
     }
   ]

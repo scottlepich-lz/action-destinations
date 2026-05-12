@@ -1,72 +1,56 @@
 {
+  "slug": "yotpo-actions",
   "name": "Yotpo",
+  "mode": "cloud",
   "description": "Send data to Yotpo",
-  "basicOptions": ["store_id"],
-  "options": {
-    "store_id": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "The store ID for your Yotpo account",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Store ID",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The store_id property is required."]],
-      "uIMetadata": null
+  "authentication": {
+    "scheme": "oauth-managed",
+    "fields": {
+      "store_id": {
+        "label": "Store ID",
+        "description": "The store ID for your Yotpo account",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "oauth-managed",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "sendData",
-      "name": "Send Data",
+  "audienceConfig": null,
+  "actions": {
+    "sendData": {
+      "title": "Send Data",
       "description": "Send data to Yotpo",
       "platform": "cloud",
+      "defaultSubscription": "type = \"track\"",
       "hidden": false,
-      "defaultTrigger": "type = \"track\"",
-      "fields": [
-        {
-          "fieldKey": "data",
-          "type": "object",
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "data": {
           "label": "Data",
           "description": "The data to send to Yotpo",
+          "type": "object",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "data": {
-                "title": "Data",
-                "description": "The data to send to Yotpo",
-                "type": "object"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     }
-  ],
+  },
   "presets": []
 }

@@ -1,88 +1,57 @@
 {
+  "slug": "actions-nextdoor-capi",
   "name": "Nextdoor Conversions API",
-  "basicOptions": ["apiKey", "client_id", "pixel_id"],
-  "options": {
-    "apiKey": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "The Embed API Key for your account. You can find this on your settings pages.",
-      "encrypt": true,
-      "hidden": false,
-      "label": "API Key",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The apiKey property is required."]],
-      "uIMetadata": null
-    },
-    "client_id": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Your Nextdoor Advertiser ID for self serve clients can be found in your NAM account for managed your support team can provide",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Nextdoor Advertiser ID",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The client_id property is required."]],
-      "uIMetadata": null
-    },
-    "pixel_id": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Nextdoor Pixel Id. Used for deduplication when events are sent via CAPI and front end Pixel.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Nextdoor Pixel Id",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The pixel_id property is required."]],
-      "uIMetadata": null
+  "mode": "cloud",
+  "authentication": {
+    "scheme": "custom",
+    "fields": {
+      "apiKey": {
+        "label": "API Key",
+        "description": "The Embed API Key for your account. You can find this on your settings pages.",
+        "type": "password",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "client_id": {
+        "label": "Nextdoor Advertiser ID",
+        "description": "Your Nextdoor Advertiser ID for self serve clients can be found in your NAM account for managed your support team can provide",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "pixel_id": {
+        "label": "Nextdoor Pixel Id",
+        "description": "Nextdoor Pixel Id. Used for deduplication when events are sent via CAPI and front end Pixel.",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "custom",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "nextdoorPlugin",
-      "name": "Nextdoor Browser Plugin",
-      "description": "Enriches Segment payloads the Nextdoor Click ID",
-      "platform": "web",
-      "hidden": false,
-      "defaultTrigger": "type = \"track\" or type = \"identify\" or type = \"page\" or type = \"group\" or type = \"alias\"",
-      "fields": []
-    },
-    {
-      "slug": "sendConversion",
-      "name": "Send Conversion",
+  "audienceConfig": null,
+  "actions": {
+    "sendConversion": {
+      "title": "Send Conversion",
       "description": "Send Conversion Event to Nextdoor",
       "platform": "cloud",
+      "defaultSubscription": null,
       "hidden": false,
-      "defaultTrigger": null,
-      "fields": [
-        {
-          "fieldKey": "event_name",
-          "type": "string",
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "event_name": {
           "label": "Event Name",
           "description": "The name of the event to track",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": null,
           "choices": [
             {
               "label": "Custom Conversion 1",
@@ -137,104 +106,70 @@
               "value": "sign_up"
             }
           ],
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event_name": {
-                "title": "Event Name",
-                "description": "The name of the event to track",
-                "type": "string",
-                "enum": [
-                  "custom_conversion_1",
-                  "custom_conversion_2",
-                  "custom_conversion_3",
-                  "custom_conversion_4",
-                  "custom_conversion_5",
-                  "custom_conversion_6",
-                  "custom_conversion_7",
-                  "custom_conversion_8",
-                  "custom_conversion_9",
-                  "custom_conversion_10",
-                  "lead",
-                  "purchase",
-                  "sign_up"
-                ]
-              }
-            },
-            "required": ["event_name"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "event_id",
-          "type": "string",
+        "event_id": {
           "label": "Event ID",
           "description": "A unique ID for the event. This is used to deduplicate events sent by the browser and server.",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event_id": {
-                "title": "Event ID",
-                "description": "A unique ID for the event. This is used to deduplicate events sent by the browser and server.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "event_time",
-          "type": "string",
+        "event_time": {
           "label": "Event Time",
           "description": "UCT Timestamp with ISO 8601 format. For example, 2022-11-23T03:30:52Z",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.timestamp"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event_time": {
-                "title": "Event Time",
-                "description": "UCT Timestamp with ISO 8601 format. For example, 2022-11-23T03:30:52Z",
-                "type": "string"
-              }
-            },
-            "required": ["event_time"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "action_source",
-          "type": "string",
+        "action_source": {
           "label": "Action Source",
           "description": "Indicates the channel through which conversion happened.",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": null,
           "choices": [
             {
               "label": "email",
@@ -269,187 +204,117 @@
               "value": "custom_conversion_8"
             }
           ],
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "action_source": {
-                "title": "Action Source",
-                "description": "Indicates the channel through which conversion happened.",
-                "type": "string",
-                "enum": [
-                  "email",
-                  "website",
-                  "app",
-                  "phone_call",
-                  "chat",
-                  "physical_store",
-                  "system_generated",
-                  "custom_conversion_8"
-                ]
-              }
-            },
-            "required": ["action_source"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "action_source_url",
-          "type": "string",
+        "action_source_url": {
           "label": "Action Source url",
           "description": "The browser URL where the event happened (required for web events).",
-          "defaultValue": {
-            "@path": "$.context.page.url"
-          },
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "action_source_url": {
-                "title": "Action Source url",
-                "description": "The browser URL where the event happened (required for web events).",
-                "type": "string"
-              }
-            },
-            "required": [],
-            "allOf": [
-              {
-                "if": {
-                  "required": ["action_source"],
-                  "properties": {
-                    "action_source": {
-                      "const": "website"
-                    }
-                  }
-                },
-                "then": {
-                  "required": ["action_source_url"]
-                }
-              }
-            ]
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.page.url"
           },
-          "dependsOn": null,
-          "displayMetadata": {
-            "conditionallyRequired": {
-              "conditions": [
-                {
-                  "fieldKey": "action_source",
-                  "operator": "is",
-                  "value": "website"
-                }
-              ]
-            }
-          }
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "delivery_optimization",
-          "type": "boolean",
+        "delivery_optimization": {
           "label": "Delivery Optimization",
           "description": "True indicates data can be used for optimization. False indicates the data will only be used for attribution",
-          "defaultValue": true,
+          "type": "boolean",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "delivery_optimization": {
-                "title": "Delivery Optimization",
-                "description": "True indicates data can be used for optimization. False indicates the data will only be used for attribution",
-                "type": "boolean"
-              }
-            },
-            "required": ["delivery_optimization"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "test_event",
-          "type": "boolean",
+        "test_event": {
           "label": "Test Event",
           "description": "Flag to indicate if this is a test event.",
-          "defaultValue": false,
+          "type": "boolean",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "test_event": {
-                "title": "Test Event",
-                "description": "Flag to indicate if this is a test event.",
-                "type": "boolean"
-              }
-            },
-            "required": ["test_event"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": false,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "partner_id",
-          "type": "string",
+        "partner_id": {
           "label": "Partner Id",
           "description": "ID of partners like Segment",
-          "defaultValue": "segment",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": "segment",
           "choices": [
             {
               "label": "Segment",
               "value": "segment"
             }
           ],
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "partner_id": {
-                "title": "Partner Id",
-                "description": "ID of partners like Segment",
-                "type": "string",
-                "enum": ["segment"]
-              }
-            },
-            "required": ["partner_id"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "customer",
-          "type": "object",
+        "customer": {
           "label": "Customer Data",
           "description": "Customer profile data used to match with Nextdoor users. At least one of the fields is required.",
-          "defaultValue": {
+          "type": "object",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "email": {
               "@if": {
                 "exists": {
@@ -597,100 +462,280 @@
               "@path": "$.context.ip"
             }
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "defaultObjectUI": "keyvalue",
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "customer": {
-                "title": "Customer Data",
-                "description": "Customer profile data used to match with Nextdoor users. At least one of the fields is required.",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": false,
-                "properties": {
-                  "email": {
-                    "title": "Email",
-                    "description": "Customer email address",
-                    "type": "string"
-                  },
-                  "phone_number": {
-                    "title": "Phone Number",
-                    "description": "Phone number format should consist of exactly ten digits, devoid of any special characters or international country codes e.g. 4129614932",
-                    "type": "string"
-                  },
-                  "first_name": {
-                    "title": "First Name",
-                    "description": "Customer first name.",
-                    "type": "string"
-                  },
-                  "last_name": {
-                    "title": "Last Name",
-                    "description": "Customer last name.",
-                    "type": "string"
-                  },
-                  "date_of_birth": {
-                    "title": "Date of Birth",
-                    "description": "Customer date of birth in ISO 8601 format. For example, 1990-01-01",
-                    "type": "string"
-                  },
-                  "street_address": {
-                    "title": "Street Address",
-                    "description": "Customer street address.",
-                    "type": "string"
-                  },
-                  "city": {
-                    "title": "City",
-                    "description": "Customer city.",
-                    "type": "string"
-                  },
-                  "state": {
-                    "title": "State",
-                    "description": "Customer State.",
-                    "type": "string"
-                  },
-                  "country": {
-                    "title": "Customer Country",
-                    "description": "Customer Customer country code (2-letter country codes in ISO 3166-1 alpha-2).",
-                    "type": "string"
-                  },
-                  "zip_code": {
-                    "title": "Zip Code",
-                    "description": "Customer Zip code.",
-                    "type": "string"
-                  },
-                  "click_id": {
-                    "title": "Nextdoor Click ID",
-                    "description": "Next Door Click ID - ndclid parameter from the URL",
-                    "type": "string"
-                  },
-                  "client_ip_address": {
-                    "title": "Customer IP Address",
-                    "description": "Customer IP Address Must be a valid IPV4 or IPV6 address.",
-                    "type": "string"
-                  }
-                },
-                "required": []
-              }
+          "placeholder": null,
+          "properties": {
+            "email": {
+              "label": "Email",
+              "description": "Customer email address",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             },
-            "required": ["customer"]
+            "phone_number": {
+              "label": "Phone Number",
+              "description": "Phone number format should consist of exactly ten digits, devoid of any special characters or international country codes e.g. 4129614932",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "first_name": {
+              "label": "First Name",
+              "description": "Customer first name.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "last_name": {
+              "label": "Last Name",
+              "description": "Customer last name.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "date_of_birth": {
+              "label": "Date of Birth",
+              "description": "Customer date of birth in ISO 8601 format. For example, 1990-01-01",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "street_address": {
+              "label": "Street Address",
+              "description": "Customer street address.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "city": {
+              "label": "City",
+              "description": "Customer city.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "state": {
+              "label": "State",
+              "description": "Customer State.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "country": {
+              "label": "Customer Country",
+              "description": "Customer Customer country code (2-letter country codes in ISO 3166-1 alpha-2).",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "zip_code": {
+              "label": "Zip Code",
+              "description": "Customer Zip code.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "click_id": {
+              "label": "Nextdoor Click ID",
+              "description": "Next Door Click ID - ndclid parameter from the URL",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "client_ip_address": {
+              "label": "Customer IP Address",
+              "description": "Customer IP Address Must be a valid IPV4 or IPV6 address.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": "keyvalue",
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "custom",
-          "type": "object",
+        "custom": {
           "label": "Custom Data",
           "description": "Custom objects contains fields specific to advertisers that are not already covered in standard fields.",
-          "defaultValue": {
+          "type": "object",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "order_value": {
               "@path": "$.properties.total"
             },
@@ -702,61 +747,129 @@
             },
             "delivery_category": "not_specified"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "defaultObjectUI": "keyvalue",
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "custom": {
-                "title": "Custom Data",
-                "description": "Custom objects contains fields specific to advertisers that are not already covered in standard fields.",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": false,
-                "properties": {
-                  "order_value": {
-                    "title": "Order Value",
-                    "description": "Required for purchase events. Total numeric value associated with the event. E.g. 99.99 denotes $99.99 USD. Currency is specified in the Currency field.",
-                    "type": "number"
-                  },
-                  "currency": {
-                    "title": "Currency",
-                    "description": "Currency of the order value. Use the 3-letter currency code from ISO 4217 standard.",
-                    "type": "string"
-                  },
-                  "order_id": {
-                    "title": "Order ID",
-                    "description": "The order ID for this transaction. Required for offline events.",
-                    "type": "string"
-                  },
-                  "delivery_category": {
-                    "title": "Delivery Category",
-                    "description": "How a product is delivered",
-                    "type": "string",
-                    "enum": ["not_specified", "in_store", "curbside", "home_delivery"]
-                  }
-                },
-                "required": ["delivery_category"]
-              }
+          "placeholder": null,
+          "properties": {
+            "order_value": {
+              "label": "Order Value",
+              "description": "Required for purchase events. Total numeric value associated with the event. E.g. 99.99 denotes $99.99 USD. Currency is specified in the Currency field.",
+              "type": "number",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             },
-            "required": []
+            "currency": {
+              "label": "Currency",
+              "description": "Currency of the order value. Use the 3-letter currency code from ISO 4217 standard.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "order_id": {
+              "label": "Order ID",
+              "description": "The order ID for this transaction. Required for offline events.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "delivery_category": {
+              "label": "Delivery Category",
+              "description": "How a product is delivered",
+              "type": "string",
+              "required": true,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": [
+                {
+                  "label": "Not specified",
+                  "value": "not_specified"
+                },
+                {
+                  "label": "In store",
+                  "value": "in_store"
+                },
+                {
+                  "label": "Curbside",
+                  "value": "curbside"
+                },
+                {
+                  "label": "Home Delivery",
+                  "value": "home_delivery"
+                }
+              ],
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": "keyvalue",
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "product_context",
-          "type": "object",
+        "product_context": {
           "label": "Product Context",
           "description": "Product details associated with the event.",
-          "defaultValue": {
+          "type": "object",
+          "required": false,
+          "multiple": true,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@arrayPath": [
               "$.properties.products",
               {
@@ -772,57 +885,91 @@
               }
             ]
           },
-          "required": false,
-          "multiple": true,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": true,
-            "properties": {
-              "product_context": {
-                "title": "Product Context",
-                "description": "Product details associated with the event.",
-                "type": "array",
-                "items": {
-                  "$schema": "http://json-schema.org/schema#",
-                  "type": "object",
-                  "additionalProperties": true,
-                  "properties": {
-                    "id": {
-                      "title": "Product ID",
-                      "description": "Product ID",
-                      "type": "string"
-                    },
-                    "quantity": {
-                      "title": "Product Quantity",
-                      "description": "Product Quantity",
-                      "type": "number"
-                    },
-                    "item_price": {
-                      "title": "Product Price",
-                      "description": "Product Price",
-                      "type": "number"
-                    }
-                  },
-                  "required": ["id"]
-                }
-              }
+          "placeholder": null,
+          "properties": {
+            "id": {
+              "label": "Product ID",
+              "description": "Product ID",
+              "type": "string",
+              "required": true,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             },
-            "required": []
+            "quantity": {
+              "label": "Product Quantity",
+              "description": "Product Quantity",
+              "type": "number",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "item_price": {
+              "label": "Product Price",
+              "description": "Product Price",
+              "type": "number",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "app",
-          "type": "object",
+        "app": {
           "label": "Mobile App Event Parameters",
           "description": "Data about the source Mobile app. Required for app events",
-          "defaultValue": {
+          "type": "object",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "app_id": {
               "@path": "$.context.app.name"
             },
@@ -836,57 +983,125 @@
               "@path": "$.context.app.version"
             }
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "defaultObjectUI": "keyvalue",
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "app": {
-                "title": "Mobile App Event Parameters",
-                "description": "Data about the source Mobile app. Required for app events",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": false,
-                "properties": {
-                  "app_id": {
-                    "title": "App Id",
-                    "description": "A unique ID for advertisers mobile app ID from App store and Google Play Store.",
-                    "type": "string"
-                  },
-                  "app_tracking_enabled": {
-                    "title": "App Tracking Enabled",
-                    "description": "Users opt out settings for ATT",
-                    "type": "boolean"
-                  },
-                  "platform": {
-                    "title": "App Platfrom",
-                    "description": "Mobile app platform",
-                    "type": "string",
-                    "enum": ["ios", "android"]
-                  },
-                  "app_version": {
-                    "title": "App Version",
-                    "description": "Mobile app version",
-                    "type": "string"
-                  }
-                },
-                "required": []
-              }
+          "placeholder": null,
+          "properties": {
+            "app_id": {
+              "label": "App Id",
+              "description": "A unique ID for advertisers mobile app ID from App store and Google Play Store.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             },
-            "required": []
+            "app_tracking_enabled": {
+              "label": "App Tracking Enabled",
+              "description": "Users opt out settings for ATT",
+              "type": "boolean",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "platform": {
+              "label": "App Platfrom",
+              "description": "Mobile app platform",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": [
+                {
+                  "label": "iOS",
+                  "value": "ios"
+                },
+                {
+                  "label": "Android",
+                  "value": "android"
+                }
+              ],
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "app_version": {
+              "label": "App Version",
+              "description": "Mobile app version",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": "keyvalue",
+          "disabledInputMethods": null
         }
-      ]
+      }
+    },
+    "nextdoorPlugin": {
+      "title": "Nextdoor Browser Plugin",
+      "description": "Enriches Segment payloads the Nextdoor Click ID",
+      "platform": "web",
+      "defaultSubscription": "type = \"track\" or type = \"identify\" or type = \"page\" or type = \"group\" or type = \"alias\"",
+      "hidden": false,
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {}
     }
-  ],
+  },
   "presets": []
 }

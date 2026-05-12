@@ -1,626 +1,364 @@
 {
+  "slug": "actions-kafka",
   "name": "Kafka",
+  "mode": "cloud",
   "description": "Send data to a Kafka topic",
-  "basicOptions": [
-    "clientId",
-    "brokers",
-    "mechanism",
-    "username",
-    "password",
-    "accessKeyId",
-    "secretAccessKey",
-    "authorizationIdentity",
-    "ssl_enabled",
-    "ssl_ca",
-    "ssl_key",
-    "ssl_cert",
-    "ssl_reject_unauthorized_ca"
-  ],
-  "options": {
-    "clientId": {
-      "tags": ["authentication:test"],
-      "default": "segment-actions-kafka-producer",
-      "description": "The client ID for your Kafka instance. Defaults to 'segment-actions-kafka-producer'.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Client ID",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The clientId property is required."]],
-      "uIMetadata": null
-    },
-    "brokers": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "The brokers for your Kafka instance, in the format of `host:port`. E.g. localhost:9092. Accepts a comma delimited string.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Brokers",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The brokers property is required."]],
-      "uIMetadata": null
-    },
-    "mechanism": {
-      "tags": ["authentication:test"],
-      "default": "plain",
-      "description": "Select the Authentication Mechanism to use. For SCRAM or PLAIN populate the 'Username' and 'Password' fields. For 'Client Certificate' populated the 'SSL Client Key' and 'SSL Client Certificate' fields",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Authentication Mechanism",
-      "private": true,
-      "scope": "event_destination",
-      "type": "select",
-      "options": [
-        {
-          "value": "plain",
-          "label": "Plain",
-          "text": "Plain"
-        },
-        {
-          "value": "scram-sha-256",
-          "label": "SCRAM-SHA-256",
-          "text": "SCRAM-SHA-256"
-        },
-        {
-          "value": "scram-sha-512",
-          "label": "SCRAM-SHA-512",
-          "text": "SCRAM-SHA-512"
-        },
-        {
-          "value": "client-cert-auth",
-          "label": "Client Certificate",
-          "text": "Client Certificate"
-        }
-      ],
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The mechanism property is required."]],
-      "uIMetadata": null
-    },
-    "username": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "The username for your Kafka instance. Should be populated only if using PLAIN or SCRAM Authentication Mechanisms.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Username",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": {
-        "match": "any",
-        "conditions": [
+  "authentication": {
+    "scheme": "custom",
+    "fields": {
+      "clientId": {
+        "label": "Client ID",
+        "description": "The client ID for your Kafka instance. Defaults to 'segment-actions-kafka-producer'.",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": "segment-actions-kafka-producer"
+      },
+      "brokers": {
+        "label": "Brokers",
+        "description": "The brokers for your Kafka instance, in the format of `host:port`. E.g. localhost:9092. Accepts a comma delimited string.",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "mechanism": {
+        "label": "Authentication Mechanism",
+        "description": "Select the Authentication Mechanism to use. For SCRAM or PLAIN populate the 'Username' and 'Password' fields. For 'Client Certificate' populated the 'SSL Client Key' and 'SSL Client Certificate' fields",
+        "type": "string",
+        "required": true,
+        "choices": [
           {
-            "fieldKey": "mechanism",
-            "operator": "is",
+            "label": "Plain",
             "value": "plain"
           },
           {
-            "fieldKey": "mechanism",
-            "operator": "is",
+            "label": "SCRAM-SHA-256",
             "value": "scram-sha-256"
           },
           {
-            "fieldKey": "mechanism",
-            "operator": "is",
+            "label": "SCRAM-SHA-512",
             "value": "scram-sha-512"
-          }
-        ]
-      },
-      "validators": [],
-      "uIMetadata": null
-    },
-    "password": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "The password for your Kafka instance. Should only be populated if using PLAIN or SCRAM Authentication Mechanisms.",
-      "encrypt": true,
-      "hidden": false,
-      "label": "Password",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": {
-        "match": "any",
-        "conditions": [
-          {
-            "fieldKey": "mechanism",
-            "operator": "is",
-            "value": "plain"
           },
           {
-            "fieldKey": "mechanism",
-            "operator": "is",
-            "value": "scram-sha-256"
-          },
-          {
-            "fieldKey": "mechanism",
-            "operator": "is",
-            "value": "scram-sha-512"
-          }
-        ]
-      },
-      "validators": [],
-      "uIMetadata": null
-    },
-    "accessKeyId": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "The Access Key ID for your AWS IAM instance. Must be populated if using AWS IAM Authentication Mechanism.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "AWS Access Key ID",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": {
-        "conditions": [
-          {
-            "fieldKey": "mechanism",
-            "operator": "is",
-            "value": "aws"
-          }
-        ]
-      },
-      "validators": [],
-      "uIMetadata": null
-    },
-    "secretAccessKey": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "The Secret Key for your AWS IAM instance. Must be populated if using AWS IAM Authentication Mechanism.",
-      "encrypt": true,
-      "hidden": false,
-      "label": "AWS Secret Key",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": {
-        "conditions": [
-          {
-            "fieldKey": "mechanism",
-            "operator": "is",
-            "value": "aws"
-          }
-        ]
-      },
-      "validators": [],
-      "uIMetadata": null
-    },
-    "authorizationIdentity": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "AWS IAM role ARN used for authorization. This field is optional, and should only be populated if using the AWS IAM Authentication Mechanism.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "AWS Authorization Identity",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": {
-        "conditions": [
-          {
-            "fieldKey": "mechanism",
-            "operator": "is",
-            "value": "aws"
-          }
-        ]
-      },
-      "validators": [],
-      "uIMetadata": null
-    },
-    "ssl_enabled": {
-      "tags": ["authentication:test"],
-      "default": true,
-      "description": "Indicates if SSL should be enabled.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "SSL Enabled",
-      "private": true,
-      "scope": "event_destination",
-      "type": "boolean",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [],
-      "uIMetadata": null
-    },
-    "ssl_ca": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "The Certificate Authority for your Kafka instance. Exclude the first and last lines from the file. i.e `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----`.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "SSL Certificate Authority",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [],
-      "uIMetadata": null
-    },
-    "ssl_key": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "The Client Key for your Kafka instance. Exclude the first and last lines from the file. i.e `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----`.",
-      "encrypt": true,
-      "hidden": false,
-      "label": "SSL Client Key",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": {
-        "conditions": [
-          {
-            "fieldKey": "mechanism",
-            "operator": "is",
+            "label": "Client Certificate",
             "value": "client-cert-auth"
           }
-        ]
+        ],
+        "default": "plain"
       },
-      "validators": [],
-      "uIMetadata": null
-    },
-    "ssl_cert": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "The Certificate Authority for your Kafka instance. Exclude the first and last lines from the file. i.e `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----`.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "SSL Client Certificate",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": {
-        "conditions": [
-          {
-            "fieldKey": "mechanism",
-            "operator": "is",
-            "value": "client-cert-auth"
-          }
-        ]
+      "username": {
+        "label": "Username",
+        "description": "The username for your Kafka instance. Should be populated only if using PLAIN or SCRAM Authentication Mechanisms.",
+        "type": "string",
+        "required": false,
+        "choices": null,
+        "default": null
       },
-      "validators": [],
-      "uIMetadata": null
-    },
-    "ssl_reject_unauthorized_ca": {
-      "tags": ["authentication:test"],
-      "default": true,
-      "description": "Whether to reject unauthorized CAs or not. This can be useful when testing, but is unadvised in Production.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "SSL - Reject Unauthorized Certificate Authority",
-      "private": true,
-      "scope": "event_destination",
-      "type": "boolean",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [],
-      "uIMetadata": null
+      "password": {
+        "label": "Password",
+        "description": "The password for your Kafka instance. Should only be populated if using PLAIN or SCRAM Authentication Mechanisms.",
+        "type": "password",
+        "required": false,
+        "choices": null,
+        "default": null
+      },
+      "accessKeyId": {
+        "label": "AWS Access Key ID",
+        "description": "The Access Key ID for your AWS IAM instance. Must be populated if using AWS IAM Authentication Mechanism.",
+        "type": "string",
+        "required": false,
+        "choices": null,
+        "default": null
+      },
+      "secretAccessKey": {
+        "label": "AWS Secret Key",
+        "description": "The Secret Key for your AWS IAM instance. Must be populated if using AWS IAM Authentication Mechanism.",
+        "type": "password",
+        "required": false,
+        "choices": null,
+        "default": null
+      },
+      "authorizationIdentity": {
+        "label": "AWS Authorization Identity",
+        "description": "AWS IAM role ARN used for authorization. This field is optional, and should only be populated if using the AWS IAM Authentication Mechanism.",
+        "type": "string",
+        "required": false,
+        "choices": null,
+        "default": null
+      },
+      "ssl_enabled": {
+        "label": "SSL Enabled",
+        "description": "Indicates if SSL should be enabled.",
+        "type": "boolean",
+        "required": false,
+        "choices": null,
+        "default": true
+      },
+      "ssl_ca": {
+        "label": "SSL Certificate Authority",
+        "description": "The Certificate Authority for your Kafka instance. Exclude the first and last lines from the file. i.e `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----`.",
+        "type": "string",
+        "required": false,
+        "choices": null,
+        "default": null
+      },
+      "ssl_key": {
+        "label": "SSL Client Key",
+        "description": "The Client Key for your Kafka instance. Exclude the first and last lines from the file. i.e `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----`.",
+        "type": "password",
+        "required": false,
+        "choices": null,
+        "default": null
+      },
+      "ssl_cert": {
+        "label": "SSL Client Certificate",
+        "description": "The Certificate Authority for your Kafka instance. Exclude the first and last lines from the file. i.e `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----`.",
+        "type": "string",
+        "required": false,
+        "choices": null,
+        "default": null
+      },
+      "ssl_reject_unauthorized_ca": {
+        "label": "SSL - Reject Unauthorized Certificate Authority",
+        "description": "Whether to reject unauthorized CAs or not. This can be useful when testing, but is unadvised in Production.",
+        "type": "boolean",
+        "required": false,
+        "choices": null,
+        "default": true
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "custom",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "send",
-      "name": "Send",
+  "audienceConfig": null,
+  "actions": {
+    "send": {
+      "title": "Send",
       "description": "Send data to a Kafka topic",
       "platform": "cloud",
+      "defaultSubscription": "type = \"track\" or type = \"identify\" or type = \"page\" or type = \"screen\" or type = \"group\"",
       "hidden": false,
-      "defaultTrigger": "type = \"track\" or type = \"identify\" or type = \"page\" or type = \"screen\" or type = \"group\"",
-      "fields": [
-        {
-          "fieldKey": "topic",
-          "type": "string",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "topic": {
           "label": "Topic",
           "description": "The Kafka topic to send messages to. This field auto-populates from your Kafka instance.",
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": true,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "topic": {
-                "title": "Topic",
-                "description": "The Kafka topic to send messages to. This field auto-populates from your Kafka instance.",
-                "type": "string"
-              }
-            },
-            "required": ["topic"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": true,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "payload",
-          "type": "object",
+        "payload": {
           "label": "Payload",
           "description": "The data to send to Kafka",
-          "defaultValue": {
-            "@path": "$."
-          },
+          "type": "object",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "payload": {
-                "title": "Payload",
-                "description": "The data to send to Kafka",
-                "type": "object"
-              }
-            },
-            "required": ["payload"]
+          "dynamic": false,
+          "default": {
+            "@path": "$."
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "headers",
-          "type": "object",
+        "headers": {
           "label": "Headers",
           "description": "Header data to send to Kafka. Format is Header key, Header value (optional).",
+          "type": "object",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
           "defaultObjectUI": "keyvalue:only",
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "headers": {
-                "title": "Headers",
-                "description": "Header data to send to Kafka. Format is Header key, Header value (optional).",
-                "type": "object"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "partition",
-          "type": "integer",
+        "partition": {
           "label": "Partition",
           "description": "The partition to send the message to (optional)",
+          "type": "integer",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "partition": {
-                "title": "Partition",
-                "description": "The partition to send the message to (optional)",
-                "type": "integer"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "default_partition",
-          "type": "integer",
+        "default_partition": {
           "label": "Default Partition",
           "description": "The default partition to send the message to (optional)",
+          "type": "integer",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "default_partition": {
-                "title": "Default Partition",
-                "description": "The default partition to send the message to (optional)",
-                "type": "integer"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "key",
-          "type": "string",
+        "key": {
           "label": "Message Key",
           "description": "The key for the message (optional)",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "key": {
-                "title": "Message Key",
-                "description": "The key for the message (optional)",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Batch Data to Kafka?",
           "description": "If true, Segment will batch events before sending to Kafka.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Batch Data to Kafka?",
-                "description": "If true, Segment will batch events before sending to Kafka.",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_keys",
-          "type": "string",
+        "batch_keys": {
           "label": "Batch Keys",
           "description": "The keys to use for batching the events.",
-          "defaultValue": ["topic", "partition", "default_partition"],
+          "type": "string",
           "required": false,
           "multiple": true,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": [
+            "topic",
+            "partition",
+            "default_partition"
+          ],
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_keys": {
-                "title": "Batch Keys",
-                "description": "The keys to use for batching the events.",
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_bytes",
-          "type": "number",
+        "batch_bytes": {
           "label": "Batch Bytes",
           "description": "Specifies the maximum number of bytes to batch before sending. The default is 1 MB, though the maximum allowed depends on the Kafka cluster. Smaller batch sizes result in more frequent requests to the cluster. Minimum is 5 KB.",
-          "defaultValue": 1000000,
+          "type": "number",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": 1000000,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_bytes": {
-                "title": "Batch Bytes",
-                "description": "Specifies the maximum number of bytes to batch before sending. The default is 1 MB, though the maximum allowed depends on the Kafka cluster. Smaller batch sizes result in more frequent requests to the cluster. Minimum is 5 KB.",
-                "type": "number",
-                "minimum": 5000
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
           "minimum": 5000,
-          "displayMetadata": null
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_size",
-          "type": "number",
+        "batch_size": {
           "label": "Batch Size",
           "description": "Max batch size to send to Kafka",
-          "defaultValue": 1002,
+          "type": "number",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": 1002,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size": {
-                "title": "Batch Size",
-                "description": "Max batch size to send to Kafka",
-                "type": "number"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     }
-  ],
+  },
   "presets": []
 }

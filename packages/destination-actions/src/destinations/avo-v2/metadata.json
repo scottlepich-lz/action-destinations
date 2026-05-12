@@ -1,455 +1,329 @@
 {
+  "slug": "actions-avo-v2",
   "name": "Avo Inspector v2",
-  "basicOptions": ["apiKey", "publicEncryptionKey", "env", "appVersionPropertyName"],
-  "options": {
-    "apiKey": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Avo Inspector API Key can be found in the Inspector setup page on your source in Avo.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Avo Inspector API Key",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The apiKey property is required."]],
-      "uIMetadata": null
-    },
-    "publicEncryptionKey": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Optional. Enables verification of the property values against your Tracking Plan (e.g. allowed values, min/max constraints). Values are end-to-end encrypted and Avo can not decrypt them. Read more: https://www.avo.app/docs/inspector/connect-inspector-to-segment#property-value-validation-optional",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Avo Inspector Public Encryption Key",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [],
-      "uIMetadata": null
-    },
-    "env": {
-      "tags": ["authentication:test"],
-      "default": "prod",
-      "description": "Avo Inspector Environment",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Environment",
-      "private": true,
-      "scope": "event_destination",
-      "type": "select",
-      "options": [
-        {
-          "value": "dev",
-          "label": "dev",
-          "text": "dev"
-        },
-        {
-          "value": "staging",
-          "label": "staging",
-          "text": "staging"
-        },
-        {
-          "value": "prod",
-          "label": "prod",
-          "text": "prod"
-        }
-      ],
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The env property is required."]],
-      "uIMetadata": null
-    },
-    "appVersionPropertyName": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "If you send a custom event property on all events that contains the app version, please enter the name of that property here (e.g. “app_version”). If you do not have a custom event property for the app version, please leave this field empty.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "App Version Property",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [],
-      "uIMetadata": null
+  "mode": "cloud",
+  "authentication": {
+    "scheme": "custom",
+    "fields": {
+      "apiKey": {
+        "label": "Avo Inspector API Key",
+        "description": "Avo Inspector API Key can be found in the Inspector setup page on your source in Avo.",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "publicEncryptionKey": {
+        "label": "Avo Inspector Public Encryption Key",
+        "description": "Optional. Enables verification of the property values against your Tracking Plan (e.g. allowed values, min/max constraints). Values are end-to-end encrypted and Avo can not decrypt them. Read more: https://www.avo.app/docs/inspector/connect-inspector-to-segment#property-value-validation-optional",
+        "type": "string",
+        "required": false,
+        "choices": null,
+        "default": null
+      },
+      "env": {
+        "label": "Environment",
+        "description": "Avo Inspector Environment",
+        "type": "string",
+        "required": true,
+        "choices": [
+          {
+            "label": "dev",
+            "value": "dev"
+          },
+          {
+            "label": "staging",
+            "value": "staging"
+          },
+          {
+            "label": "prod",
+            "value": "prod"
+          }
+        ],
+        "default": "prod"
+      },
+      "appVersionPropertyName": {
+        "label": "App Version Property",
+        "description": "If you send a custom event property on all events that contains the app version, please enter the name of that property here (e.g. “app_version”). If you do not have a custom event property for the app version, please leave this field empty.",
+        "type": "string",
+        "required": false,
+        "choices": null,
+        "default": null
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "custom",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "sendSchemaToInspector",
-      "name": "Track Schema From Event",
+  "audienceConfig": null,
+  "actions": {
+    "sendSchemaToInspector": {
+      "title": "Track Schema From Event",
       "description": "Sends event schema to the Avo Inspector API",
       "platform": "cloud",
+      "defaultSubscription": "type = \"track\"",
       "hidden": false,
-      "defaultTrigger": "type = \"track\"",
-      "fields": [
-        {
-          "fieldKey": "event",
-          "type": "string",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "event": {
           "label": "Event Name",
           "description": "Name of the event being sent",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.event"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event": {
-                "title": "Event Name",
-                "description": "Name of the event being sent",
-                "type": "string"
-              }
-            },
-            "required": ["event"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "properties",
-          "type": "object",
+        "properties": {
           "label": "Properties",
           "description": "Properties of the event being sent",
-          "defaultValue": {
+          "type": "object",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.properties"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "properties": {
-                "title": "Properties",
-                "description": "Properties of the event being sent",
-                "type": "object"
-              }
-            },
-            "required": ["properties"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "messageId",
-          "type": "string",
+        "messageId": {
           "label": "Message ID",
           "description": "Message ID of the event being sent",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.messageId"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "messageId": {
-                "title": "Message ID",
-                "description": "Message ID of the event being sent",
-                "type": "string"
-              }
-            },
-            "required": ["messageId"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "createdAt",
-          "type": "string",
+        "createdAt": {
           "label": "Created At",
           "description": "Timestamp of when the event was sent",
-          "defaultValue": {
-            "@path": "$.timestamp"
-          },
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "createdAt": {
-                "title": "Created At",
-                "description": "Timestamp of when the event was sent",
-                "type": "string"
-              }
-            },
-            "required": ["createdAt"]
+          "dynamic": false,
+          "default": {
+            "@path": "$.timestamp"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "appVersion",
-          "type": "string",
+        "appVersion": {
           "label": "App Version",
           "description": "Version of the app that sent the event",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.app.version"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "appVersion": {
-                "title": "App Version",
-                "description": "Version of the app that sent the event",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "appName",
-          "type": "string",
+        "appName": {
           "label": "App Name",
           "description": "Name of the app that sent the event",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.app.name"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "appName": {
-                "title": "App Name",
-                "description": "Name of the app that sent the event",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "pageUrl",
-          "type": "string",
+        "pageUrl": {
           "label": "Page URL",
           "description": "URL of the page that sent the event",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.page.url"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "pageUrl": {
-                "title": "Page URL",
-                "description": "URL of the page that sent the event",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "anonymousId",
-          "type": "string",
+        "anonymousId": {
           "label": "Anonymous ID",
           "description": "Anonymous ID of the user. Used as stream identifier for batching and event spec fetching.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.anonymousId"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "anonymousId": {
-                "title": "Anonymous ID",
-                "description": "Anonymous ID of the user. Used as stream identifier for batching and event spec fetching.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "userId",
-          "type": "string",
+        "userId": {
           "label": "User ID",
           "description": "User ID of the user. Used as fallback stream identifier (hashed) when anonymousId is not available.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.userId"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "userId": {
-                "title": "User ID",
-                "description": "User ID of the user. Used as fallback stream identifier (hashed) when anonymousId is not available.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_size",
-          "type": "number",
+        "batch_size": {
           "label": "Batch Size",
           "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-          "defaultValue": 10,
+          "type": "number",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "hidden": true,
+          "dynamic": false,
+          "default": 10,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
           "readOnly": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size": {
-                "title": "Batch Size",
-                "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-                "type": "number"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "hidden": true,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_keys",
-          "type": "string",
+        "batch_keys": {
           "label": "Batch Keys",
           "description": "The keys to use for batching events together.",
-          "defaultValue": ["anonymousId", "userId"],
+          "type": "string",
           "required": false,
           "multiple": true,
+          "allowNull": false,
+          "dynamic": false,
+          "default": [
+            "anonymousId",
+            "userId"
+          ],
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_keys": {
-                "title": "Batch Keys",
-                "description": "The keys to use for batching events together.",
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
-          "label": "Enable Batching?",
-          "description": "When enabled, Segment will send events in batches.",
-          "defaultValue": false,
-          "required": false,
-          "multiple": false,
-          "dynamic": false,
-          "allowNull": false,
-          "choices": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     }
-  ],
+  },
   "presets": [
     {
-      "partnerAction": "sendSchemaToInspector",
       "name": "Track Schema From Event",
+      "type": "automatic",
+      "partnerAction": "sendSchemaToInspector",
       "subscribe": "type = \"track\"",
       "mapping": {
         "event": {
@@ -480,9 +354,12 @@
           "@path": "$.userId"
         },
         "batch_size": 10,
-        "batch_keys": ["anonymousId", "userId"]
+        "batch_keys": [
+          "anonymousId",
+          "userId"
+        ]
       },
-      "type": "automatic"
+      "eventSlug": null
     }
   ]
 }

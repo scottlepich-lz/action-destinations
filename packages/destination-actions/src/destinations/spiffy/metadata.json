@@ -1,156 +1,103 @@
 {
+  "slug": "actions-spiffy",
   "name": "Spiffy",
-  "basicOptions": ["org_id", "api_key", "environment"],
-  "options": {
-    "org_id": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Spiffy Org ID",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Organization ID",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The org_id property is required."]],
-      "uIMetadata": null
-    },
-    "api_key": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Spiffy Org API Key",
-      "encrypt": true,
-      "hidden": false,
-      "label": "API Key",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The api_key property is required."]],
-      "uIMetadata": null
-    },
-    "environment": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Spiffy Org Environment",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Spiffy Environment",
-      "private": true,
-      "scope": "event_destination",
-      "type": "select",
-      "options": [
-        {
-          "value": "prod",
-          "label": "Production",
-          "text": "Production"
-        },
-        {
-          "value": "dev",
-          "label": "Development",
-          "text": "Development"
-        }
-      ],
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The environment property is required."]],
-      "uIMetadata": null
+  "mode": "cloud",
+  "authentication": {
+    "scheme": "custom",
+    "fields": {
+      "org_id": {
+        "label": "Organization ID",
+        "description": "Spiffy Org ID",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "api_key": {
+        "label": "API Key",
+        "description": "Spiffy Org API Key",
+        "type": "password",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "environment": {
+        "label": "Spiffy Environment",
+        "description": "Spiffy Org Environment",
+        "type": "string",
+        "required": true,
+        "choices": [
+          {
+            "value": "prod",
+            "label": "Production"
+          },
+          {
+            "value": "dev",
+            "label": "Development"
+          }
+        ],
+        "default": null
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "custom",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "send",
-      "name": "Send",
+  "audienceConfig": null,
+  "actions": {
+    "send": {
+      "title": "Send",
       "description": "Send data to Spiffy.AI",
       "platform": "cloud",
+      "defaultSubscription": "type = \"track\" or type = \"identify\" or type = \"page\" or type = \"screen\" or type = \"group\"",
       "hidden": false,
-      "defaultTrigger": "type = \"track\" or type = \"identify\" or type = \"page\" or type = \"screen\" or type = \"group\"",
-      "fields": [
-        {
-          "fieldKey": "payload",
-          "type": "object",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "payload": {
           "label": "Payload",
           "description": "The data to send to Spiffy.AI",
-          "defaultValue": {
-            "@path": "$."
-          },
+          "type": "object",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "payload": {
-                "title": "Payload",
-                "description": "The data to send to Spiffy.AI",
-                "type": "object"
-              }
-            },
-            "required": ["payload"]
+          "dynamic": false,
+          "default": {
+            "@path": "$."
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "headers",
-          "type": "object",
+        "headers": {
           "label": "Headers",
           "description": "Header data to send to Spiffy. Format is Header key, Header value (optional).",
+          "type": "object",
           "required": false,
           "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": null,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
           "defaultObjectUI": "keyvalue:only",
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "headers": {
-                "title": "Headers",
-                "description": "Header data to send to Spiffy. Format is Header key, Header value (optional).",
-                "type": "object"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
-          "label": "Enable Batching?",
-          "description": "When enabled, Segment will send events in batches.",
-          "defaultValue": false,
-          "required": false,
-          "multiple": false,
-          "dynamic": false,
-          "allowNull": false,
-          "choices": null
+          "disabledInputMethods": null
         }
-      ]
+      }
     }
-  ],
+  },
   "presets": []
 }

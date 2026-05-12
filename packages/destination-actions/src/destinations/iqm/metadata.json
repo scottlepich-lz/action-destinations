@@ -1,87 +1,71 @@
 {
+  "slug": "actions-iqm",
   "name": "Iqm",
+  "mode": "cloud",
   "description": "Send Segment events to IQM",
-  "basicOptions": ["pixel_id"],
-  "options": {
-    "pixel_id": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "The Pixel ID for your IQM Conversion.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Pixel ID",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The pixel_id property is required."]],
-      "uIMetadata": null
+  "authentication": {
+    "scheme": "custom",
+    "fields": {
+      "pixel_id": {
+        "label": "Pixel ID",
+        "description": "The Pixel ID for your IQM Conversion.",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "custom",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "postEvent",
-      "name": "Post Event",
+  "audienceConfig": null,
+  "actions": {
+    "postEvent": {
+      "title": "Post Event",
       "description": "Post a user event to IQM",
       "platform": "cloud",
+      "defaultSubscription": "type = \"track\"",
       "hidden": false,
-      "defaultTrigger": "type = \"track\"",
-      "fields": [
-        {
-          "fieldKey": "data",
-          "type": "object",
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "data": {
           "label": "Data",
           "description": "The data to be sent to IQM",
-          "defaultValue": {
-            "@path": "$."
-          },
+          "type": "object",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "data": {
-                "title": "Data",
-                "description": "The data to be sent to IQM",
-                "type": "object"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$."
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     }
-  ],
+  },
   "presets": [
     {
-      "partnerAction": "postEvent",
       "name": "Send an event to IQM",
+      "type": "automatic",
+      "partnerAction": "postEvent",
       "subscribe": "type = \"track\"",
       "mapping": {
         "data": {
           "@path": "$."
         }
       },
-      "type": "automatic"
+      "eventSlug": null
     }
   ]
 }

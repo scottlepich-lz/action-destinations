@@ -1,94 +1,66 @@
 {
+  "slug": "actions-s3",
   "name": "AWS S3 (Actions)",
+  "mode": "cloud",
   "description": "Sync Segment event data to AWS S3.",
-  "basicOptions": ["iam_role_arn", "s3_aws_bucket_name", "s3_aws_region", "iam_external_id"],
-  "options": {
-    "iam_role_arn": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "IAM role ARN with write permissions to the S3 bucket. Format: arn:aws:iam::account-id:role/role-name",
-      "encrypt": false,
-      "hidden": false,
-      "label": "IAM Role ARN",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The iam_role_arn property is required."]],
-      "uIMetadata": null
-    },
-    "s3_aws_bucket_name": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Name of the S3 bucket where the files will be uploaded to.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "AWS Bucket Name",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The s3_aws_bucket_name property is required."]],
-      "uIMetadata": null
-    },
-    "s3_aws_region": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Region Code where the S3 bucket is hosted. See [AWS S3 Documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-regions)",
-      "encrypt": false,
-      "hidden": false,
-      "label": "AWS Region Code",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The s3_aws_region property is required."]],
-      "uIMetadata": null
-    },
-    "iam_external_id": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "The External ID to your IAM role. Generate a secure string and treat it like a password.",
-      "encrypt": true,
-      "hidden": false,
-      "label": "IAM External ID",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The iam_external_id property is required."]],
-      "uIMetadata": null
+  "authentication": {
+    "scheme": "custom",
+    "fields": {
+      "iam_role_arn": {
+        "label": "IAM Role ARN",
+        "description": "IAM role ARN with write permissions to the S3 bucket. Format: arn:aws:iam::account-id:role/role-name",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "s3_aws_bucket_name": {
+        "label": "AWS Bucket Name",
+        "description": "Name of the S3 bucket where the files will be uploaded to.",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "s3_aws_region": {
+        "label": "AWS Region Code",
+        "description": "Region Code where the S3 bucket is hosted. See [AWS S3 Documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-regions)",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "iam_external_id": {
+        "label": "IAM External ID",
+        "description": "The External ID to your IAM role. Generate a secure string and treat it like a password.",
+        "type": "password",
+        "required": true,
+        "choices": null,
+        "default": null
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "custom",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "syncToS3",
-      "name": "Sync to S3",
+  "audienceConfig": null,
+  "actions": {
+    "syncToS3": {
+      "title": "Sync to S3",
       "description": "Syncs Segment event data to S3.",
       "platform": "cloud",
+      "defaultSubscription": "type = \"identify\" or type = \"track\"",
       "hidden": false,
-      "defaultTrigger": "type = \"identify\" or type = \"track\"",
-      "fields": [
-        {
-          "fieldKey": "columns",
-          "type": "object",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "columns": {
           "label": "Columns",
           "description": "Column to write to the S3 CSV file.",
-          "defaultValue": {
+          "type": "object",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "event_name": {
               "@path": "$.event"
             },
@@ -152,170 +124,374 @@
               "@path": "$.context.personas.space_id"
             }
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "defaultObjectUI": "keyvalue",
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": true,
-            "properties": {
-              "columns": {
-                "title": "Columns",
-                "description": "Column to write to the S3 CSV file.",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": true,
-                "properties": {
-                  "event_name": {
-                    "title": "Event Name",
-                    "description": "Name of the event.",
-                    "type": "string"
-                  },
-                  "event_type": {
-                    "title": "Event Type",
-                    "description": "The type of event",
-                    "type": "string"
-                  },
-                  "user_id": {
-                    "title": "User ID",
-                    "description": "User ID",
-                    "type": "string"
-                  },
-                  "anonymous_id": {
-                    "title": "Anonymous ID",
-                    "description": "Anonymous ID",
-                    "type": "string"
-                  },
-                  "email": {
-                    "title": "Email",
-                    "description": "Email address",
-                    "type": "string"
-                  },
-                  "properties": {
-                    "title": "Properties",
-                    "description": "Properties of the event",
-                    "type": "object"
-                  },
-                  "traits": {
-                    "title": "Traits",
-                    "description": "User traits",
-                    "type": "object"
-                  },
-                  "context": {
-                    "title": "Context",
-                    "description": "Context of the event",
-                    "type": "object"
-                  },
-                  "timestamp": {
-                    "title": "Timestamp",
-                    "description": "Timestamp of the event",
-                    "type": "string"
-                  },
-                  "message_id": {
-                    "title": "Message ID",
-                    "description": "Name of column for the unique identifier for the message.",
-                    "type": "string"
-                  },
-                  "integrations": {
-                    "title": "Integrations Object",
-                    "description": "Name of column for the Integration Object. This contains JSON details of which destinations the event was synced to by Segment",
-                    "type": "object"
-                  },
-                  "audience_name": {
-                    "title": "Audience Name",
-                    "description": "Name of the audience",
-                    "type": "string"
-                  },
-                  "audience_id": {
-                    "title": "Audience ID",
-                    "description": "ID of the audience",
-                    "type": "string"
-                  },
-                  "audience_space_id": {
-                    "title": "Audience Space ID",
-                    "description": "ID of the Engage Space where the Audience was generated",
-                    "type": "string"
-                  }
-                },
-                "required": []
-              }
+          "placeholder": null,
+          "properties": {
+            "event_name": {
+              "label": "Event Name",
+              "description": "Name of the event.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             },
-            "required": ["columns"]
+            "event_type": {
+              "label": "Event Type",
+              "description": "The type of event",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "user_id": {
+              "label": "User ID",
+              "description": "User ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "anonymous_id": {
+              "label": "Anonymous ID",
+              "description": "Anonymous ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "email": {
+              "label": "Email",
+              "description": "Email address",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "properties": {
+              "label": "Properties",
+              "description": "Properties of the event",
+              "type": "object",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "traits": {
+              "label": "Traits",
+              "description": "User traits",
+              "type": "object",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "context": {
+              "label": "Context",
+              "description": "Context of the event",
+              "type": "object",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "timestamp": {
+              "label": "Timestamp",
+              "description": "Timestamp of the event",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "message_id": {
+              "label": "Message ID",
+              "description": "Name of column for the unique identifier for the message.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "integrations": {
+              "label": "Integrations Object",
+              "description": "Name of column for the Integration Object. This contains JSON details of which destinations the event was synced to by Segment",
+              "type": "object",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "audience_name": {
+              "label": "Audience Name",
+              "description": "Name of the audience",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "audience_id": {
+              "label": "Audience ID",
+              "description": "ID of the audience",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "audience_space_id": {
+              "label": "Audience Space ID",
+              "description": "ID of the Engage Space where the Audience was generated",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": "keyvalue",
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "audience_action_column_name",
-          "type": "string",
+        "audience_action_column_name": {
           "label": "Audience Action Column Name",
           "description": "Name of the column that will contain the action for the audience. true if the user is in the audience, false if not.",
-          "defaultValue": "audience_action",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "audience_action_column_name": {
-                "title": "Audience Action Column Name",
-                "description": "Name of the column that will contain the action for the audience. true if the user is in the audience, false if not.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "disabledInputMethods": ["enrichment", "function", "variable", "literal"]
-          }
+          "dynamic": false,
+          "default": "audience_action",
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": [
+            "enrichment",
+            "function",
+            "variable",
+            "literal"
+          ]
         },
-        {
-          "fieldKey": "batch_size_column_name",
-          "type": "string",
+        "batch_size_column_name": {
           "label": "Batch Size Column Name",
           "description": "Specify the column name to store the batch size when the event is sent to S3. Leave blank if no column is required",
-          "defaultValue": "batch_size",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size_column_name": {
-                "title": "Batch Size Column Name",
-                "description": "Specify the column name to store the batch size when the event is sent to S3. Leave blank if no column is required",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "disabledInputMethods": ["enrichment", "function", "variable", "literal"]
-          }
+          "dynamic": false,
+          "default": "batch_size",
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": [
+            "enrichment",
+            "function",
+            "variable",
+            "literal"
+          ]
         },
-        {
-          "fieldKey": "traits_or_props",
-          "type": "object",
+        "traits_or_props": {
           "label": "Traits or Props - Hidden Field",
           "description": "Field used to retrieve Audience value",
-          "defaultValue": {
+          "type": "object",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.properties"
@@ -328,185 +504,144 @@
               }
             }
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "traits_or_props": {
-                "title": "Traits or Props - Hidden Field",
-                "description": "Field used to retrieve Audience value",
-                "type": "object"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "computation_key",
-          "type": "string",
+        "computation_key": {
           "label": "Audience_Key - Hidden Field",
           "description": "Field used to retrieve Audience Key",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.personas.computation_key"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "computation_key": {
-                "title": "Audience_Key - Hidden Field",
-                "description": "Field used to retrieve Audience Key",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Enable Batching",
           "description": "Enable Batching Hidden Field",
-          "defaultValue": true,
+          "type": "boolean",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable Batching Hidden Field",
-                "type": "boolean"
-              }
-            },
-            "required": ["enable_batching"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_size",
-          "type": "number",
+        "batch_size": {
           "label": "Batch Size",
           "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-          "defaultValue": 100000,
+          "type": "number",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size": {
-                "title": "Batch Size",
-                "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-                "type": "number"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "disabledInputMethods": ["enrichment", "function", "variable", "literal"]
-          }
+          "dynamic": false,
+          "default": 100000,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": [
+            "enrichment",
+            "function",
+            "variable",
+            "literal"
+          ]
         },
-        {
-          "fieldKey": "s3_aws_folder_name",
-          "type": "string",
+        "s3_aws_folder_name": {
           "label": "AWS Subfolder Name",
           "description": "Name of the S3 Subfolder where the files will be uploaded to. e.g. segmentdata/ or segmentdata/audiences/",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "s3_aws_folder_name": {
-                "title": "AWS Subfolder Name",
-                "description": "Name of the S3 Subfolder where the files will be uploaded to. e.g. segmentdata/ or segmentdata/audiences/",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "disabledInputMethods": []
-          }
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": []
         },
-        {
-          "fieldKey": "filename_prefix",
-          "type": "string",
+        "filename_prefix": {
           "label": "Filename prefix",
           "description": "Prefix to append to the name of the uploaded file.",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "filename_prefix": {
-                "title": "Filename prefix",
-                "description": "Prefix to append to the name of the uploaded file.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "disabledInputMethods": ["enrichment", "function", "variable", "literal"]
-          }
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": [
+            "enrichment",
+            "function",
+            "variable",
+            "literal"
+          ]
         },
-        {
-          "fieldKey": "delimiter",
-          "type": "string",
+        "delimiter": {
           "label": "Delimeter",
           "description": "Character used to separate tokens in the resulting file.",
-          "defaultValue": ",",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": ",",
           "choices": [
             {
               "label": "comma",
@@ -529,36 +664,31 @@
               "value": ":"
             }
           ],
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "delimiter": {
-                "title": "Delimeter",
-                "description": "Character used to separate tokens in the resulting file.",
-                "type": "string",
-                "enum": [",", "|", "tab", ";", ":"]
-              }
-            },
-            "required": ["delimiter"]
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "disabledInputMethods": ["enrichment", "function", "variable", "literal"]
-          }
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": [
+            "enrichment",
+            "function",
+            "variable",
+            "literal"
+          ]
         },
-        {
-          "fieldKey": "file_extension",
-          "type": "string",
+        "file_extension": {
           "label": "File Extension",
           "description": "File extension for the uploaded file.",
-          "defaultValue": "csv",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": "csv",
           "choices": [
             {
               "label": "csv",
@@ -569,62 +699,47 @@
               "value": "txt"
             }
           ],
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "file_extension": {
-                "title": "File Extension",
-                "description": "File extension for the uploaded file.",
-                "type": "string",
-                "enum": ["csv", "txt"]
-              }
-            },
-            "required": ["file_extension"]
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "disabledInputMethods": ["enrichment", "function", "variable", "literal"]
-          }
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": [
+            "enrichment",
+            "function",
+            "variable",
+            "literal"
+          ]
         },
-        {
-          "fieldKey": "batch_keys",
-          "type": "string",
+        "batch_keys": {
           "label": "Batch Keys",
           "description": "The keys to use for batching the events.",
-          "defaultValue": ["s3_aws_folder_name"],
+          "type": "string",
           "required": false,
           "multiple": true,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": [
+            "s3_aws_folder_name"
+          ],
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_keys": {
-                "title": "Batch Keys",
-                "description": "The keys to use for batching the events.",
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     }
-  ],
+  },
   "presets": []
 }

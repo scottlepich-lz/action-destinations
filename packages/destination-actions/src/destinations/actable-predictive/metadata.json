@@ -1,874 +1,637 @@
 {
+  "slug": "actions-actable-predictive",
   "name": "Actable Predictive",
-  "basicOptions": ["client_id", "client_secret"],
-  "options": {
-    "client_id": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Your Actable-supplied Client ID.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Client ID",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The client_id property is required."]],
-      "uIMetadata": null
-    },
-    "client_secret": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Your Actable-supplied Client Secret.",
-      "encrypt": true,
-      "hidden": false,
-      "label": "Client Secret",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The client_secret property is required."]],
-      "uIMetadata": null
+  "mode": "cloud",
+  "authentication": {
+    "scheme": "custom",
+    "fields": {
+      "client_id": {
+        "label": "Client ID",
+        "description": "Your Actable-supplied Client ID.",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "client_secret": {
+        "label": "Client Secret",
+        "description": "Your Actable-supplied Client Secret.",
+        "type": "password",
+        "required": true,
+        "choices": null,
+        "default": null
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "custom",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "sendCustomEvent",
-      "name": "Send Custom Event",
-      "description": "Send a custom event to Actable for prediction. Use this to supply events that are not in Actable 's customer view.",
-      "platform": "cloud",
-      "hidden": false,
-      "defaultTrigger": null,
-      "fields": [
-        {
-          "fieldKey": "customer_id",
-          "type": "string",
-          "label": "Customer ID",
-          "description": "The unique user identifier.",
-          "defaultValue": {
-            "@path": "$.userId"
-          },
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "customer_id": {
-                "title": "Customer ID",
-                "description": "The unique user identifier.",
-                "type": "string"
-              }
-            },
-            "required": ["customer_id"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "timestamp",
-          "type": "datetime",
-          "label": "Timestamp of Event",
-          "description": "Timestamp of when the custom event occured.",
-          "defaultValue": {
-            "@path": "$.timestamp"
-          },
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "timestamp": {
-                "title": "Timestamp of Event",
-                "description": "Timestamp of when the custom event occured.",
-                "type": ["string", "number"],
-                "format": "date-like"
-              }
-            },
-            "required": ["timestamp"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "properties",
-          "type": "object",
-          "label": "Custom Properties",
-          "description": "Send an object of custom properties to Actable Predictive for custom data modeling.",
-          "defaultValue": {
-            "@path": "$.properties"
-          },
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "properties": {
-                "title": "Custom Properties",
-                "description": "Send an object of custom properties to Actable Predictive for custom data modeling.",
-                "type": "object"
-              }
-            },
-            "required": ["properties"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "stream_key",
-          "type": "string",
-          "label": "Stream Key",
-          "description": "Dataset label, should be left as default unless specified otherwise.",
-          "defaultValue": "custom",
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "stream_key": {
-                "title": "Stream Key",
-                "description": "Dataset label, should be left as default unless specified otherwise.",
-                "type": "string"
-              }
-            },
-            "required": ["stream_key"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
-          "label": "Enable Batching?",
-          "description": "When enabled, Segment will send events in batches.",
-          "defaultValue": false,
-          "required": false,
-          "multiple": false,
-          "dynamic": false,
-          "allowNull": false,
-          "choices": null
-        }
-      ]
-    },
-    {
-      "slug": "sendEmailEvent",
-      "name": "Send Email Event",
+  "audienceConfig": null,
+  "actions": {
+    "sendEmailEvent": {
+      "title": "Send Email Event",
       "description": "Send an email event to Actable for prediction. Use this to supply clicks, opens, and unsubscribes.",
       "platform": "cloud",
+      "defaultSubscription": null,
       "hidden": false,
-      "defaultTrigger": null,
-      "fields": [
-        {
-          "fieldKey": "customer_id",
-          "type": "string",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "customer_id": {
           "label": "Customer ID",
           "description": "The unique user identifier.",
-          "defaultValue": {
-            "@path": "$.userId"
-          },
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "customer_id": {
-                "title": "Customer ID",
-                "description": "The unique user identifier.",
-                "type": "string"
-              }
-            },
-            "required": ["customer_id"]
+          "dynamic": false,
+          "default": {
+            "@path": "$.userId"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "date_email_sent",
-          "type": "datetime",
+        "date_email_sent": {
           "label": "timestamp of event",
           "description": "Timestamp of event",
-          "defaultValue": {
-            "@path": "$.timestamp"
-          },
+          "type": "datetime",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "date_email_sent": {
-                "title": "timestamp of event",
-                "description": "Timestamp of event",
-                "type": ["string", "number"],
-                "format": "date-like"
-              }
-            },
-            "required": ["date_email_sent"]
+          "dynamic": false,
+          "default": {
+            "@path": "$.timestamp"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "campaign_name",
-          "type": "string",
+        "campaign_name": {
           "label": "Campaign Name of Email",
           "description": "name of the campaign associated with the email",
-          "defaultValue": {
-            "@path": "$.context.campaign.name"
-          },
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "campaign_name": {
-                "title": "Campaign Name of Email",
-                "description": "name of the campaign associated with the email",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.campaign.name"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "clicked_flag",
-          "type": "integer",
+        "clicked_flag": {
           "label": "Click Event Indicator",
           "description": "1=email was clicked, 0 email was not clicked",
+          "type": "integer",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "clicked_flag": {
-                "title": "Click Event Indicator",
-                "description": "1=email was clicked, 0 email was not clicked",
-                "type": "integer"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "opened_flag",
-          "type": "integer",
+        "opened_flag": {
           "label": "Open Event Indicator",
           "description": "1=email was opened, 0 email was not opened",
+          "type": "integer",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "opened_flag": {
-                "title": "Open Event Indicator",
-                "description": "1=email was opened, 0 email was not opened",
-                "type": "integer"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "unsub_flag",
-          "type": "integer",
+        "unsub_flag": {
           "label": "Unsubscribe Event Indicator",
           "description": "1=customer unsubscribed from the email list, 0 user remained subscribed",
+          "type": "integer",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "unsub_flag": {
-                "title": "Unsubscribe Event Indicator",
-                "description": "1=customer unsubscribed from the email list, 0 user remained subscribed",
-                "type": "integer"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "stream_key",
-          "type": "string",
+        "stream_key": {
           "label": "Stream Key",
           "description": "Dataset label, should be left as default unless directed otherwise",
-          "defaultValue": "email",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": "email",
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "stream_key": {
-                "title": "Stream Key",
-                "description": "Dataset label, should be left as default unless directed otherwise",
-                "type": "string"
-              }
-            },
-            "required": ["stream_key"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
-          "label": "Enable Batching?",
-          "description": "When enabled, Segment will send events in batches.",
-          "defaultValue": false,
-          "required": false,
-          "multiple": false,
-          "dynamic": false,
-          "allowNull": false,
-          "choices": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     },
-    {
-      "slug": "sendTransactionEvent",
-      "name": "Send Transaction Event",
-      "description": "Send a purchase event to Actable for prediction. Purchase events should be in v2 Commerce Spec.",
-      "platform": "cloud",
-      "hidden": false,
-      "defaultTrigger": null,
-      "fields": [
-        {
-          "fieldKey": "customer_id",
-          "type": "string",
-          "label": "Customer ID",
-          "description": "The unique user identifier.",
-          "defaultValue": {
-            "@path": "$.userId"
-          },
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "customer_id": {
-                "title": "Customer ID",
-                "description": "The unique user identifier.",
-                "type": "string"
-              }
-            },
-            "required": ["customer_id"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "discount_code",
-          "type": "string",
-          "label": "Discount Code",
-          "description": "Discount code, if any, used on purchase. Will be used in addition to per-product coupons in Segment v2commerce events spec.",
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "discount_code": {
-                "title": "Discount Code",
-                "description": "Discount code, if any, used on purchase. Will be used in addition to per-product coupons in Segment v2commerce events spec.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "transaction_id",
-          "type": "string",
-          "label": "Transaction ID",
-          "description": "Optional Identifier for transaction.",
-          "defaultValue": {
-            "@path": "$.properties.order_id"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "transaction_id": {
-                "title": "Transaction ID",
-                "description": "Optional Identifier for transaction.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "spend",
-          "type": "number",
-          "label": "Amount",
-          "description": "Total order amount.",
-          "defaultValue": {
-            "@path": "$.properties.total"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "spend": {
-                "title": "Amount",
-                "description": "Total order amount.",
-                "type": "number"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "products",
-          "type": "object",
-          "label": "Products Purchased",
-          "description": "product(s) purchased in transaction. This value should be an array of objects which at the minimum contains a Product ID or SKU per-product.",
-          "defaultValue": {
-            "@path": "$.properties.products"
-          },
-          "required": true,
-          "multiple": true,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "products": {
-                "title": "Products Purchased",
-                "description": "product(s) purchased in transaction. This value should be an array of objects which at the minimum contains a Product ID or SKU per-product.",
-                "type": "array",
-                "items": {
-                  "type": "object"
-                }
-              }
-            },
-            "required": ["products"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "purchase_datetime",
-          "type": "datetime",
-          "label": "Timestamp",
-          "description": "timestamp of when transaction event occurred.",
-          "defaultValue": {
-            "@path": "$.timestamp"
-          },
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "purchase_datetime": {
-                "title": "Timestamp",
-                "description": "timestamp of when transaction event occurred.",
-                "type": ["string", "number"],
-                "format": "date-like"
-              }
-            },
-            "required": ["purchase_datetime"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "stream_key",
-          "type": "string",
-          "label": "Stream Key",
-          "description": "Dataset label, should be left as default unless directed otherwise.",
-          "defaultValue": "transaction",
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "stream_key": {
-                "title": "Stream Key",
-                "description": "Dataset label, should be left as default unless directed otherwise.",
-                "type": "string"
-              }
-            },
-            "required": ["stream_key"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
-          "label": "Enable Batching?",
-          "description": "When enabled, Segment will send events in batches.",
-          "defaultValue": false,
-          "required": false,
-          "multiple": false,
-          "dynamic": false,
-          "allowNull": false,
-          "choices": null
-        }
-      ]
-    },
-    {
-      "slug": "sendWebEvent",
-      "name": "Send Web Activity Event",
+    "sendWebEvent": {
+      "title": "Send Web Activity Event",
       "description": "Send a Web (or app) event to Actable for prediction. Use this to supply events like page views, link clicks, etc.",
       "platform": "cloud",
+      "defaultSubscription": null,
       "hidden": false,
-      "defaultTrigger": null,
-      "fields": [
-        {
-          "fieldKey": "customer_id",
-          "type": "string",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "customer_id": {
           "label": "Customer ID",
           "description": "The unique user identifier.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.userId"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "customer_id": {
-                "title": "Customer ID",
-                "description": "The unique user identifier.",
-                "type": "string"
-              }
-            },
-            "required": ["customer_id"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "datetime",
-          "type": "datetime",
+        "datetime": {
           "label": "Event Timestamp",
           "description": "Timestamp of event",
-          "defaultValue": {
+          "type": "datetime",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.timestamp"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "datetime": {
-                "title": "Event Timestamp",
-                "description": "Timestamp of event",
-                "type": ["string", "number"],
-                "format": "date-like"
-              }
-            },
-            "required": ["datetime"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "interaction_type",
-          "type": "string",
+        "interaction_type": {
           "label": "Event Type",
           "description": "type of interaction (page view, add to cart, etc).",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.event"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "interaction_type": {
-                "title": "Event Type",
-                "description": "type of interaction (page view, add to cart, etc).",
-                "type": "string"
-              }
-            },
-            "required": ["interaction_type"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "utm_campaign",
-          "type": "string",
+        "utm_campaign": {
           "label": "UTM Campaign",
           "description": "UTM campaign parameter associated with event.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.campaign.name"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "utm_campaign": {
-                "title": "UTM Campaign",
-                "description": "UTM campaign parameter associated with event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "utm_medium",
-          "type": "string",
+        "utm_medium": {
           "label": "UTM Medium",
           "description": "UTM medium parameter associated with event.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.campaign.medium"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "utm_medium": {
-                "title": "UTM Medium",
-                "description": "UTM medium parameter associated with event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "utm_source",
-          "type": "string",
+        "utm_source": {
           "label": "UTM Source",
           "description": "UTM source parameter associated with event.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context.campaign.source"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "utm_source": {
-                "title": "UTM Source",
-                "description": "UTM source parameter associated with event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "stream_key",
-          "type": "string",
+        "stream_key": {
           "label": "Stream Key",
           "description": "Dataset label, should be left as default unless directed otherwise",
-          "defaultValue": "web",
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "stream_key": {
-                "title": "Stream Key",
-                "description": "Dataset label, should be left as default unless directed otherwise",
-                "type": "string"
-              }
-            },
-            "required": ["stream_key"]
+          "dynamic": false,
+          "default": "web",
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        }
+      }
+    },
+    "sendTransactionEvent": {
+      "title": "Send Transaction Event",
+      "description": "Send a purchase event to Actable for prediction. Purchase events should be in v2 Commerce Spec.",
+      "platform": "cloud",
+      "defaultSubscription": null,
+      "hidden": false,
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "customer_id": {
+          "label": "Customer ID",
+          "description": "The unique user identifier.",
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.userId"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
-          "label": "Enable Batching?",
-          "description": "When enabled, Segment will send events in batches.",
-          "defaultValue": false,
+        "discount_code": {
+          "label": "Discount Code",
+          "description": "Discount code, if any, used on purchase. Will be used in addition to per-product coupons in Segment v2commerce events spec.",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "dynamic": false,
           "allowNull": false,
-          "choices": null
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "transaction_id": {
+          "label": "Transaction ID",
+          "description": "Optional Identifier for transaction.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties.order_id"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "spend": {
+          "label": "Amount",
+          "description": "Total order amount.",
+          "type": "number",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties.total"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "products": {
+          "label": "Products Purchased",
+          "description": "product(s) purchased in transaction. This value should be an array of objects which at the minimum contains a Product ID or SKU per-product.",
+          "type": "object",
+          "required": true,
+          "multiple": true,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties.products"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "purchase_datetime": {
+          "label": "Timestamp",
+          "description": "timestamp of when transaction event occurred.",
+          "type": "datetime",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.timestamp"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "stream_key": {
+          "label": "Stream Key",
+          "description": "Dataset label, should be left as default unless directed otherwise.",
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": "transaction",
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
+    },
+    "sendCustomEvent": {
+      "title": "Send Custom Event",
+      "description": "Send a custom event to Actable for prediction. Use this to supply events that are not in Actable 's customer view.",
+      "platform": "cloud",
+      "defaultSubscription": null,
+      "hidden": false,
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "customer_id": {
+          "label": "Customer ID",
+          "description": "The unique user identifier.",
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.userId"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "timestamp": {
+          "label": "Timestamp of Event",
+          "description": "Timestamp of when the custom event occured.",
+          "type": "datetime",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.timestamp"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "properties": {
+          "label": "Custom Properties",
+          "description": "Send an object of custom properties to Actable Predictive for custom data modeling.",
+          "type": "object",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "stream_key": {
+          "label": "Stream Key",
+          "description": "Dataset label, should be left as default unless specified otherwise.",
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": "custom",
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        }
+      }
     }
-  ],
+  },
   "presets": []
 }

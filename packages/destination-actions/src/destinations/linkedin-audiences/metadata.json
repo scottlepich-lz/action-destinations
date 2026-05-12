@@ -1,128 +1,57 @@
 {
+  "slug": "actions-linkedin-audiences",
   "name": "Linkedin Audiences",
-  "basicOptions": ["ad_account_id", "send_email", "send_google_advertising_id"],
-  "options": {
-    "ad_account_id": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "The id of the LinkedIn Ad Account where batches should be synced. You can find your Ad Account id in your [LinkedIn Campaign Manager](https://www.linkedin.com/campaignmanager/login).",
-      "encrypt": false,
-      "hidden": false,
-      "label": "LinkedIn Ad Account Id",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The ad_account_id property is required."]],
-      "uIMetadata": null
-    },
-    "send_email": {
-      "tags": ["authentication:test"],
-      "default": true,
-      "description": "Whether to send `email` to LinkedIn. This setting applies to all mappings you create in this destination instance.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Send Email",
-      "private": true,
-      "scope": "event_destination",
-      "type": "boolean",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The send_email property is required."]],
-      "uIMetadata": null
-    },
-    "send_google_advertising_id": {
-      "tags": ["authentication:test"],
-      "default": true,
-      "description": "Whether to send Google Advertising ID to LinkedIn. This setting applies to all mappings you create in this destination instance.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Send Google Advertising ID",
-      "private": true,
-      "scope": "event_destination",
-      "type": "boolean",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The send_google_advertising_id property is required."]],
-      "uIMetadata": null
-    },
-    "oauth": {
-      "default": {},
-      "description": "Authorizes Segment to OAuth to the Destination API",
-      "encrypt": false,
-      "hidden": true,
-      "label": "OAuth",
-      "private": true,
-      "scope": "event_destination",
-      "type": "oauth",
-      "fields": [
-        {
-          "access-token": {
-            "description": "The (legacy) access token provided by Destination API after the OAuth handshake.",
-            "type": "string"
-          },
-          "access_token": {
-            "description": "The access token provided by Destination API after the OAuth handshake.",
-            "type": "string"
-          },
-          "appId": {
-            "description": "The App ID, retrieved via Destination API post-auth.",
-            "type": "string"
-          },
-          "appName": {
-            "description": "The authorized user App, retrieved via Destination API on settings view load.",
-            "type": "string"
-          },
-          "createdAt": {
-            "description": "Date of OAuth connection.",
-            "type": "string"
-          },
-          "createdBy": {
-            "description": "Email address of segment user who connected OAuth.",
-            "type": "string"
-          },
-          "displayName": {
-            "description": "The authorized user, retrieved via Destination API on settings view load.",
-            "type": "string"
-          },
-          "refresh_token": {
-            "description": "The refresh token provided by Destination API after the OAuth handshake.",
-            "type": "string"
-          },
-          "token_type": {
-            "description": "",
-            "type": "string"
-          }
-        }
-      ]
+  "mode": "cloud",
+  "authentication": {
+    "scheme": "oauth2",
+    "fields": {
+      "ad_account_id": {
+        "label": "LinkedIn Ad Account Id",
+        "description": "The id of the LinkedIn Ad Account where batches should be synced. You can find your Ad Account id in your [LinkedIn Campaign Manager](https://www.linkedin.com/campaignmanager/login).",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "send_email": {
+        "label": "Send Email",
+        "description": "Whether to send `email` to LinkedIn. This setting applies to all mappings you create in this destination instance.",
+        "type": "boolean",
+        "required": true,
+        "choices": null,
+        "default": true
+      },
+      "send_google_advertising_id": {
+        "label": "Send Google Advertising ID",
+        "description": "Whether to send Google Advertising ID to LinkedIn. This setting applies to all mappings you create in this destination instance.",
+        "type": "boolean",
+        "required": true,
+        "choices": null,
+        "default": true
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "oauth2",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "updateAudience",
-      "name": "Sync To LinkedIn DMP Segment",
+  "audienceConfig": null,
+  "actions": {
+    "updateAudience": {
+      "title": "Sync To LinkedIn DMP Segment",
       "description": "Syncs contacts from a Personas Audience to a LinkedIn DMP Segment.",
       "platform": "cloud",
+      "defaultSubscription": "event = \"Audience Entered\" or event = \"Audience Exited\"",
       "hidden": false,
-      "defaultTrigger": "event = \"Audience Entered\" or event = \"Audience Exited\"",
-      "fields": [
-        {
-          "fieldKey": "dmp_segment_name",
-          "type": "string",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "dmp_segment_name": {
           "label": "DMP Segment Display Name",
           "description": "The display name of the LinkedIn DMP Segment. This field is set only when Segment creates a new audience. Updating this field after Segment has created an audience will not update the audience name in LinkedIn.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.properties.audience_key"
@@ -135,63 +64,48 @@
               }
             }
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "dmp_segment_name": {
-                "title": "DMP Segment Display Name",
-                "description": "The display name of the LinkedIn DMP Segment. This field is set only when Segment creates a new audience. Updating this field after Segment has created an audience will not update the audience name in LinkedIn.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Enable Batching",
           "description": "Enable batching of requests to the LinkedIn DMP Segment.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable batching of requests to the LinkedIn DMP Segment.",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "email",
-          "type": "string",
+        "email": {
           "label": "User Email",
-          "description": "The user's email address to send to LinkedIn. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "description": "The user's email address to send to LinkedIn.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.context.traits.email"
@@ -204,217 +118,165 @@
               }
             }
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "email": {
-                "title": "User Email",
-                "description": "The user's email address to send to LinkedIn. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "first_name",
-          "type": "string",
+        "first_name": {
           "label": "User First Name",
           "description": "The user's first name to send to LinkedIn.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.traits.firstName"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "first_name": {
-                "title": "User First Name",
-                "description": "The user's first name to send to LinkedIn.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "last_name",
-          "type": "string",
+        "last_name": {
           "label": "User Last Name",
           "description": "The user's last name to send to LinkedIn.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.traits.lastName"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "last_name": {
-                "title": "User Last Name",
-                "description": "The user's last name to send to LinkedIn.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "title",
-          "type": "string",
+        "title": {
           "label": "User Title",
           "description": "The user's title to send to LinkedIn.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.traits.title"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "title": {
-                "title": "User Title",
-                "description": "The user's title to send to LinkedIn.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "company",
-          "type": "string",
+        "company": {
           "label": "User Company",
           "description": "The user's company to send to LinkedIn.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.traits.company"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "company": {
-                "title": "User Company",
-                "description": "The user's company to send to LinkedIn.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "country",
-          "type": "string",
+        "country": {
           "label": "User Country",
           "description": "The user's country to send to LinkedIn. This field accepts an ISO standardized two letter country code e.g. US.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.traits.country"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "country": {
-                "title": "User Country",
-                "description": "The user's country to send to LinkedIn. This field accepts an ISO standardized two letter country code e.g. US.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "google_advertising_id",
-          "type": "string",
+        "google_advertising_id": {
           "label": "User Google Advertising ID",
           "description": "The user's Google Advertising ID to send to LinkedIn.",
-          "defaultValue": {
-            "@path": "$.context.device.advertisingId"
-          },
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "google_advertising_id": {
-                "title": "User Google Advertising ID",
-                "description": "The user's Google Advertising ID to send to LinkedIn.",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.device.advertisingId"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": true,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "source_segment_id",
-          "type": "string",
+        "source_segment_id": {
           "label": "LinkedIn Source Segment ID",
           "description": "A Segment-specific key associated with the LinkedIn DMP Segment. This is the lookup key Segment uses to fetch the DMP Segment from LinkedIn's API.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.properties.audience_key"
@@ -427,95 +289,83 @@
               }
             }
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "source_segment_id": {
-                "title": "LinkedIn Source Segment ID",
-                "description": "A Segment-specific key associated with the LinkedIn DMP Segment. This is the lookup key Segment uses to fetch the DMP Segment from LinkedIn's API.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "personas_audience_key",
-          "type": "string",
+        "personas_audience_key": {
           "label": "Segment Engage Audience Key",
           "description": "The `audience_key` of the Engage audience you want to sync to LinkedIn. This value must be a hard-coded string variable, e.g. `personas_test_audience`, in order for batching to work properly.",
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "personas_audience_key": {
-                "title": "Segment Engage Audience Key",
-                "description": "The `audience_key` of the Engage audience you want to sync to LinkedIn. This value must be a hard-coded string variable, e.g. `personas_test_audience`, in order for batching to work properly.",
-                "type": "string"
+          "dynamic": false,
+          "default": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.audience_key"
+              },
+              "then": {
+                "@path": "$.properties.audience_key"
+              },
+              "else": {
+                "@path": "$.context.personas.computation_key"
               }
-            },
-            "required": ["personas_audience_key"]
+            }
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "event_name",
-          "type": "string",
+        "event_name": {
           "label": "Event Name",
           "description": "The name of the current Segment event.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.event"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event_name": {
-                "title": "Event Name",
-                "description": "The name of the current Segment event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "dmp_user_action",
-          "type": "string",
+        "dmp_user_action": {
           "label": "DMP User Action",
           "description": "A Segment specific key used to define action type.",
-          "defaultValue": "AUTO",
+          "type": "string",
           "required": false,
           "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": "AUTO",
           "choices": [
             {
               "label": "Auto Detect",
@@ -530,28 +380,19 @@
               "value": "REMOVE"
             }
           ],
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "dmp_user_action": {
-                "title": "DMP User Action",
-                "description": "A Segment specific key used to define action type.",
-                "type": "string",
-                "enum": ["AUTO", "ADD", "REMOVE"]
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     }
-  ],
+  },
   "presets": []
 }

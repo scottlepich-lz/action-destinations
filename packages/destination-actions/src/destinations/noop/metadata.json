@@ -1,73 +1,53 @@
 {
+  "slug": "actions-noop",
   "name": "NOOP",
+  "mode": "cloud",
   "description": "A NOOP destination used for private internal services.",
-  "basicOptions": ["required_hidden_token"],
-  "options": {
-    "required_hidden_token": {
-      "label": "Required Hidden Token",
-      "type": "string",
-      "description": "This token is hidden because it is unused and destinations must have one setting.",
-      "default": "",
-      "private": true,
-      "hidden": true,
-      "scope": "event_destination"
-    }
-  },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "noop",
-      "name": "Noop",
+  "authentication": null,
+  "audienceConfig": null,
+  "actions": {
+    "noop": {
+      "title": "Noop",
       "description": "A NOOP Action used for private internal services",
       "platform": "cloud",
+      "defaultSubscription": null,
       "hidden": false,
-      "defaultTrigger": null,
-      "fields": [
-        {
-          "fieldKey": "noop",
-          "type": "string",
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "noop": {
           "label": "NOOP",
           "description": "A single NOOP field",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "noop": {
-                "title": "NOOP",
-                "description": "A single NOOP field",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     }
-  ],
+  },
   "presets": [
     {
-      "partnerAction": "noop",
       "name": "Track Event",
+      "type": "automatic",
+      "partnerAction": "noop",
       "subscribe": "type = \"track\"",
       "mapping": {},
-      "type": "automatic"
+      "eventSlug": null
     }
   ]
 }

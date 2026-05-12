@@ -1,110 +1,77 @@
 {
+  "slug": "actions-appcues",
   "name": "Appcues (Actions)",
+  "mode": "cloud",
   "description": "Send events to Appcues.",
-  "basicOptions": ["apiKey", "apiSecret", "accountId", "region"],
-  "options": {
-    "apiKey": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Your Appcues API key.",
-      "encrypt": true,
-      "hidden": false,
-      "label": "API Key",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The apiKey property is required."]],
-      "uIMetadata": null
-    },
-    "apiSecret": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Your Appcues API secret.",
-      "encrypt": true,
-      "hidden": false,
-      "label": "API Secret",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The apiSecret property is required."]],
-      "uIMetadata": null
-    },
-    "accountId": {
-      "tags": ["authentication:test"],
-      "default": 0,
-      "description": "Your Appcues account ID.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Account ID",
-      "private": true,
-      "scope": "event_destination",
-      "type": "number",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The accountId property is required."]],
-      "uIMetadata": null
-    },
-    "region": {
-      "tags": ["authentication:test"],
-      "default": "US",
-      "description": "Select the region for your Appcues account.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Region",
-      "private": true,
-      "scope": "event_destination",
-      "type": "select",
-      "options": [
-        {
-          "value": "US",
-          "label": "US",
-          "text": "US"
-        },
-        {
-          "value": "EU",
-          "label": "EU",
-          "text": "EU"
-        }
-      ],
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The region property is required."]],
-      "uIMetadata": null
+  "authentication": {
+    "scheme": "custom",
+    "fields": {
+      "apiKey": {
+        "label": "API Key",
+        "description": "Your Appcues API key.",
+        "type": "password",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "apiSecret": {
+        "label": "API Secret",
+        "description": "Your Appcues API secret.",
+        "type": "password",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "accountId": {
+        "label": "Account ID",
+        "description": "Your Appcues account ID.",
+        "type": "number",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "region": {
+        "label": "Region",
+        "description": "Select the region for your Appcues account.",
+        "type": "string",
+        "required": true,
+        "choices": [
+          {
+            "label": "US",
+            "value": "US"
+          },
+          {
+            "label": "EU",
+            "value": "EU"
+          }
+        ],
+        "default": "US"
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "custom",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "send",
-      "name": "Send",
+  "audienceConfig": null,
+  "actions": {
+    "send": {
+      "title": "Send",
       "description": "Send events to Appcues. This action can send track, identify, and group events based on which fields are populated.",
       "platform": "cloud",
+      "defaultSubscription": "type = \"track\" or type = \"identify\" or type = \"page\" or type = \"screen\" or type = \"group\"",
       "hidden": false,
-      "defaultTrigger": "type = \"track\" or type = \"identify\" or type = \"page\" or type = \"screen\" or type = \"group\"",
-      "fields": [
-        {
-          "fieldKey": "type",
-          "type": "string",
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "type": {
           "label": "Event Type",
           "description": "The type of event to send to Appcues",
-          "defaultValue": {
-            "@path": "$.type"
-          },
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.type"
+          },
           "choices": [
             {
               "label": "Track",
@@ -127,129 +94,79 @@
               "value": "group"
             }
           ],
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "type": {
-                "title": "Event Type",
-                "description": "The type of event to send to Appcues",
-                "type": "string",
-                "enum": ["track", "page", "screen", "identify", "group"]
-              }
-            },
-            "required": ["type"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "userId",
-          "type": "string",
+        "userId": {
           "label": "User ID",
           "description": "The unique user identifier",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.userId"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "userId": {
-                "title": "User ID",
-                "description": "The unique user identifier",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "anonymousId",
-          "type": "string",
+        "anonymousId": {
           "label": "Anonymous ID",
           "description": "The anonymous user identifier",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.anonymousId"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "anonymousId": {
-                "title": "Anonymous ID",
-                "description": "The anonymous user identifier",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "event",
-          "type": "string",
+        "event": {
           "label": "Event Name",
           "description": "The name of the event to track",
-          "defaultValue": {
-            "@path": "$.event"
-          },
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event": {
-                "title": "Event Name",
-                "description": "The name of the event to track",
-                "type": "string"
-              }
-            },
-            "required": [],
-            "allOf": [
-              {
-                "if": {
-                  "required": ["type"],
-                  "properties": {
-                    "type": {
-                      "const": "track"
-                    }
-                  }
-                },
-                "then": {
-                  "required": ["event"]
-                }
-              }
-            ]
+          "dynamic": false,
+          "default": {
+            "@path": "$.event"
           },
-          "dependsOn": {
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": {
             "match": "all",
             "conditions": [
               {
@@ -259,47 +176,29 @@
               }
             ]
           },
-          "displayMetadata": {
-            "conditionallyRequired": {
-              "match": "all",
-              "conditions": [
-                {
-                  "fieldKey": "type",
-                  "operator": "is",
-                  "value": "track"
-                }
-              ]
-            }
-          }
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "name",
-          "type": "string",
+        "name": {
           "label": "Name",
           "description": "The name of the page or screen",
-          "defaultValue": {
-            "@path": "$.name"
-          },
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "name": {
-                "title": "Name",
-                "description": "The name of the page or screen",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.name"
           },
-          "dependsOn": {
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": {
             "match": "any",
             "conditions": [
               {
@@ -314,36 +213,29 @@
               }
             ]
           },
-          "displayMetadata": null
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "properties",
-          "type": "object",
+        "properties": {
           "label": "Properties",
           "description": "Properties associated with the event",
-          "defaultValue": {
-            "@path": "$.properties"
-          },
+          "type": "object",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "properties": {
-                "title": "Properties",
-                "description": "Properties associated with the event",
-                "type": "object"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties"
           },
-          "dependsOn": {
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": {
             "match": "any",
             "conditions": [
               {
@@ -363,14 +255,22 @@
               }
             ]
           },
-          "displayMetadata": null
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "user_traits",
-          "type": "object",
+        "user_traits": {
           "label": "User Traits",
           "description": "Traits to identify the user with",
-          "defaultValue": {
+          "type": "object",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.context.traits"
@@ -383,26 +283,11 @@
               }
             }
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "user_traits": {
-                "title": "User Traits",
-                "description": "Traits to identify the user with",
-                "type": "object"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": {
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": {
             "match": "any",
             "conditions": [
               {
@@ -427,192 +312,377 @@
               }
             ]
           },
-          "displayMetadata": null
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "groupId",
-          "type": "string",
+        "groupId": {
           "label": "Group ID",
           "description": "The unique group identifier",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.groupId"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "groupId": {
-                "title": "Group ID",
-                "description": "The unique group identifier",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "group_traits",
-          "type": "object",
+        "group_traits": {
           "label": "Group Traits",
           "description": "Traits associated with the group",
+          "type": "object",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "group_traits": {
-                "title": "Group Traits",
-                "description": "Traits associated with the group",
-                "type": "object"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "context",
-          "type": "object",
+        "context": {
           "label": "Context",
           "description": "Context object containing additional event metadata",
-          "defaultValue": {
+          "type": "object",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.context"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "context": {
-                "title": "Context",
-                "description": "Context object containing additional event metadata",
-                "type": "object"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "integrations",
-          "type": "object",
+        "integrations": {
           "label": "Integrations",
           "description": "Integrations object",
-          "defaultValue": {
+          "type": "object",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.integrations"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "integrations": {
-                "title": "Integrations",
-                "description": "Integrations object",
-                "type": "object"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "timestamp",
-          "type": "string",
+        "timestamp": {
           "label": "Timestamp",
           "description": "The timestamp of the event",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.timestamp"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "timestamp": {
-                "title": "Timestamp",
-                "description": "The timestamp of the event",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "messageId",
-          "type": "string",
+        "messageId": {
           "label": "Message ID",
           "description": "The unique message identifier",
-          "defaultValue": {
-            "@path": "$.messageId"
-          },
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "messageId": {
-                "title": "Message ID",
-                "description": "The unique message identifier",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.messageId"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     }
-  ],
+  },
   "presets": [
     {
+      "name": "Track Calls",
+      "type": "automatic",
       "partnerAction": "send",
+      "subscribe": "type = \"track\"",
+      "mapping": {
+        "type": {
+          "@path": "$.type"
+        },
+        "userId": {
+          "@path": "$.userId"
+        },
+        "anonymousId": {
+          "@path": "$.anonymousId"
+        },
+        "event": {
+          "@path": "$.event"
+        },
+        "name": {
+          "@path": "$.name"
+        },
+        "properties": {
+          "@path": "$.properties"
+        },
+        "user_traits": {
+          "@if": {
+            "exists": {
+              "@path": "$.context.traits"
+            },
+            "then": {
+              "@path": "$.context.traits"
+            },
+            "else": {
+              "@path": "$.traits"
+            }
+          }
+        },
+        "groupId": {
+          "@path": "$.groupId"
+        },
+        "context": {
+          "@path": "$.context"
+        },
+        "integrations": {
+          "@path": "$.integrations"
+        },
+        "timestamp": {
+          "@path": "$.timestamp"
+        },
+        "messageId": {
+          "@path": "$.messageId"
+        }
+      },
+      "eventSlug": null
+    },
+    {
+      "name": "Page Calls",
+      "type": "automatic",
+      "partnerAction": "send",
+      "subscribe": "type = \"page\"",
+      "mapping": {
+        "type": {
+          "@path": "$.type"
+        },
+        "userId": {
+          "@path": "$.userId"
+        },
+        "anonymousId": {
+          "@path": "$.anonymousId"
+        },
+        "event": {
+          "@path": "$.event"
+        },
+        "name": {
+          "@path": "$.name"
+        },
+        "properties": {
+          "@path": "$.properties"
+        },
+        "user_traits": {
+          "@if": {
+            "exists": {
+              "@path": "$.context.traits"
+            },
+            "then": {
+              "@path": "$.context.traits"
+            },
+            "else": {
+              "@path": "$.traits"
+            }
+          }
+        },
+        "groupId": {
+          "@path": "$.groupId"
+        },
+        "context": {
+          "@path": "$.context"
+        },
+        "integrations": {
+          "@path": "$.integrations"
+        },
+        "timestamp": {
+          "@path": "$.timestamp"
+        },
+        "messageId": {
+          "@path": "$.messageId"
+        }
+      },
+      "eventSlug": null
+    },
+    {
+      "name": "Screen Calls",
+      "type": "automatic",
+      "partnerAction": "send",
+      "subscribe": "type = \"screen\"",
+      "mapping": {
+        "type": {
+          "@path": "$.type"
+        },
+        "userId": {
+          "@path": "$.userId"
+        },
+        "anonymousId": {
+          "@path": "$.anonymousId"
+        },
+        "event": {
+          "@path": "$.event"
+        },
+        "name": {
+          "@path": "$.name"
+        },
+        "properties": {
+          "@path": "$.properties"
+        },
+        "user_traits": {
+          "@if": {
+            "exists": {
+              "@path": "$.context.traits"
+            },
+            "then": {
+              "@path": "$.context.traits"
+            },
+            "else": {
+              "@path": "$.traits"
+            }
+          }
+        },
+        "groupId": {
+          "@path": "$.groupId"
+        },
+        "context": {
+          "@path": "$.context"
+        },
+        "integrations": {
+          "@path": "$.integrations"
+        },
+        "timestamp": {
+          "@path": "$.timestamp"
+        },
+        "messageId": {
+          "@path": "$.messageId"
+        }
+      },
+      "eventSlug": null
+    },
+    {
+      "name": "Identify Calls",
+      "type": "automatic",
+      "partnerAction": "send",
+      "subscribe": "type = \"identify\"",
+      "mapping": {
+        "type": {
+          "@path": "$.type"
+        },
+        "userId": {
+          "@path": "$.userId"
+        },
+        "anonymousId": {
+          "@path": "$.anonymousId"
+        },
+        "event": {
+          "@path": "$.event"
+        },
+        "name": {
+          "@path": "$.name"
+        },
+        "properties": {
+          "@path": "$.properties"
+        },
+        "user_traits": {
+          "@if": {
+            "exists": {
+              "@path": "$.context.traits"
+            },
+            "then": {
+              "@path": "$.context.traits"
+            },
+            "else": {
+              "@path": "$.traits"
+            }
+          }
+        },
+        "groupId": {
+          "@path": "$.groupId"
+        },
+        "context": {
+          "@path": "$.context"
+        },
+        "integrations": {
+          "@path": "$.integrations"
+        },
+        "timestamp": {
+          "@path": "$.timestamp"
+        },
+        "messageId": {
+          "@path": "$.messageId"
+        }
+      },
+      "eventSlug": null
+    },
+    {
       "name": "Group Calls",
+      "type": "automatic",
+      "partnerAction": "send",
       "subscribe": "type = \"group\"",
       "mapping": {
         "type": {
@@ -665,223 +735,7 @@
           "@path": "$.traits"
         }
       },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "send",
-      "name": "Identify Calls",
-      "subscribe": "type = \"identify\"",
-      "mapping": {
-        "type": {
-          "@path": "$.type"
-        },
-        "userId": {
-          "@path": "$.userId"
-        },
-        "anonymousId": {
-          "@path": "$.anonymousId"
-        },
-        "event": {
-          "@path": "$.event"
-        },
-        "name": {
-          "@path": "$.name"
-        },
-        "properties": {
-          "@path": "$.properties"
-        },
-        "user_traits": {
-          "@if": {
-            "exists": {
-              "@path": "$.context.traits"
-            },
-            "then": {
-              "@path": "$.context.traits"
-            },
-            "else": {
-              "@path": "$.traits"
-            }
-          }
-        },
-        "groupId": {
-          "@path": "$.groupId"
-        },
-        "context": {
-          "@path": "$.context"
-        },
-        "integrations": {
-          "@path": "$.integrations"
-        },
-        "timestamp": {
-          "@path": "$.timestamp"
-        },
-        "messageId": {
-          "@path": "$.messageId"
-        }
-      },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "send",
-      "name": "Page Calls",
-      "subscribe": "type = \"page\"",
-      "mapping": {
-        "type": {
-          "@path": "$.type"
-        },
-        "userId": {
-          "@path": "$.userId"
-        },
-        "anonymousId": {
-          "@path": "$.anonymousId"
-        },
-        "event": {
-          "@path": "$.event"
-        },
-        "name": {
-          "@path": "$.name"
-        },
-        "properties": {
-          "@path": "$.properties"
-        },
-        "user_traits": {
-          "@if": {
-            "exists": {
-              "@path": "$.context.traits"
-            },
-            "then": {
-              "@path": "$.context.traits"
-            },
-            "else": {
-              "@path": "$.traits"
-            }
-          }
-        },
-        "groupId": {
-          "@path": "$.groupId"
-        },
-        "context": {
-          "@path": "$.context"
-        },
-        "integrations": {
-          "@path": "$.integrations"
-        },
-        "timestamp": {
-          "@path": "$.timestamp"
-        },
-        "messageId": {
-          "@path": "$.messageId"
-        }
-      },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "send",
-      "name": "Screen Calls",
-      "subscribe": "type = \"screen\"",
-      "mapping": {
-        "type": {
-          "@path": "$.type"
-        },
-        "userId": {
-          "@path": "$.userId"
-        },
-        "anonymousId": {
-          "@path": "$.anonymousId"
-        },
-        "event": {
-          "@path": "$.event"
-        },
-        "name": {
-          "@path": "$.name"
-        },
-        "properties": {
-          "@path": "$.properties"
-        },
-        "user_traits": {
-          "@if": {
-            "exists": {
-              "@path": "$.context.traits"
-            },
-            "then": {
-              "@path": "$.context.traits"
-            },
-            "else": {
-              "@path": "$.traits"
-            }
-          }
-        },
-        "groupId": {
-          "@path": "$.groupId"
-        },
-        "context": {
-          "@path": "$.context"
-        },
-        "integrations": {
-          "@path": "$.integrations"
-        },
-        "timestamp": {
-          "@path": "$.timestamp"
-        },
-        "messageId": {
-          "@path": "$.messageId"
-        }
-      },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "send",
-      "name": "Track Calls",
-      "subscribe": "type = \"track\"",
-      "mapping": {
-        "type": {
-          "@path": "$.type"
-        },
-        "userId": {
-          "@path": "$.userId"
-        },
-        "anonymousId": {
-          "@path": "$.anonymousId"
-        },
-        "event": {
-          "@path": "$.event"
-        },
-        "name": {
-          "@path": "$.name"
-        },
-        "properties": {
-          "@path": "$.properties"
-        },
-        "user_traits": {
-          "@if": {
-            "exists": {
-              "@path": "$.context.traits"
-            },
-            "then": {
-              "@path": "$.context.traits"
-            },
-            "else": {
-              "@path": "$.traits"
-            }
-          }
-        },
-        "groupId": {
-          "@path": "$.groupId"
-        },
-        "context": {
-          "@path": "$.context"
-        },
-        "integrations": {
-          "@path": "$.integrations"
-        },
-        "timestamp": {
-          "@path": "$.timestamp"
-        },
-        "messageId": {
-          "@path": "$.messageId"
-        }
-      },
-      "type": "automatic"
+      "eventSlug": null
     }
   ]
 }

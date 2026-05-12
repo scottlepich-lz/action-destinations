@@ -1,368 +1,63 @@
 {
+  "slug": "actions-optimizely-data-platform",
   "name": "Optimizely Data Platform",
+  "mode": "cloud",
   "description": "Sync Segment analytics events and user profile data to Optimizely Data Platform",
-  "basicOptions": ["apiKey", "region"],
-  "options": {
-    "apiKey": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Api Key used for Optimizely API authorization when sending events",
-      "encrypt": true,
-      "hidden": false,
-      "label": "Api Key",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The apiKey property is required."]],
-      "uIMetadata": null
-    },
-    "region": {
-      "tags": ["authentication:test"],
-      "default": "US",
-      "description": "Optimizely Region to sync data to. Default is US",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Region",
-      "private": true,
-      "scope": "event_destination",
-      "type": "select",
-      "options": [
-        {
-          "value": "US",
-          "label": "US",
-          "text": "US"
-        },
-        {
-          "value": "EU",
-          "label": "Europe",
-          "text": "Europe"
-        },
-        {
-          "value": "AU",
-          "label": "Australia",
-          "text": "Australia"
-        }
-      ],
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The region property is required."]],
-      "uIMetadata": null
+  "authentication": {
+    "scheme": "custom",
+    "fields": {
+      "apiKey": {
+        "label": "Api Key",
+        "description": "Api Key used for Optimizely API authorization when sending events",
+        "type": "password",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "region": {
+        "label": "Region",
+        "description": "Optimizely Region to sync data to. Default is US",
+        "type": "string",
+        "required": true,
+        "choices": [
+          {
+            "label": "US",
+            "value": "US"
+          },
+          {
+            "label": "Europe",
+            "value": "EU"
+          },
+          {
+            "label": "Australia",
+            "value": "AU"
+          }
+        ],
+        "default": "US"
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "custom",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "nonEcommCustomEvent",
-      "name": "Custom Event",
-      "description": "Send Segment custom track() events to Optimizely Data Platform",
-      "platform": "cloud",
-      "hidden": false,
-      "defaultTrigger": null,
-      "fields": [
-        {
-          "fieldKey": "user_identifiers",
-          "type": "object",
-          "label": "User identifiers",
-          "description": "User identifier details to send to Optimizely. ",
-          "defaultValue": {
-            "anonymousId": {
-              "@path": "$.anonymousId"
-            },
-            "userId": {
-              "@path": "$.userId"
-            },
-            "email": {
-              "@if": {
-                "exists": {
-                  "@path": "$.properties.email"
-                },
-                "then": {
-                  "@path": "$.properties.email"
-                },
-                "else": {
-                  "@path": "$.traits.email"
-                }
-              }
-            },
-            "optimizely_vuid": {
-              "@if": {
-                "exists": {
-                  "@path": "$.properties.optimizely_vuid"
-                },
-                "then": {
-                  "@path": "$.properties.optimizely_vuid"
-                },
-                "else": {
-                  "@path": "$.traits.optimizely_vuid"
-                }
-              }
-            },
-            "fs_user_id": {
-              "@path": "$.userId"
-            },
-            "web_user_id": {
-              "@path": "$.userId"
-            }
-          },
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "user_identifiers": {
-                "title": "User identifiers",
-                "description": "User identifier details to send to Optimizely. ",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": false,
-                "properties": {
-                  "anonymousId": {
-                    "title": "Segment Anonymous ID",
-                    "description": "Segment Anonymous ID",
-                    "type": "string"
-                  },
-                  "userId": {
-                    "title": "Segment User ID",
-                    "description": "Segment User ID",
-                    "type": "string"
-                  },
-                  "email": {
-                    "title": "Email",
-                    "description": "User Email address",
-                    "type": "string"
-                  },
-                  "optimizely_vuid": {
-                    "title": "Optimizely VUID",
-                    "description": "Optimizely VUID - user cookie generated created by Optimizely Javascript library",
-                    "type": "string"
-                  },
-                  "fs_user_id": {
-                    "title": "Feature Experimentation ID",
-                    "description": "Feature Experimentation user ID",
-                    "type": "string"
-                  },
-                  "web_user_id": {
-                    "title": "Web Experimentation ID",
-                    "description": "Web User ID",
-                    "type": "string"
-                  }
-                },
-                "required": []
-              }
-            },
-            "required": ["user_identifiers"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "event_type",
-          "type": "string",
-          "label": "Optimizely Event Type",
-          "description": "The Optimizely Event Type. Defaults to \"custom\" if not provided",
-          "defaultValue": {
-            "@path": "$.event"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event_type": {
-                "title": "Optimizely Event Type",
-                "description": "The Optimizely Event Type. Defaults to \"custom\" if not provided",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "event_action",
-          "type": "string",
-          "label": "Optimizely Event Action",
-          "description": "The name of the Optimizely Event Action.",
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event_action": {
-                "title": "Optimizely Event Action",
-                "description": "The name of the Optimizely Event Action.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "data",
-          "type": "object",
-          "label": "Event Properties",
-          "description": "Additional information to send with your custom event",
-          "defaultValue": {
-            "@path": "$.properties"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "data": {
-                "title": "Event Properties",
-                "description": "Additional information to send with your custom event",
-                "type": "object"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "timestamp",
-          "type": "string",
-          "label": "Timestamp",
-          "description": "Event timestamp",
-          "defaultValue": {
-            "@path": "$.timestamp"
-          },
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "timestamp": {
-                "title": "Timestamp",
-                "description": "Event timestamp",
-                "type": "string"
-              }
-            },
-            "required": ["timestamp"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
-          "label": "Enable Batching",
-          "description": "Enable batching of event data to Optimizely.",
-          "defaultValue": true,
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable batching of event data to Optimizely.",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "batch_size",
-          "type": "integer",
-          "label": "Batch Size",
-          "description": "Number of events to batch before sending to Optimizely.",
-          "defaultValue": 100,
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size": {
-                "title": "Batch Size",
-                "description": "Number of events to batch before sending to Optimizely.",
-                "type": "integer"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        }
-      ]
-    },
-    {
-      "slug": "customEvent",
-      "name": "Ecommerce Event",
+  "audienceConfig": null,
+  "actions": {
+    "customEvent": {
+      "title": "Ecommerce Event",
       "description": "Send Segment Ecommerce track() events to Optimizely Data Platform",
       "platform": "cloud",
+      "defaultSubscription": null,
       "hidden": false,
-      "defaultTrigger": null,
-      "fields": [
-        {
-          "fieldKey": "user_identifiers",
-          "type": "object",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "user_identifiers": {
           "label": "User identifiers",
           "description": "User identifier details to send to Optimizely. ",
-          "defaultValue": {
+          "type": "object",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "anonymousId": {
               "@path": "$.anonymousId"
             },
@@ -402,126 +97,198 @@
               "@path": "$.userId"
             }
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "user_identifiers": {
-                "title": "User identifiers",
-                "description": "User identifier details to send to Optimizely. ",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": false,
-                "properties": {
-                  "anonymousId": {
-                    "title": "Segment Anonymous ID",
-                    "description": "Segment Anonymous ID",
-                    "type": "string"
-                  },
-                  "userId": {
-                    "title": "Segment User ID",
-                    "description": "Segment User ID",
-                    "type": "string"
-                  },
-                  "email": {
-                    "title": "Email",
-                    "description": "User Email address",
-                    "type": "string"
-                  },
-                  "optimizely_vuid": {
-                    "title": "Optimizely VUID",
-                    "description": "Optimizely VUID - user cookie generated created by Optimizely Javascript library",
-                    "type": "string"
-                  },
-                  "fs_user_id": {
-                    "title": "Feature Experimentation ID",
-                    "description": "Feature Experimentation user ID",
-                    "type": "string"
-                  },
-                  "web_user_id": {
-                    "title": "Web Experimentation ID",
-                    "description": "Web User ID",
-                    "type": "string"
-                  }
-                },
-                "required": []
-              }
+          "placeholder": null,
+          "properties": {
+            "anonymousId": {
+              "label": "Segment Anonymous ID",
+              "description": "Segment Anonymous ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             },
-            "required": ["user_identifiers"]
+            "userId": {
+              "label": "Segment User ID",
+              "description": "Segment User ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "email": {
+              "label": "Email",
+              "description": "User Email address",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "optimizely_vuid": {
+              "label": "Optimizely VUID",
+              "description": "Optimizely VUID - user cookie generated created by Optimizely Javascript library",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "fs_user_id": {
+              "label": "Feature Experimentation ID",
+              "description": "Feature Experimentation user ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "web_user_id": {
+              "label": "Web Experimentation ID",
+              "description": "Web User ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "event_type",
-          "type": "string",
+        "event_type": {
           "label": "Optimizely Event Type",
           "description": "The Optimizely Event Type. Defaults to \"custom\" if not provided",
-          "defaultValue": {
-            "@path": "$.event"
-          },
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event_type": {
-                "title": "Optimizely Event Type",
-                "description": "The Optimizely Event Type. Defaults to \"custom\" if not provided",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.event"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "event_action",
-          "type": "string",
+        "event_action": {
           "label": "Optimizely Event Action",
           "description": "The name of the Optimizely Event Action.",
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event_action": {
-                "title": "Optimizely Event Action",
-                "description": "The name of the Optimizely Event Action.",
-                "type": "string"
-              }
-            },
-            "required": ["event_action"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "products",
-          "type": "object",
+        "products": {
           "label": "Product details",
           "description": "Product details to associate with the event. Product ID field is required for each product",
-          "defaultValue": {
+          "type": "object",
+          "required": false,
+          "multiple": true,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@arrayPath": [
               "$.properties.products",
               {
@@ -534,210 +301,1159 @@
               }
             ]
           },
-          "required": false,
-          "multiple": true,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
+          "placeholder": null,
+          "properties": {
+            "product_id": {
+              "label": "Product ID",
+              "description": "Identifier for the product",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "qty": {
+              "label": "Quantity",
+              "description": "Quantity of the product",
+              "type": "number",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
+          },
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "order_id": {
+          "label": "Order ID",
+          "description": "Identifier for the order",
+          "type": "string",
+          "required": false,
+          "multiple": false,
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "products": {
-                "title": "Product details",
-                "description": "Product details to associate with the event. Product ID field is required for each product",
-                "type": "array",
-                "items": {
-                  "$schema": "http://json-schema.org/schema#",
-                  "type": "object",
-                  "additionalProperties": false,
-                  "properties": {
-                    "product_id": {
-                      "title": "Product ID",
-                      "description": "Identifier for the product",
-                      "type": "string"
-                    },
-                    "qty": {
-                      "title": "Quantity",
-                      "description": "Quantity of the product",
-                      "type": "number"
-                    }
-                  },
-                  "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties.order_id"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "total": {
+          "label": "Order Total",
+          "description": "Total value of the order",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties.total"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "timestamp": {
+          "label": "Timestamp",
+          "description": "Event timestamp",
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.timestamp"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "enable_batching": {
+          "label": "Enable Batching",
+          "description": "Enable batching of event data to Optimizely.",
+          "type": "boolean",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": true,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "batch_size": {
+          "label": "Batch Size",
+          "description": "Number of events to batch before sending to Optimizely.",
+          "type": "integer",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": 100,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": true,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        }
+      }
+    },
+    "nonEcommCustomEvent": {
+      "title": "Custom Event",
+      "description": "Send Segment custom track() events to Optimizely Data Platform",
+      "platform": "cloud",
+      "defaultSubscription": null,
+      "hidden": false,
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "user_identifiers": {
+          "label": "User identifiers",
+          "description": "User identifier details to send to Optimizely. ",
+          "type": "object",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "anonymousId": {
+              "@path": "$.anonymousId"
+            },
+            "userId": {
+              "@path": "$.userId"
+            },
+            "email": {
+              "@if": {
+                "exists": {
+                  "@path": "$.properties.email"
+                },
+                "then": {
+                  "@path": "$.properties.email"
+                },
+                "else": {
+                  "@path": "$.traits.email"
                 }
               }
             },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "order_id",
-          "type": "string",
-          "label": "Order ID",
-          "description": "Identifier for the order",
-          "defaultValue": {
-            "@path": "$.properties.order_id"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "order_id": {
-                "title": "Order ID",
-                "description": "Identifier for the order",
-                "type": "string"
+            "optimizely_vuid": {
+              "@if": {
+                "exists": {
+                  "@path": "$.properties.optimizely_vuid"
+                },
+                "then": {
+                  "@path": "$.properties.optimizely_vuid"
+                },
+                "else": {
+                  "@path": "$.traits.optimizely_vuid"
+                }
               }
             },
-            "required": []
+            "fs_user_id": {
+              "@path": "$.userId"
+            },
+            "web_user_id": {
+              "@path": "$.userId"
+            }
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": {
+            "anonymousId": {
+              "label": "Segment Anonymous ID",
+              "description": "Segment Anonymous ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "userId": {
+              "label": "Segment User ID",
+              "description": "Segment User ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "email": {
+              "label": "Email",
+              "description": "User Email address",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "optimizely_vuid": {
+              "label": "Optimizely VUID",
+              "description": "Optimizely VUID - user cookie generated created by Optimizely Javascript library",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "fs_user_id": {
+              "label": "Feature Experimentation ID",
+              "description": "Feature Experimentation user ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "web_user_id": {
+              "label": "Web Experimentation ID",
+              "description": "Web User ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
+          },
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "total",
+        "event_type": {
+          "label": "Optimizely Event Type",
+          "description": "The Optimizely Event Type. Defaults to \"custom\" if not provided",
           "type": "string",
-          "label": "Order Total",
-          "description": "Total value of the order",
-          "defaultValue": {
-            "@path": "$.properties.total"
-          },
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "total": {
-                "title": "Order Total",
-                "description": "Total value of the order",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.event"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "timestamp",
+        "event_action": {
+          "label": "Optimizely Event Action",
+          "description": "The name of the Optimizely Event Action.",
           "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "data": {
+          "label": "Event Properties",
+          "description": "Additional information to send with your custom event",
+          "type": "object",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "timestamp": {
           "label": "Timestamp",
           "description": "Event timestamp",
-          "defaultValue": {
-            "@path": "$.timestamp"
-          },
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "timestamp": {
-                "title": "Timestamp",
-                "description": "Event timestamp",
-                "type": "string"
-              }
-            },
-            "required": ["timestamp"]
+          "dynamic": false,
+          "default": {
+            "@path": "$.timestamp"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Enable Batching",
           "description": "Enable batching of event data to Optimizely.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable batching of event data to Optimizely.",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_size",
-          "type": "integer",
+        "batch_size": {
           "label": "Batch Size",
           "description": "Number of events to batch before sending to Optimizely.",
-          "defaultValue": 100,
+          "type": "integer",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": 100,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size": {
-                "title": "Batch Size",
-                "description": "Number of events to batch before sending to Optimizely.",
-                "type": "integer"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     },
-    {
-      "slug": "emailEvent",
-      "name": "Email Event",
-      "description": "Send email related Segment track() events to Optimizely Data Platform",
+    "upsertContact": {
+      "title": "Upsert Contact",
+      "description": "Send user profile data from Segment to Optimizely Data Platform. Creates or updates a user profile in Optimzely Data Platform",
       "platform": "cloud",
+      "defaultSubscription": "type = \"identify\"",
       "hidden": false,
-      "defaultTrigger": null,
-      "fields": [
-        {
-          "fieldKey": "user_identifiers",
-          "type": "object",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "user_identifiers": {
           "label": "User identifiers",
           "description": "User identifier details to send to Optimizely. ",
-          "defaultValue": {
+          "type": "object",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "anonymousId": {
+              "@path": "$.anonymousId"
+            },
+            "userId": {
+              "@path": "$.userId"
+            },
+            "email": {
+              "@if": {
+                "exists": {
+                  "@path": "$.properties.email"
+                },
+                "then": {
+                  "@path": "$.properties.email"
+                },
+                "else": {
+                  "@path": "$.traits.email"
+                }
+              }
+            },
+            "optimizely_vuid": {
+              "@if": {
+                "exists": {
+                  "@path": "$.properties.optimizely_vuid"
+                },
+                "then": {
+                  "@path": "$.properties.optimizely_vuid"
+                },
+                "else": {
+                  "@path": "$.traits.optimizely_vuid"
+                }
+              }
+            },
+            "fs_user_id": {
+              "@path": "$.userId"
+            },
+            "web_user_id": {
+              "@path": "$.userId"
+            }
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": {
+            "anonymousId": {
+              "label": "Segment Anonymous ID",
+              "description": "Segment Anonymous ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "userId": {
+              "label": "Segment User ID",
+              "description": "Segment User ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "email": {
+              "label": "Email",
+              "description": "User Email address",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "optimizely_vuid": {
+              "label": "Optimizely VUID",
+              "description": "Optimizely VUID - user cookie generated created by Optimizely Javascript library",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "fs_user_id": {
+              "label": "Feature Experimentation ID",
+              "description": "Feature Experimentation user ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "web_user_id": {
+              "label": "Web Experimentation ID",
+              "description": "Web User ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
+          },
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "company": {
+          "label": "Company Name",
+          "description": "The name of the company associated with the Contact",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.traits.company"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "title": {
+          "label": "Title",
+          "description": "The Contact's Title",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.traits.title"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "name": {
+          "label": "Name",
+          "description": "Contact's full name",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.traits.name"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "firstname": {
+          "label": "First Name",
+          "description": "Contact's first name",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.traits.first_name"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "lastname": {
+          "label": "Last Name",
+          "description": "Contact's last name",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.traits.last_name"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "gender": {
+          "label": "Gender",
+          "description": "Contact's gender",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.traits.gender"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "DOB": {
+          "label": "Birthday",
+          "description": "Contact's birthday. The format should be datetime",
+          "type": "datetime",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.traits.birthday"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "phone": {
+          "label": "Phone",
+          "description": "Contact's phone number.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.traits.phone"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "age": {
+          "label": "Age",
+          "description": "Contact's age.",
+          "type": "number",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.traits.age"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "address": {
+          "label": "Address",
+          "description": "Address details object",
+          "type": "object",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "street": {
+              "@path": "$.traits.address.street"
+            },
+            "city": {
+              "@path": "$.traits.address.city"
+            },
+            "state": {
+              "@path": "$.traits.address.state"
+            },
+            "zip": {
+              "@path": "$.traits.address.postalCode"
+            },
+            "country": {
+              "@path": "$.traits.address.country"
+            }
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": {
+            "street": {
+              "label": "Street",
+              "description": "The user's street.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "city": {
+              "label": "City",
+              "description": "The user's city.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "state": {
+              "label": "State",
+              "description": "The user's state or region.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "zip": {
+              "label": "Zip code",
+              "description": "Zip or postal code",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "country": {
+              "label": "Country",
+              "description": "The user's country.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
+          },
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "avatar": {
+          "label": "avatar",
+          "description": "The user's avatar image URL.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.traits.avatar"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "additional_traits": {
+          "label": "Addition User Traits",
+          "description": "Additional user profile details",
+          "type": "object",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": "keyvalue",
+          "disabledInputMethods": null
+        },
+        "enable_batching": {
+          "label": "Enable Batching",
+          "description": "Enable batching of event data to Optimizely.",
+          "type": "boolean",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": true,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "batch_size": {
+          "label": "Batch Size",
+          "description": "Number of events to batch before sending to Optimizely.",
+          "type": "integer",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": 100,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": true,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        }
+      }
+    },
+    "emailEvent": {
+      "title": "Email Event",
+      "description": "Send email related Segment track() events to Optimizely Data Platform",
+      "platform": "cloud",
+      "defaultSubscription": null,
+      "hidden": false,
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "user_identifiers": {
+          "label": "User identifiers",
+          "description": "User identifier details to send to Optimizely. ",
+          "type": "object",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "anonymousId": {
               "@path": "$.anonymousId"
             },
@@ -777,1322 +1493,308 @@
               "@path": "$.userId"
             }
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "user_identifiers": {
-                "title": "User identifiers",
-                "description": "User identifier details to send to Optimizely. ",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": false,
-                "properties": {
-                  "anonymousId": {
-                    "title": "Segment Anonymous ID",
-                    "description": "Segment Anonymous ID",
-                    "type": "string"
-                  },
-                  "userId": {
-                    "title": "Segment User ID",
-                    "description": "Segment User ID",
-                    "type": "string"
-                  },
-                  "email": {
-                    "title": "Email",
-                    "description": "User Email address. This is a required field",
-                    "type": "string"
-                  },
-                  "optimizely_vuid": {
-                    "title": "Optimizely VUID",
-                    "description": "Optimizely VUID - user cookie generated created by Optimizely Javascript library",
-                    "type": "string"
-                  },
-                  "fs_user_id": {
-                    "title": "Feature Experimentation ID",
-                    "description": "Feature Experimentation user ID",
-                    "type": "string"
-                  },
-                  "web_user_id": {
-                    "title": "Web Experimentation ID",
-                    "description": "Web User ID",
-                    "type": "string"
-                  }
-                },
-                "required": ["email"]
-              }
-            },
-            "required": ["user_identifiers"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "event_action",
-          "type": "string",
-          "label": "Optimizely Event Action",
-          "description": "The name of the Optimizely Event Action.",
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event_action": {
-                "title": "Optimizely Event Action",
-                "description": "The name of the Optimizely Event Action.",
-                "type": "string"
-              }
-            },
-            "required": ["event_action"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "campaign",
-          "type": "string",
-          "label": "Campaign Name",
-          "description": "The campaign name",
-          "defaultValue": {
-            "@path": "$.properties.campaign_name"
-          },
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "campaign": {
-                "title": "Campaign Name",
-                "description": "The campaign name",
-                "type": "string"
-              }
-            },
-            "required": ["campaign"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "campaign_id",
-          "type": "string",
-          "label": "Campaign ID",
-          "description": "The campaign unique identifier",
-          "defaultValue": {
-            "@path": "$.properties.campaign_id"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "campaign_id": {
-                "title": "Campaign ID",
-                "description": "The campaign unique identifier",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "link_url",
-          "type": "string",
-          "label": "Link URL",
-          "description": "URL of the link which was clicked",
-          "defaultValue": {
-            "@path": "$.properties.link_url"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "link_url": {
-                "title": "Link URL",
-                "description": "URL of the link which was clicked",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "timestamp",
-          "type": "string",
-          "label": "Timestamp",
-          "description": "Event timestamp",
-          "defaultValue": {
-            "@path": "$.timestamp"
-          },
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "timestamp": {
-                "title": "Timestamp",
-                "description": "Event timestamp",
-                "type": "string"
-              }
-            },
-            "required": ["timestamp"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
-          "label": "Enable Batching",
-          "description": "Enable batching of event data to Optimizely.",
-          "defaultValue": true,
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable batching of event data to Optimizely.",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "batch_size",
-          "type": "integer",
-          "label": "Batch Size",
-          "description": "Number of events to batch before sending to Optimizely.",
-          "defaultValue": 100,
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size": {
-                "title": "Batch Size",
-                "description": "Number of events to batch before sending to Optimizely.",
-                "type": "integer"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        }
-      ]
-    },
-    {
-      "slug": "upsertContact",
-      "name": "Upsert Contact",
-      "description": "Send user profile data from Segment to Optimizely Data Platform. Creates or updates a user profile in Optimzely Data Platform",
-      "platform": "cloud",
-      "hidden": false,
-      "defaultTrigger": "type = \"identify\"",
-      "fields": [
-        {
-          "fieldKey": "user_identifiers",
-          "type": "object",
-          "label": "User identifiers",
-          "description": "User identifier details to send to Optimizely. ",
-          "defaultValue": {
+          "placeholder": null,
+          "properties": {
             "anonymousId": {
-              "@path": "$.anonymousId"
+              "label": "Segment Anonymous ID",
+              "description": "Segment Anonymous ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             },
             "userId": {
-              "@path": "$.userId"
+              "label": "Segment User ID",
+              "description": "Segment User ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             },
             "email": {
-              "@if": {
-                "exists": {
-                  "@path": "$.properties.email"
-                },
-                "then": {
-                  "@path": "$.properties.email"
-                },
-                "else": {
-                  "@path": "$.traits.email"
-                }
-              }
+              "label": "Email",
+              "description": "User Email address. This is a required field",
+              "type": "string",
+              "required": true,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             },
             "optimizely_vuid": {
-              "@if": {
-                "exists": {
-                  "@path": "$.properties.optimizely_vuid"
-                },
-                "then": {
-                  "@path": "$.properties.optimizely_vuid"
-                },
-                "else": {
-                  "@path": "$.traits.optimizely_vuid"
-                }
-              }
+              "label": "Optimizely VUID",
+              "description": "Optimizely VUID - user cookie generated created by Optimizely Javascript library",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             },
             "fs_user_id": {
-              "@path": "$.userId"
+              "label": "Feature Experimentation ID",
+              "description": "Feature Experimentation user ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             },
             "web_user_id": {
-              "@path": "$.userId"
+              "label": "Web Experimentation ID",
+              "description": "Web User ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             }
           },
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "event_action": {
+          "label": "Optimizely Event Action",
+          "description": "The name of the Optimizely Event Action.",
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "user_identifiers": {
-                "title": "User identifiers",
-                "description": "User identifier details to send to Optimizely. ",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": false,
-                "properties": {
-                  "anonymousId": {
-                    "title": "Segment Anonymous ID",
-                    "description": "Segment Anonymous ID",
-                    "type": "string"
-                  },
-                  "userId": {
-                    "title": "Segment User ID",
-                    "description": "Segment User ID",
-                    "type": "string"
-                  },
-                  "email": {
-                    "title": "Email",
-                    "description": "User Email address",
-                    "type": "string"
-                  },
-                  "optimizely_vuid": {
-                    "title": "Optimizely VUID",
-                    "description": "Optimizely VUID - user cookie generated created by Optimizely Javascript library",
-                    "type": "string"
-                  },
-                  "fs_user_id": {
-                    "title": "Feature Experimentation ID",
-                    "description": "Feature Experimentation user ID",
-                    "type": "string"
-                  },
-                  "web_user_id": {
-                    "title": "Web Experimentation ID",
-                    "description": "Web User ID",
-                    "type": "string"
-                  }
-                },
-                "required": []
-              }
-            },
-            "required": ["user_identifiers"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "company",
+        "campaign": {
+          "label": "Campaign Name",
+          "description": "The campaign name",
           "type": "string",
-          "label": "Company Name",
-          "description": "The name of the company associated with the Contact",
-          "defaultValue": {
-            "@path": "$.traits.company"
-          },
-          "required": false,
+          "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "company": {
-                "title": "Company Name",
-                "description": "The name of the company associated with the Contact",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties.campaign_name"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "title",
+        "campaign_id": {
+          "label": "Campaign ID",
+          "description": "The campaign unique identifier",
           "type": "string",
-          "label": "Title",
-          "description": "The Contact's Title",
-          "defaultValue": {
-            "@path": "$.traits.title"
-          },
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "title": {
-                "title": "Title",
-                "description": "The Contact's Title",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties.campaign_id"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "name",
+        "link_url": {
+          "label": "Link URL",
+          "description": "URL of the link which was clicked",
           "type": "string",
-          "label": "Name",
-          "description": "Contact's full name",
-          "defaultValue": {
-            "@path": "$.traits.name"
-          },
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "name": {
-                "title": "Name",
-                "description": "Contact's full name",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.properties.link_url"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "firstname",
+        "timestamp": {
+          "label": "Timestamp",
+          "description": "Event timestamp",
           "type": "string",
-          "label": "First Name",
-          "description": "Contact's first name",
-          "defaultValue": {
-            "@path": "$.traits.first_name"
-          },
-          "required": false,
+          "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "firstname": {
-                "title": "First Name",
-                "description": "Contact's first name",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "lastname",
-          "type": "string",
-          "label": "Last Name",
-          "description": "Contact's last name",
-          "defaultValue": {
-            "@path": "$.traits.last_name"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
           "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "lastname": {
-                "title": "Last Name",
-                "description": "Contact's last name",
-                "type": "string"
-              }
-            },
-            "required": []
+          "default": {
+            "@path": "$.timestamp"
           },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "gender",
-          "type": "string",
-          "label": "Gender",
-          "description": "Contact's gender",
-          "defaultValue": {
-            "@path": "$.traits.gender"
-          },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "gender": {
-                "title": "Gender",
-                "description": "Contact's gender",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "DOB",
-          "type": "datetime",
-          "label": "Birthday",
-          "description": "Contact's birthday. The format should be datetime",
-          "defaultValue": {
-            "@path": "$.traits.birthday"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "DOB": {
-                "title": "Birthday",
-                "description": "Contact's birthday. The format should be datetime",
-                "type": ["string", "number"],
-                "format": "date-like"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "phone",
-          "type": "string",
-          "label": "Phone",
-          "description": "Contact's phone number.",
-          "defaultValue": {
-            "@path": "$.traits.phone"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "phone": {
-                "title": "Phone",
-                "description": "Contact's phone number.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "age",
-          "type": "number",
-          "label": "Age",
-          "description": "Contact's age.",
-          "defaultValue": {
-            "@path": "$.traits.age"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "age": {
-                "title": "Age",
-                "description": "Contact's age.",
-                "type": "number"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "address",
-          "type": "object",
-          "label": "Address",
-          "description": "Address details object",
-          "defaultValue": {
-            "street": {
-              "@path": "$.traits.address.street"
-            },
-            "city": {
-              "@path": "$.traits.address.city"
-            },
-            "state": {
-              "@path": "$.traits.address.state"
-            },
-            "zip": {
-              "@path": "$.traits.address.postalCode"
-            },
-            "country": {
-              "@path": "$.traits.address.country"
-            }
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "address": {
-                "title": "Address",
-                "description": "Address details object",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": false,
-                "properties": {
-                  "street": {
-                    "title": "Street",
-                    "description": "The user's street.",
-                    "type": "string"
-                  },
-                  "city": {
-                    "title": "City",
-                    "description": "The user's city.",
-                    "type": "string"
-                  },
-                  "state": {
-                    "title": "State",
-                    "description": "The user's state or region.",
-                    "type": "string"
-                  },
-                  "zip": {
-                    "title": "Zip code",
-                    "description": "Zip or postal code",
-                    "type": "string"
-                  },
-                  "country": {
-                    "title": "Country",
-                    "description": "The user's country.",
-                    "type": "string"
-                  }
-                },
-                "required": []
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "avatar",
-          "type": "string",
-          "label": "avatar",
-          "description": "The user's avatar image URL.",
-          "defaultValue": {
-            "@path": "$.traits.avatar"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "avatar": {
-                "title": "avatar",
-                "description": "The user's avatar image URL.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "additional_traits",
-          "type": "object",
-          "label": "Addition User Traits",
-          "description": "Additional user profile details",
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "defaultObjectUI": "keyvalue",
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "additional_traits": {
-                "title": "Addition User Traits",
-                "description": "Additional user profile details",
-                "type": "object"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Enable Batching",
           "description": "Enable batching of event data to Optimizely.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable batching of event data to Optimizely.",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_size",
-          "type": "integer",
+        "batch_size": {
           "label": "Batch Size",
           "description": "Number of events to batch before sending to Optimizely.",
-          "defaultValue": 100,
+          "type": "integer",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": 100,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size": {
-                "title": "Batch Size",
-                "description": "Number of events to batch before sending to Optimizely.",
-                "type": "integer"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     }
-  ],
+  },
   "presets": [
     {
-      "partnerAction": "emailEvent",
-      "name": "Email Link Clicked",
-      "subscribe": "type = \"track\" and event = \"Email Link Clicked\"",
-      "mapping": {
-        "user_identifiers": {
-          "anonymousId": {
-            "@path": "$.anonymousId"
-          },
-          "userId": {
-            "@path": "$.userId"
-          },
-          "email": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.email"
-              },
-              "then": {
-                "@path": "$.properties.email"
-              },
-              "else": {
-                "@path": "$.context.traits.email"
-              }
-            }
-          },
-          "optimizely_vuid": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.optimizely_vuid"
-              },
-              "then": {
-                "@path": "$.properties.optimizely_vuid"
-              },
-              "else": {
-                "@path": "$.context.traits.optimizely_vuid"
-              }
-            }
-          },
-          "fs_user_id": {
-            "@path": "$.userId"
-          },
-          "web_user_id": {
-            "@path": "$.userId"
-          }
-        },
-        "campaign": {
-          "@path": "$.properties.campaign_name"
-        },
-        "campaign_id": {
-          "@path": "$.properties.campaign_id"
-        },
-        "link_url": {
-          "@path": "$.properties.link_url"
-        },
-        "timestamp": {
-          "@path": "$.timestamp"
-        },
-        "enable_batching": true,
-        "batch_size": 100,
-        "event_action": "click"
-      },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "emailEvent",
-      "name": "Email Marked as Spam",
-      "subscribe": "type = \"track\" and event = \"Email Marked as Spam\"",
-      "mapping": {
-        "user_identifiers": {
-          "anonymousId": {
-            "@path": "$.anonymousId"
-          },
-          "userId": {
-            "@path": "$.userId"
-          },
-          "email": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.email"
-              },
-              "then": {
-                "@path": "$.properties.email"
-              },
-              "else": {
-                "@path": "$.context.traits.email"
-              }
-            }
-          },
-          "optimizely_vuid": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.optimizely_vuid"
-              },
-              "then": {
-                "@path": "$.properties.optimizely_vuid"
-              },
-              "else": {
-                "@path": "$.context.traits.optimizely_vuid"
-              }
-            }
-          },
-          "fs_user_id": {
-            "@path": "$.userId"
-          },
-          "web_user_id": {
-            "@path": "$.userId"
-          }
-        },
-        "campaign": {
-          "@path": "$.properties.campaign_name"
-        },
-        "campaign_id": {
-          "@path": "$.properties.campaign_id"
-        },
-        "link_url": {
-          "@path": "$.properties.link_url"
-        },
-        "timestamp": {
-          "@path": "$.timestamp"
-        },
-        "enable_batching": true,
-        "batch_size": 100,
-        "event_action": "spam_report"
-      },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "emailEvent",
-      "name": "Email Opened",
-      "subscribe": "type = \"track\" and event = \"Email Opened\"",
-      "mapping": {
-        "user_identifiers": {
-          "anonymousId": {
-            "@path": "$.anonymousId"
-          },
-          "userId": {
-            "@path": "$.userId"
-          },
-          "email": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.email"
-              },
-              "then": {
-                "@path": "$.properties.email"
-              },
-              "else": {
-                "@path": "$.context.traits.email"
-              }
-            }
-          },
-          "optimizely_vuid": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.optimizely_vuid"
-              },
-              "then": {
-                "@path": "$.properties.optimizely_vuid"
-              },
-              "else": {
-                "@path": "$.context.traits.optimizely_vuid"
-              }
-            }
-          },
-          "fs_user_id": {
-            "@path": "$.userId"
-          },
-          "web_user_id": {
-            "@path": "$.userId"
-          }
-        },
-        "campaign": {
-          "@path": "$.properties.campaign_name"
-        },
-        "campaign_id": {
-          "@path": "$.properties.campaign_id"
-        },
-        "link_url": {
-          "@path": "$.properties.link_url"
-        },
-        "timestamp": {
-          "@path": "$.timestamp"
-        },
-        "enable_batching": true,
-        "batch_size": 100,
-        "event_action": "open"
-      },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "emailEvent",
-      "name": "Email Sent",
-      "subscribe": "type = \"track\" and event = \"Email Sent\"",
-      "mapping": {
-        "user_identifiers": {
-          "anonymousId": {
-            "@path": "$.anonymousId"
-          },
-          "userId": {
-            "@path": "$.userId"
-          },
-          "email": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.email"
-              },
-              "then": {
-                "@path": "$.properties.email"
-              },
-              "else": {
-                "@path": "$.context.traits.email"
-              }
-            }
-          },
-          "optimizely_vuid": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.optimizely_vuid"
-              },
-              "then": {
-                "@path": "$.properties.optimizely_vuid"
-              },
-              "else": {
-                "@path": "$.context.traits.optimizely_vuid"
-              }
-            }
-          },
-          "fs_user_id": {
-            "@path": "$.userId"
-          },
-          "web_user_id": {
-            "@path": "$.userId"
-          }
-        },
-        "campaign": {
-          "@path": "$.properties.campaign_name"
-        },
-        "campaign_id": {
-          "@path": "$.properties.campaign_id"
-        },
-        "link_url": {
-          "@path": "$.properties.link_url"
-        },
-        "timestamp": {
-          "@path": "$.timestamp"
-        },
-        "enable_batching": true,
-        "batch_size": 100,
-        "event_action": "sent"
-      },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "customEvent",
-      "name": "Order Completed",
-      "subscribe": "type = \"track\" and event = \"Order Completed\"",
-      "mapping": {
-        "user_identifiers": {
-          "anonymousId": {
-            "@path": "$.anonymousId"
-          },
-          "userId": {
-            "@path": "$.userId"
-          },
-          "email": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.email"
-              },
-              "then": {
-                "@path": "$.properties.email"
-              },
-              "else": {
-                "@path": "$.traits.email"
-              }
-            }
-          },
-          "optimizely_vuid": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.optimizely_vuid"
-              },
-              "then": {
-                "@path": "$.properties.optimizely_vuid"
-              },
-              "else": {
-                "@path": "$.traits.optimizely_vuid"
-              }
-            }
-          },
-          "fs_user_id": {
-            "@path": "$.userId"
-          },
-          "web_user_id": {
-            "@path": "$.userId"
-          }
-        },
-        "event_type": "order",
-        "products": {
-          "@arrayPath": [
-            "$.properties.products",
-            {
-              "product_id": {
-                "@path": "$.product_id"
-              },
-              "qty": {
-                "@path": "$.quantity"
-              }
-            }
-          ]
-        },
-        "order_id": {
-          "@path": "$.properties.order_id"
-        },
-        "total": {
-          "@path": "$.properties.total"
-        },
-        "timestamp": {
-          "@path": "$.timestamp"
-        },
-        "enable_batching": true,
-        "batch_size": 100,
-        "event_action": "purchase"
-      },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "customEvent",
-      "name": "Product Added",
-      "subscribe": "type = \"track\" and event = \"Product Added\"",
-      "mapping": {
-        "user_identifiers": {
-          "anonymousId": {
-            "@path": "$.anonymousId"
-          },
-          "userId": {
-            "@path": "$.userId"
-          },
-          "email": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.email"
-              },
-              "then": {
-                "@path": "$.properties.email"
-              },
-              "else": {
-                "@path": "$.traits.email"
-              }
-            }
-          },
-          "optimizely_vuid": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.optimizely_vuid"
-              },
-              "then": {
-                "@path": "$.properties.optimizely_vuid"
-              },
-              "else": {
-                "@path": "$.traits.optimizely_vuid"
-              }
-            }
-          },
-          "fs_user_id": {
-            "@path": "$.userId"
-          },
-          "web_user_id": {
-            "@path": "$.userId"
-          }
-        },
-        "event_type": "product",
-        "products": {
-          "@arrayPath": [
-            "$.properties",
-            {
-              "product_id": {
-                "@path": "$.product_id"
-              },
-              "qty": {
-                "@path": "$.quantity"
-              }
-            }
-          ]
-        },
-        "order_id": {
-          "@path": "$.properties.order_id"
-        },
-        "total": {
-          "@path": "$.properties.total"
-        },
-        "timestamp": {
-          "@path": "$.timestamp"
-        },
-        "enable_batching": true,
-        "batch_size": 100,
-        "event_action": "add_to_cart"
-      },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "customEvent",
-      "name": "Product Removed",
-      "subscribe": "type = \"track\" and event = \"Product Removed\"",
-      "mapping": {
-        "user_identifiers": {
-          "anonymousId": {
-            "@path": "$.anonymousId"
-          },
-          "userId": {
-            "@path": "$.userId"
-          },
-          "email": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.email"
-              },
-              "then": {
-                "@path": "$.properties.email"
-              },
-              "else": {
-                "@path": "$.traits.email"
-              }
-            }
-          },
-          "optimizely_vuid": {
-            "@if": {
-              "exists": {
-                "@path": "$.properties.optimizely_vuid"
-              },
-              "then": {
-                "@path": "$.properties.optimizely_vuid"
-              },
-              "else": {
-                "@path": "$.traits.optimizely_vuid"
-              }
-            }
-          },
-          "fs_user_id": {
-            "@path": "$.userId"
-          },
-          "web_user_id": {
-            "@path": "$.userId"
-          }
-        },
-        "event_type": "product",
-        "products": {
-          "@arrayPath": [
-            "$.properties",
-            {
-              "product_id": {
-                "@path": "$.product_id"
-              },
-              "qty": {
-                "@path": "$.quantity"
-              }
-            }
-          ]
-        },
-        "order_id": {
-          "@path": "$.properties.order_id"
-        },
-        "total": {
-          "@path": "$.properties.total"
-        },
-        "timestamp": {
-          "@path": "$.timestamp"
-        },
-        "enable_batching": true,
-        "batch_size": 100,
-        "event_action": "remove_from_cart"
-      },
-      "type": "automatic"
-    },
-    {
-      "partnerAction": "customEvent",
       "name": "Product Viewed",
+      "type": "automatic",
+      "partnerAction": "customEvent",
       "subscribe": "type = \"track\" and event = \"Product Viewed\"",
       "mapping": {
         "user_identifiers": {
@@ -2162,11 +1864,429 @@
         "batch_size": 100,
         "event_action": "detail"
       },
-      "type": "automatic"
+      "eventSlug": null
     },
     {
+      "name": "Product Added",
+      "type": "automatic",
+      "partnerAction": "customEvent",
+      "subscribe": "type = \"track\" and event = \"Product Added\"",
+      "mapping": {
+        "user_identifiers": {
+          "anonymousId": {
+            "@path": "$.anonymousId"
+          },
+          "userId": {
+            "@path": "$.userId"
+          },
+          "email": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.email"
+              },
+              "then": {
+                "@path": "$.properties.email"
+              },
+              "else": {
+                "@path": "$.traits.email"
+              }
+            }
+          },
+          "optimizely_vuid": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.optimizely_vuid"
+              },
+              "then": {
+                "@path": "$.properties.optimizely_vuid"
+              },
+              "else": {
+                "@path": "$.traits.optimizely_vuid"
+              }
+            }
+          },
+          "fs_user_id": {
+            "@path": "$.userId"
+          },
+          "web_user_id": {
+            "@path": "$.userId"
+          }
+        },
+        "event_type": "product",
+        "products": {
+          "@arrayPath": [
+            "$.properties",
+            {
+              "product_id": {
+                "@path": "$.product_id"
+              },
+              "qty": {
+                "@path": "$.quantity"
+              }
+            }
+          ]
+        },
+        "order_id": {
+          "@path": "$.properties.order_id"
+        },
+        "total": {
+          "@path": "$.properties.total"
+        },
+        "timestamp": {
+          "@path": "$.timestamp"
+        },
+        "enable_batching": true,
+        "batch_size": 100,
+        "event_action": "add_to_cart"
+      },
+      "eventSlug": null
+    },
+    {
+      "name": "Product Removed",
+      "type": "automatic",
+      "partnerAction": "customEvent",
+      "subscribe": "type = \"track\" and event = \"Product Removed\"",
+      "mapping": {
+        "user_identifiers": {
+          "anonymousId": {
+            "@path": "$.anonymousId"
+          },
+          "userId": {
+            "@path": "$.userId"
+          },
+          "email": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.email"
+              },
+              "then": {
+                "@path": "$.properties.email"
+              },
+              "else": {
+                "@path": "$.traits.email"
+              }
+            }
+          },
+          "optimizely_vuid": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.optimizely_vuid"
+              },
+              "then": {
+                "@path": "$.properties.optimizely_vuid"
+              },
+              "else": {
+                "@path": "$.traits.optimizely_vuid"
+              }
+            }
+          },
+          "fs_user_id": {
+            "@path": "$.userId"
+          },
+          "web_user_id": {
+            "@path": "$.userId"
+          }
+        },
+        "event_type": "product",
+        "products": {
+          "@arrayPath": [
+            "$.properties",
+            {
+              "product_id": {
+                "@path": "$.product_id"
+              },
+              "qty": {
+                "@path": "$.quantity"
+              }
+            }
+          ]
+        },
+        "order_id": {
+          "@path": "$.properties.order_id"
+        },
+        "total": {
+          "@path": "$.properties.total"
+        },
+        "timestamp": {
+          "@path": "$.timestamp"
+        },
+        "enable_batching": true,
+        "batch_size": 100,
+        "event_action": "remove_from_cart"
+      },
+      "eventSlug": null
+    },
+    {
+      "name": "Order Completed",
+      "type": "automatic",
+      "partnerAction": "customEvent",
+      "subscribe": "type = \"track\" and event = \"Order Completed\"",
+      "mapping": {
+        "user_identifiers": {
+          "anonymousId": {
+            "@path": "$.anonymousId"
+          },
+          "userId": {
+            "@path": "$.userId"
+          },
+          "email": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.email"
+              },
+              "then": {
+                "@path": "$.properties.email"
+              },
+              "else": {
+                "@path": "$.traits.email"
+              }
+            }
+          },
+          "optimizely_vuid": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.optimizely_vuid"
+              },
+              "then": {
+                "@path": "$.properties.optimizely_vuid"
+              },
+              "else": {
+                "@path": "$.traits.optimizely_vuid"
+              }
+            }
+          },
+          "fs_user_id": {
+            "@path": "$.userId"
+          },
+          "web_user_id": {
+            "@path": "$.userId"
+          }
+        },
+        "event_type": "order",
+        "products": {
+          "@arrayPath": [
+            "$.properties.products",
+            {
+              "product_id": {
+                "@path": "$.product_id"
+              },
+              "qty": {
+                "@path": "$.quantity"
+              }
+            }
+          ]
+        },
+        "order_id": {
+          "@path": "$.properties.order_id"
+        },
+        "total": {
+          "@path": "$.properties.total"
+        },
+        "timestamp": {
+          "@path": "$.timestamp"
+        },
+        "enable_batching": true,
+        "batch_size": 100,
+        "event_action": "purchase"
+      },
+      "eventSlug": null
+    },
+    {
+      "name": "Email Sent",
+      "type": "automatic",
       "partnerAction": "emailEvent",
+      "subscribe": "type = \"track\" and event = \"Email Sent\"",
+      "mapping": {
+        "user_identifiers": {
+          "anonymousId": {
+            "@path": "$.anonymousId"
+          },
+          "userId": {
+            "@path": "$.userId"
+          },
+          "email": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.email"
+              },
+              "then": {
+                "@path": "$.properties.email"
+              },
+              "else": {
+                "@path": "$.context.traits.email"
+              }
+            }
+          },
+          "optimizely_vuid": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.optimizely_vuid"
+              },
+              "then": {
+                "@path": "$.properties.optimizely_vuid"
+              },
+              "else": {
+                "@path": "$.context.traits.optimizely_vuid"
+              }
+            }
+          },
+          "fs_user_id": {
+            "@path": "$.userId"
+          },
+          "web_user_id": {
+            "@path": "$.userId"
+          }
+        },
+        "campaign": {
+          "@path": "$.properties.campaign_name"
+        },
+        "campaign_id": {
+          "@path": "$.properties.campaign_id"
+        },
+        "link_url": {
+          "@path": "$.properties.link_url"
+        },
+        "timestamp": {
+          "@path": "$.timestamp"
+        },
+        "enable_batching": true,
+        "batch_size": 100,
+        "event_action": "sent"
+      },
+      "eventSlug": null
+    },
+    {
+      "name": "Email Link Clicked",
+      "type": "automatic",
+      "partnerAction": "emailEvent",
+      "subscribe": "type = \"track\" and event = \"Email Link Clicked\"",
+      "mapping": {
+        "user_identifiers": {
+          "anonymousId": {
+            "@path": "$.anonymousId"
+          },
+          "userId": {
+            "@path": "$.userId"
+          },
+          "email": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.email"
+              },
+              "then": {
+                "@path": "$.properties.email"
+              },
+              "else": {
+                "@path": "$.context.traits.email"
+              }
+            }
+          },
+          "optimizely_vuid": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.optimizely_vuid"
+              },
+              "then": {
+                "@path": "$.properties.optimizely_vuid"
+              },
+              "else": {
+                "@path": "$.context.traits.optimizely_vuid"
+              }
+            }
+          },
+          "fs_user_id": {
+            "@path": "$.userId"
+          },
+          "web_user_id": {
+            "@path": "$.userId"
+          }
+        },
+        "campaign": {
+          "@path": "$.properties.campaign_name"
+        },
+        "campaign_id": {
+          "@path": "$.properties.campaign_id"
+        },
+        "link_url": {
+          "@path": "$.properties.link_url"
+        },
+        "timestamp": {
+          "@path": "$.timestamp"
+        },
+        "enable_batching": true,
+        "batch_size": 100,
+        "event_action": "click"
+      },
+      "eventSlug": null
+    },
+    {
+      "name": "Email Opened",
+      "type": "automatic",
+      "partnerAction": "emailEvent",
+      "subscribe": "type = \"track\" and event = \"Email Opened\"",
+      "mapping": {
+        "user_identifiers": {
+          "anonymousId": {
+            "@path": "$.anonymousId"
+          },
+          "userId": {
+            "@path": "$.userId"
+          },
+          "email": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.email"
+              },
+              "then": {
+                "@path": "$.properties.email"
+              },
+              "else": {
+                "@path": "$.context.traits.email"
+              }
+            }
+          },
+          "optimizely_vuid": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.optimizely_vuid"
+              },
+              "then": {
+                "@path": "$.properties.optimizely_vuid"
+              },
+              "else": {
+                "@path": "$.context.traits.optimizely_vuid"
+              }
+            }
+          },
+          "fs_user_id": {
+            "@path": "$.userId"
+          },
+          "web_user_id": {
+            "@path": "$.userId"
+          }
+        },
+        "campaign": {
+          "@path": "$.properties.campaign_name"
+        },
+        "campaign_id": {
+          "@path": "$.properties.campaign_id"
+        },
+        "link_url": {
+          "@path": "$.properties.link_url"
+        },
+        "timestamp": {
+          "@path": "$.timestamp"
+        },
+        "enable_batching": true,
+        "batch_size": 100,
+        "event_action": "open"
+      },
+      "eventSlug": null
+    },
+    {
       "name": "Unsubscribed",
+      "type": "automatic",
+      "partnerAction": "emailEvent",
       "subscribe": "type = \"track\" and event = \"Unsubscribed\"",
       "mapping": {
         "user_identifiers": {
@@ -2225,7 +2345,71 @@
         "batch_size": 100,
         "event_action": "unsubscribe"
       },
-      "type": "automatic"
+      "eventSlug": null
+    },
+    {
+      "name": "Email Marked as Spam",
+      "type": "automatic",
+      "partnerAction": "emailEvent",
+      "subscribe": "type = \"track\" and event = \"Email Marked as Spam\"",
+      "mapping": {
+        "user_identifiers": {
+          "anonymousId": {
+            "@path": "$.anonymousId"
+          },
+          "userId": {
+            "@path": "$.userId"
+          },
+          "email": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.email"
+              },
+              "then": {
+                "@path": "$.properties.email"
+              },
+              "else": {
+                "@path": "$.context.traits.email"
+              }
+            }
+          },
+          "optimizely_vuid": {
+            "@if": {
+              "exists": {
+                "@path": "$.properties.optimizely_vuid"
+              },
+              "then": {
+                "@path": "$.properties.optimizely_vuid"
+              },
+              "else": {
+                "@path": "$.context.traits.optimizely_vuid"
+              }
+            }
+          },
+          "fs_user_id": {
+            "@path": "$.userId"
+          },
+          "web_user_id": {
+            "@path": "$.userId"
+          }
+        },
+        "campaign": {
+          "@path": "$.properties.campaign_name"
+        },
+        "campaign_id": {
+          "@path": "$.properties.campaign_id"
+        },
+        "link_url": {
+          "@path": "$.properties.link_url"
+        },
+        "timestamp": {
+          "@path": "$.timestamp"
+        },
+        "enable_batching": true,
+        "batch_size": 100,
+        "event_action": "spam_report"
+      },
+      "eventSlug": null
     }
   ]
 }

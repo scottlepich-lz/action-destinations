@@ -1,219 +1,108 @@
 {
+  "slug": "actions-sftp",
   "name": "SFTP",
+  "mode": "cloud",
   "description": "Sync Segment events to SFTP",
-  "basicOptions": [
-    "auth_type",
-    "sftp_host",
-    "sftp_port",
-    "sftp_username",
-    "sftp_password",
-    "sftp_ssh_key",
-    "uploadStrategy"
-  ],
-  "options": {
-    "auth_type": {
-      "tags": ["authentication:test"],
-      "default": "password",
-      "description": "The type of authentication to use for the SFTP connection",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Authentication Type",
-      "private": true,
-      "scope": "event_destination",
-      "type": "select",
-      "options": [
-        {
-          "value": "password",
-          "label": "Username and Password",
-          "text": "Username and Password"
-        },
-        {
-          "value": "ssh_key",
-          "label": "Username and SSH Key",
-          "text": "Username and SSH Key"
-        }
-      ],
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The auth_type property is required."]],
-      "uIMetadata": null
-    },
-    "sftp_host": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "The hostname or IP address of the SFTP server",
-      "encrypt": false,
-      "hidden": false,
-      "label": "SFTP Host",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The sftp_host property is required."]],
-      "uIMetadata": null
-    },
-    "sftp_port": {
-      "tags": ["authentication:test"],
-      "default": 22,
-      "description": "The port number for the SFTP connection",
-      "encrypt": false,
-      "hidden": false,
-      "label": "SFTP Port",
-      "private": true,
-      "scope": "event_destination",
-      "type": "number",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [],
-      "uIMetadata": null
-    },
-    "sftp_username": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Username for establishing an SFTP connection",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Username",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The sftp_username property is required."]],
-      "uIMetadata": null
-    },
-    "sftp_password": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Password for establishing an SFTP connection",
-      "encrypt": true,
-      "hidden": false,
-      "label": "Password",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": {
-        "conditions": [
+  "authentication": {
+    "scheme": "custom",
+    "fields": {
+      "auth_type": {
+        "label": "Authentication Type",
+        "description": "The type of authentication to use for the SFTP connection",
+        "type": "string",
+        "required": true,
+        "choices": [
           {
-            "fieldKey": "auth_type",
-            "operator": "is",
+            "label": "Username and Password",
             "value": "password"
-          }
-        ]
-      },
-      "validators": [
-        ["required", "The sftp_password property is required."],
-        [
-          "conditional",
-          "{\"$schema\":\"http://json-schema.org/schema#\",\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"sftp_password\":{\"title\":\"Password\",\"description\":\"Password for establishing an SFTP connection\",\"type\":\"string\",\"format\":\"password\"}},\"required\":[],\"allOf\":[{\"if\":{\"required\":[\"auth_type\"],\"properties\":{\"auth_type\":{\"const\":\"password\"}}},\"then\":{\"required\":[\"sftp_password\"]}}]}"
-        ]
-      ],
-      "uIMetadata": {
-        "conditionallyRequired": {
-          "conditions": [
-            {
-              "fieldKey": "auth_type",
-              "operator": "is",
-              "value": "password"
-            }
-          ]
-        }
-      }
-    },
-    "sftp_ssh_key": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "SSH Key for establishing an SFTP connection",
-      "encrypt": true,
-      "hidden": false,
-      "label": "SSH Key",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": {
-        "conditions": [
+          },
           {
-            "fieldKey": "auth_type",
-            "operator": "is",
+            "label": "Username and SSH Key",
             "value": "ssh_key"
           }
-        ]
+        ],
+        "default": "password"
       },
-      "validators": [
-        ["required", "The sftp_ssh_key property is required."],
-        [
-          "conditional",
-          "{\"$schema\":\"http://json-schema.org/schema#\",\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"sftp_ssh_key\":{\"title\":\"SSH Key\",\"description\":\"SSH Key for establishing an SFTP connection\",\"type\":\"string\",\"format\":\"password\"}},\"required\":[],\"allOf\":[{\"if\":{\"required\":[\"auth_type\"],\"properties\":{\"auth_type\":{\"const\":\"ssh_key\"}}},\"then\":{\"required\":[\"sftp_ssh_key\"]}}]}"
-        ]
-      ],
-      "uIMetadata": {
-        "conditionallyRequired": {
-          "conditions": [
-            {
-              "fieldKey": "auth_type",
-              "operator": "is",
-              "value": "ssh_key"
-            }
-          ]
-        }
+      "sftp_host": {
+        "label": "SFTP Host",
+        "description": "The hostname or IP address of the SFTP server",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "sftp_port": {
+        "label": "SFTP Port",
+        "description": "The port number for the SFTP connection",
+        "type": "number",
+        "required": false,
+        "choices": null,
+        "default": 22
+      },
+      "sftp_username": {
+        "label": "Username",
+        "description": "Username for establishing an SFTP connection",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "sftp_password": {
+        "label": "Password",
+        "description": "Password for establishing an SFTP connection",
+        "type": "password",
+        "required": false,
+        "choices": null,
+        "default": null
+      },
+      "sftp_ssh_key": {
+        "label": "SSH Key",
+        "description": "SSH Key for establishing an SFTP connection",
+        "type": "password",
+        "required": false,
+        "choices": null,
+        "default": null
+      },
+      "uploadStrategy": {
+        "label": "Upload Strategy",
+        "description": "Select the upload strategy to use when uploading files to the SFTP server.",
+        "type": "string",
+        "required": false,
+        "choices": [
+          {
+            "label": "Standard [Supported by all SFTP servers]",
+            "value": "standard"
+          },
+          {
+            "label": "Concurrent [Improves upload time but may not be supported by all SFTP servers. Test and enable if supported.]",
+            "value": "concurrent"
+          }
+        ],
+        "default": "standard"
       }
-    },
-    "uploadStrategy": {
-      "tags": ["authentication:test"],
-      "default": "standard",
-      "description": "Select the upload strategy to use when uploading files to the SFTP server.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Upload Strategy",
-      "private": true,
-      "scope": "event_destination",
-      "type": "select",
-      "options": [
-        {
-          "value": "standard",
-          "label": "Standard [Supported by all SFTP servers]",
-          "text": "Standard [Supported by all SFTP servers]"
-        },
-        {
-          "value": "concurrent",
-          "label": "Concurrent [Improves upload time but may not be supported by all SFTP servers. Test and enable if supported.]",
-          "text": "Concurrent [Improves upload time but may not be supported by all SFTP servers. Test and enable if supported.]"
-        }
-      ],
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [],
-      "uIMetadata": null
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
-  },
-  "authenticationScheme": "custom",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": false,
-  "actions": [
-    {
-      "slug": "syncEvents",
-      "name": "Sync Events",
+  "audienceConfig": null,
+  "actions": {
+    "syncEvents": {
+      "title": "Sync Events",
       "description": "Sync Segment events to SFTP. Includes predefined mappings for common Segment event fields. Additional column mappings may be added.",
       "platform": "cloud",
+      "defaultSubscription": "type = \"identify\" or type = \"track\" or type = \"page\" or type = \"screen\" or type = \"group\"",
       "hidden": false,
-      "defaultTrigger": "type = \"identify\" or type = \"track\" or type = \"page\" or type = \"screen\" or type = \"group\"",
-      "fields": [
-        {
-          "fieldKey": "columns",
-          "type": "object",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "columns": {
           "label": "Columns",
           "description": "Column headers to write to files sent to SFTP.",
-          "defaultValue": {
+          "type": "object",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "event_name": {
               "@path": "$.event"
             },
@@ -277,139 +166,343 @@
               "@path": "$.context.personas.space_id"
             }
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "defaultObjectUI": "keyvalue",
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": true,
-            "properties": {
-              "columns": {
-                "title": "Columns",
-                "description": "Column headers to write to files sent to SFTP.",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": true,
-                "properties": {
-                  "event_name": {
-                    "title": "Event Name",
-                    "description": "Name of the event.",
-                    "type": "string"
-                  },
-                  "event_type": {
-                    "title": "Event Type",
-                    "description": "The type of event",
-                    "type": "string"
-                  },
-                  "user_id": {
-                    "title": "User ID",
-                    "description": "User ID",
-                    "type": "string"
-                  },
-                  "anonymous_id": {
-                    "title": "Anonymous ID",
-                    "description": "Anonymous ID",
-                    "type": "string"
-                  },
-                  "email": {
-                    "title": "Email",
-                    "description": "Email address",
-                    "type": "string"
-                  },
-                  "properties": {
-                    "title": "Properties",
-                    "description": "Properties of the event",
-                    "type": "object"
-                  },
-                  "traits": {
-                    "title": "Traits",
-                    "description": "User traits",
-                    "type": "object"
-                  },
-                  "context": {
-                    "title": "Context",
-                    "description": "Context of the event",
-                    "type": "object"
-                  },
-                  "timestamp": {
-                    "title": "Timestamp",
-                    "description": "Timestamp of the event",
-                    "type": "string"
-                  },
-                  "message_id": {
-                    "title": "Message ID",
-                    "description": "Name of column for the unique identifier for the message.",
-                    "type": "string"
-                  },
-                  "integrations": {
-                    "title": "Integrations Object",
-                    "description": "Name of column for the Integration Object. This contains JSON details of which destinations the event was synced to by Segment",
-                    "type": "object"
-                  },
-                  "audience_name": {
-                    "title": "Audience Name",
-                    "description": "Name of the audience",
-                    "type": "string"
-                  },
-                  "audience_id": {
-                    "title": "Audience ID",
-                    "description": "ID of the audience",
-                    "type": "string"
-                  },
-                  "audience_space_id": {
-                    "title": "Audience Space ID",
-                    "description": "ID of the Engage Space where the Audience was generated",
-                    "type": "string"
-                  }
-                },
-                "required": []
-              }
+          "placeholder": null,
+          "properties": {
+            "event_name": {
+              "label": "Event Name",
+              "description": "Name of the event.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
             },
-            "required": ["columns"]
+            "event_type": {
+              "label": "Event Type",
+              "description": "The type of event",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "user_id": {
+              "label": "User ID",
+              "description": "User ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "anonymous_id": {
+              "label": "Anonymous ID",
+              "description": "Anonymous ID",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "email": {
+              "label": "Email",
+              "description": "Email address",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "properties": {
+              "label": "Properties",
+              "description": "Properties of the event",
+              "type": "object",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "traits": {
+              "label": "Traits",
+              "description": "User traits",
+              "type": "object",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "context": {
+              "label": "Context",
+              "description": "Context of the event",
+              "type": "object",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "timestamp": {
+              "label": "Timestamp",
+              "description": "Timestamp of the event",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "message_id": {
+              "label": "Message ID",
+              "description": "Name of column for the unique identifier for the message.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "integrations": {
+              "label": "Integrations Object",
+              "description": "Name of column for the Integration Object. This contains JSON details of which destinations the event was synced to by Segment",
+              "type": "object",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "audience_name": {
+              "label": "Audience Name",
+              "description": "Name of the audience",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "audience_id": {
+              "label": "Audience ID",
+              "description": "ID of the audience",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            },
+            "audience_space_id": {
+              "label": "Audience Space ID",
+              "description": "ID of the Engage Space where the Audience was generated",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": "keyvalue",
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "filename_prefix",
-          "type": "string",
+        "filename_prefix": {
           "label": "Filename prefix",
           "description": "Prefix to prepend to the name of the uploaded file. Timestamp will be appended to the filename.",
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "filename_prefix": {
-                "title": "Filename prefix",
-                "description": "Prefix to prepend to the name of the uploaded file. Timestamp will be appended to the filename.",
-                "type": "string"
-              }
-            },
-            "required": ["filename_prefix"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "file_extension",
-          "type": "string",
+        "file_extension": {
           "label": "File Extension",
           "description": "File extension for the uploaded file.",
-          "defaultValue": "csv",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": "csv",
           "choices": [
             {
               "label": "csv",
@@ -428,34 +521,26 @@
               "value": "psv"
             }
           ],
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "file_extension": {
-                "title": "File Extension",
-                "description": "File extension for the uploaded file.",
-                "type": "string",
-                "enum": ["csv", "txt", "tsv", "psv"]
-              }
-            },
-            "required": ["file_extension"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "delimiter",
-          "type": "string",
+        "delimiter": {
           "label": "Delimiter",
           "description": "Character used to separate tokens in the resulting file.",
-          "defaultValue": ",",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": ",",
           "choices": [
             {
               "label": "comma",
@@ -478,185 +563,145 @@
               "value": ":"
             }
           ],
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "delimiter": {
-                "title": "Delimiter",
-                "description": "Character used to separate tokens in the resulting file.",
-                "type": "string",
-                "enum": [",", "|", "tab", ";", ":"]
-              }
-            },
-            "required": ["delimiter"]
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "disabledInputMethods": ["enrichment", "function", "variable"]
-          }
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": [
+            "enrichment",
+            "function",
+            "variable"
+          ]
         },
-        {
-          "fieldKey": "sftp_folder_path",
-          "type": "string",
+        "sftp_folder_path": {
           "label": "Folder Path",
           "description": "Path within the SFTP server to upload the files to. This path must exist and all subfolders must be pre-created.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@template": "/"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "sftp_folder_path": {
-                "title": "Folder Path",
-                "description": "Path within the SFTP server to upload the files to. This path must exist and all subfolders must be pre-created.",
-                "type": "string"
-              }
-            },
-            "required": ["sftp_folder_path"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Enable Batching",
           "description": "Enable Batching Hidden Field",
-          "defaultValue": true,
+          "type": "boolean",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable Batching Hidden Field",
-                "type": "boolean"
-              }
-            },
-            "required": ["enable_batching"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_size",
-          "type": "number",
+        "batch_size": {
           "label": "Batch Size",
           "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-          "defaultValue": 100000,
+          "type": "number",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size": {
-                "title": "Batch Size",
-                "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-                "type": "number",
-                "minimum": 1,
-                "maximum": 100000
-              }
-            },
-            "required": ["batch_size"]
-          },
-          "dependsOn": null,
+          "dynamic": false,
+          "default": 100000,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
           "minimum": 1,
           "maximum": 100000,
-          "displayMetadata": null
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_size_column_name",
-          "type": "string",
+        "batch_size_column_name": {
           "label": "Batch Size Column Name",
           "description": "Specify the column name to store the batch size when the event is sent to SFTP. Leave blank if no column is required",
-          "defaultValue": "batch_size",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size_column_name": {
-                "title": "Batch Size Column Name",
-                "description": "Specify the column name to store the batch size when the event is sent to SFTP. Leave blank if no column is required",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "disabledInputMethods": ["variable", "function", "enrichment"]
-          }
+          "dynamic": false,
+          "default": "batch_size",
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": [
+            "variable",
+            "function",
+            "enrichment"
+          ]
         },
-        {
-          "fieldKey": "audience_action_column_name",
-          "type": "string",
+        "audience_action_column_name": {
           "label": "Audience Action Column Name",
           "description": "Name of the column to contain the action for the audience. true if the user is in the audience, false if not.",
-          "defaultValue": "audience_action",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "audience_action_column_name": {
-                "title": "Audience Action Column Name",
-                "description": "Name of the column to contain the action for the audience. true if the user is in the audience, false if not.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "disabledInputMethods": ["variable", "function", "enrichment"]
-          }
+          "dynamic": false,
+          "default": "audience_action",
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": [
+            "variable",
+            "function",
+            "enrichment"
+          ]
         },
-        {
-          "fieldKey": "traits_or_props",
-          "type": "object",
+        "traits_or_props": {
           "label": "Traits or Props - Hidden Field",
           "description": "Hidden field used to retrieve Audience action value",
-          "defaultValue": {
+          "type": "object",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.properties"
@@ -669,133 +714,104 @@
               }
             }
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "traits_or_props": {
-                "title": "Traits or Props - Hidden Field",
-                "description": "Hidden field used to retrieve Audience action value",
-                "type": "object"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "computation_key",
-          "type": "string",
+        "computation_key": {
           "label": "Audience_Key - Hidden Field",
           "description": "Hidden field used to retrieve Audience Key",
-          "defaultValue": {
-            "@path": "$.context.personas.computation_key"
-          },
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "computation_key": {
-                "title": "Audience_Key - Hidden Field",
-                "description": "Hidden field used to retrieve Audience Key",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.personas.computation_key"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": true,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     },
-    {
-      "slug": "syncModelToSFTP",
-      "name": "Sync RETL Model",
+    "syncModelToSFTP": {
+      "title": "Sync RETL Model",
       "description": "Sync Reverse ETL model data to SFTP. Can also be used to sync Segment events with no predefined mappings.",
       "platform": "cloud",
+      "defaultSubscription": "type = \"identify\" or type = \"track\" or type = \"page\" or type = \"screen\" or type = \"group\"",
       "hidden": false,
-      "defaultTrigger": "type = \"identify\" or type = \"track\" or type = \"page\" or type = \"screen\" or type = \"group\"",
-      "fields": [
-        {
-          "fieldKey": "columns",
-          "type": "object",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "columns": {
           "label": "Columns",
           "description": "Column headers to write to files sent to SFTP.",
+          "type": "object",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
           "defaultObjectUI": "keyvalue",
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": true,
-            "properties": {
-              "columns": {
-                "title": "Columns",
-                "description": "Column headers to write to files sent to SFTP.",
-                "type": "object"
-              }
-            },
-            "required": ["columns"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "filename_prefix",
-          "type": "string",
+        "filename_prefix": {
           "label": "Filename prefix",
           "description": "Prefix to prepend to the name of the uploaded file. Timestamp will be appended to the filename.",
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "filename_prefix": {
-                "title": "Filename prefix",
-                "description": "Prefix to prepend to the name of the uploaded file. Timestamp will be appended to the filename.",
-                "type": "string"
-              }
-            },
-            "required": ["filename_prefix"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "file_extension",
-          "type": "string",
+        "file_extension": {
           "label": "File Extension",
           "description": "File extension for the uploaded file.",
-          "defaultValue": "csv",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": "csv",
           "choices": [
             {
               "label": "csv",
@@ -814,34 +830,26 @@
               "value": "psv"
             }
           ],
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "file_extension": {
-                "title": "File Extension",
-                "description": "File extension for the uploaded file.",
-                "type": "string",
-                "enum": ["csv", "txt", "tsv", "psv"]
-              }
-            },
-            "required": ["file_extension"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "delimiter",
-          "type": "string",
+        "delimiter": {
           "label": "Delimiter",
           "description": "Character used to separate tokens in the resulting file.",
-          "defaultValue": ",",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": ",",
           "choices": [
             {
               "label": "comma",
@@ -864,151 +872,113 @@
               "value": ":"
             }
           ],
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "delimiter": {
-                "title": "Delimiter",
-                "description": "Character used to separate tokens in the resulting file.",
-                "type": "string",
-                "enum": [",", "|", "tab", ";", ":"]
-              }
-            },
-            "required": ["delimiter"]
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "disabledInputMethods": ["enrichment", "function", "variable"]
-          }
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": [
+            "enrichment",
+            "function",
+            "variable"
+          ]
         },
-        {
-          "fieldKey": "sftp_folder_path",
-          "type": "string",
+        "sftp_folder_path": {
           "label": "Folder Path",
           "description": "Path within the SFTP server to upload the files to. This path must exist and all subfolders must be pre-created.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@template": "/"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "sftp_folder_path": {
-                "title": "Folder Path",
-                "description": "Path within the SFTP server to upload the files to. This path must exist and all subfolders must be pre-created.",
-                "type": "string"
-              }
-            },
-            "required": ["sftp_folder_path"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Enable Batching",
           "description": "Enable Batching Hidden Field",
-          "defaultValue": true,
+          "type": "boolean",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable Batching Hidden Field",
-                "type": "boolean"
-              }
-            },
-            "required": ["enable_batching"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_size",
-          "type": "number",
+        "batch_size": {
           "label": "Batch Size",
           "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-          "defaultValue": 100000,
+          "type": "number",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size": {
-                "title": "Batch Size",
-                "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-                "type": "number",
-                "minimum": 1,
-                "maximum": 100000
-              }
-            },
-            "required": ["batch_size"]
-          },
-          "dependsOn": null,
+          "dynamic": false,
+          "default": 100000,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
           "minimum": 1,
           "maximum": 100000,
-          "displayMetadata": null
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_size_column_name",
-          "type": "string",
+        "batch_size_column_name": {
           "label": "Batch Size Column Name",
           "description": "Specify the column name to store the batch size when the event is sent to SFTP. Leave blank if no column is required",
-          "defaultValue": "batch_size",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size_column_name": {
-                "title": "Batch Size Column Name",
-                "description": "Specify the column name to store the batch size when the event is sent to SFTP. Leave blank if no column is required",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "disabledInputMethods": ["variable", "function", "enrichment"]
-          }
+          "dynamic": false,
+          "default": "batch_size",
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": [
+            "variable",
+            "function",
+            "enrichment"
+          ]
         }
-      ]
+      }
     }
-  ],
+  },
   "presets": []
 }

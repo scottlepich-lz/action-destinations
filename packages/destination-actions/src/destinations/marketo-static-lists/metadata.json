@@ -1,207 +1,96 @@
 {
+  "slug": "actions-marketo-static-lists",
   "name": "Marketo Static Lists (Actions)",
-  "basicOptions": [
-    "client_id",
-    "client_secret",
-    "api_endpoint",
-    "folder_name",
-    "__segment_internal_engage_batch_sync",
-    "__segment_internal_engage_support_audience_functions"
-  ],
-  "options": {
-    "client_id": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Your Marketo REST API Client ID.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Client ID",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The client_id property is required."]],
-      "uIMetadata": null
-    },
-    "client_secret": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Your Marketo REST API Client Secret.",
-      "encrypt": true,
-      "hidden": false,
-      "label": "Client Secret",
-      "private": true,
-      "scope": "event_destination",
-      "type": "password",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The client_secret property is required."]],
-      "uIMetadata": null
-    },
-    "api_endpoint": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Your Marketo REST API Endpoint in this format: https://<your_account_id>.mktorest.com.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "API Endpoint",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The api_endpoint property is required."]],
-      "uIMetadata": null
-    },
-    "folder_name": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "Name of the folder in which to create static lists.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Folder Name",
-      "private": true,
-      "scope": "event_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [["required", "The folder_name property is required."]],
-      "uIMetadata": null
-    },
-    "oauth": {
-      "default": {},
-      "description": "Authorizes Segment to OAuth to the Destination API",
-      "encrypt": false,
-      "hidden": true,
-      "label": "OAuth",
-      "private": true,
-      "scope": "event_destination",
-      "type": "oauth",
-      "fields": [
-        {
-          "access-token": {
-            "description": "The (legacy) access token provided by Destination API after the OAuth handshake.",
-            "type": "string"
-          },
-          "access_token": {
-            "description": "The access token provided by Destination API after the OAuth handshake.",
-            "type": "string"
-          },
-          "appId": {
-            "description": "The App ID, retrieved via Destination API post-auth.",
-            "type": "string"
-          },
-          "appName": {
-            "description": "The authorized user App, retrieved via Destination API on settings view load.",
-            "type": "string"
-          },
-          "createdAt": {
-            "description": "Date of OAuth connection.",
-            "type": "string"
-          },
-          "createdBy": {
-            "description": "Email address of segment user who connected OAuth.",
-            "type": "string"
-          },
-          "displayName": {
-            "description": "The authorized user, retrieved via Destination API on settings view load.",
-            "type": "string"
-          },
-          "refresh_token": {
-            "description": "The refresh token provided by Destination API after the OAuth handshake.",
-            "type": "string"
-          },
-          "token_type": {
-            "description": "",
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "__segment_internal_engage_batch_sync": {
-      "private": true,
-      "hidden": true,
-      "encrypt": false,
-      "readOnly": true,
-      "validators": [],
-      "label": "Indicates that this is a batched (or synced) destination on some schedule",
-      "type": "boolean",
-      "description": "Indicates that this is a batched (or synced) destination on some schedule",
-      "default": true,
-      "scope": "event_destination"
-    },
-    "__segment_internal_engage_support_audience_functions": {
-      "private": true,
-      "hidden": true,
-      "encrypt": false,
-      "readOnly": true,
-      "validators": [],
-      "label": "Supports Audience Functions (getAudience/createAudience)",
-      "type": "boolean",
-      "description": "Supports Audience Functions (getAudience/createAudience)",
-      "default": true,
-      "scope": "event_destination"
+  "mode": "cloud",
+  "authentication": {
+    "scheme": "oauth2",
+    "fields": {
+      "client_id": {
+        "label": "Client ID",
+        "description": "Your Marketo REST API Client ID.",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "client_secret": {
+        "label": "Client Secret",
+        "description": "Your Marketo REST API Client Secret.",
+        "type": "password",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "api_endpoint": {
+        "label": "API Endpoint",
+        "description": "Your Marketo REST API Endpoint in this format: https://<your_account_id>.mktorest.com.",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      },
+      "folder_name": {
+        "label": "Folder Name",
+        "description": "Name of the folder in which to create static lists.",
+        "type": "string",
+        "required": true,
+        "choices": null,
+        "default": null
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
+  "audienceConfig": {
+    "mode": {
+      "type": "synced",
+      "full_audience_sync": false
+    },
+    "audienceFields": {}
   },
-  "authenticationScheme": "oauth2",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": true,
-  "actions": [
-    {
-      "slug": "addToList",
-      "name": "Add to List",
+  "actions": {
+    "addToList": {
+      "title": "Add to List",
       "description": "Add users to a list in Marketo.",
       "platform": "cloud",
+      "defaultSubscription": "event = \"Audience Entered\"",
       "hidden": false,
-      "defaultTrigger": "event = \"Audience Entered\"",
-      "fields": [
-        {
-          "fieldKey": "external_id",
-          "type": "string",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [
+        "retlOnMappingSave"
+      ],
+      "fields": {
+        "external_id": {
           "label": "External ID",
           "description": "The ID of the Static List that users will be synced to.",
-          "defaultValue": {
-            "@path": "$.context.personas.external_audience_id"
-          },
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "external_id": {
-                "title": "External ID",
-                "description": "The ID of the Static List that users will be synced to.",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.personas.external_audience_id"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": true,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "lookup_field",
-          "type": "string",
+        "lookup_field": {
           "label": "Lookup Field",
           "description": "The lead field to use for deduplication and filtering. This field must be apart of the Lead Info Fields below.",
-          "defaultValue": "email",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": "email",
           "choices": [
             {
               "label": "Email",
@@ -244,43 +133,26 @@
               "value": "sfdcOpptyId"
             }
           ],
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "lookup_field": {
-                "title": "Lookup Field",
-                "description": "The lead field to use for deduplication and filtering. This field must be apart of the Lead Info Fields below.",
-                "type": "string",
-                "enum": [
-                  "email",
-                  "id",
-                  "cookies",
-                  "twitterId",
-                  "facebookId",
-                  "linkedinId",
-                  "sfdcAccountId",
-                  "sfdcContactId",
-                  "sfdcLeadId",
-                  "sfdcOpptyId"
-                ]
-              }
-            },
-            "required": ["lookup_field"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "data",
-          "type": "object",
+        "data": {
           "label": "Lead Info Fields",
           "description": "The fields that contain data about the lead, such as Email, Last Name, etc. On the left-hand side, input the field name exactly how it appears in Marketo. On the right-hand side, map the Segment field that contains the corresponding value.",
-          "defaultValue": {
+          "type": "object",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "email": {
               "@if": {
                 "exists": {
@@ -295,279 +167,149 @@
               }
             }
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": true,
-            "properties": {
-              "data": {
-                "title": "Lead Info Fields",
-                "description": "The fields that contain data about the lead, such as Email, Last Name, etc. On the left-hand side, input the field name exactly how it appears in Marketo. On the right-hand side, map the Segment field that contains the corresponding value.",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": true,
-                "properties": {
-                  "email": {
-                    "title": "Email",
-                    "description": "The user's email address to send to Marketo.",
-                    "type": "string"
-                  }
-                },
-                "required": []
-              }
-            },
-            "required": ["data"]
+          "placeholder": null,
+          "properties": {
+            "email": {
+              "label": "Email",
+              "description": "The user's email address to send to Marketo.",
+              "type": "string",
+              "required": false,
+              "multiple": false,
+              "allowNull": false,
+              "dynamic": false,
+              "default": null,
+              "choices": null,
+              "placeholder": null,
+              "properties": null,
+              "category": null,
+              "depends_on": null,
+              "readOnly": false,
+              "hidden": false,
+              "minimum": null,
+              "maximum": null,
+              "defaultObjectUI": null,
+              "disabledInputMethods": null
+            }
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Enable Batching",
           "description": "Enable batching of requests.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable batching of requests.",
-                "type": "boolean"
-              }
-            },
-            "required": ["enable_batching"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_size",
-          "type": "number",
+        "batch_size": {
           "label": "Batch Size",
           "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-          "defaultValue": 300000,
+          "type": "number",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": 300000,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size": {
-                "title": "Batch Size",
-                "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-                "type": "number",
-                "minimum": 1,
-                "maximum": 300000
-              }
-            },
-            "required": ["batch_size"]
-          },
-          "dependsOn": null,
           "minimum": 1,
           "maximum": 300000,
-          "displayMetadata": null
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "event_name",
-          "type": "string",
+        "event_name": {
           "label": "Event Name",
           "description": "The name of the current Segment event.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.event"
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
           "readOnly": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event_name": {
-                "title": "Event Name",
-                "description": "The name of the current Segment event.",
-                "type": "string"
-              }
-            },
-            "required": ["event_name"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "list_id",
-          "type": "string",
-          "label": "Existing List ID",
-          "description": "The ID of the Marketo Static List that users will be synced to. If defined, we will not create a new list.",
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "list_id": {
-                "title": "Existing List ID",
-                "description": "The ID of the Marketo Static List that users will be synced to. If defined, we will not create a new list.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "hookInputFieldType": "retlOnMappingSave",
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "list_name",
-          "type": "string",
-          "label": "List Name",
-          "description": "The name of the Marketo Static List that you would like to create.",
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "list_name": {
-                "title": "List Name",
-                "description": "The name of the Marketo Static List that you would like to create.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "hookInputFieldType": "retlOnMappingSave",
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "retlOnMappingSave",
-          "type": "object",
-          "label": "Connect to a static list in Marketo",
-          "description": "When saving this mapping, we will create a static list in Marketo using the fields you provided.",
-          "defaultValue": null,
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "allowNull": false,
           "hidden": false,
-          "readOnly": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "retlOnMappingSave": {
-                "title": "Connect to a static list in Marketo",
-                "description": "When saving this mapping, we will create a static list in Marketo using the fields you provided.",
-                "type": "object",
-                "$schema": "http://json-schema.org/schema#",
-                "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "title": "ID",
-                    "description": "The ID of the created Marketo Static List that users will be synced to.",
-                    "type": "string"
-                  },
-                  "name": {
-                    "title": "List Name",
-                    "description": "The name of the created Marketo Static List that users will be synced to.",
-                    "type": "string"
-                  }
-                },
-                "required": []
-              }
-            },
-            "required": []
-          },
-          "hookInputFieldType": "retlOnMappingSave"
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     },
-    {
-      "slug": "removeFromList",
-      "name": "Remove From List",
+    "removeFromList": {
+      "title": "Remove From List",
       "description": "Remove users from a list in Marketo.",
       "platform": "cloud",
+      "defaultSubscription": "event = \"Audience Exited\"",
       "hidden": false,
-      "defaultTrigger": "event = \"Audience Exited\"",
-      "fields": [
-        {
-          "fieldKey": "external_id",
-          "type": "string",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "external_id": {
           "label": "External ID",
           "description": "The ID of the Static List that users will be synced to.",
-          "defaultValue": {
-            "@path": "$.context.personas.external_audience_id"
-          },
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "external_id": {
-                "title": "External ID",
-                "description": "The ID of the Static List that users will be synced to.",
-                "type": "string"
-              }
-            },
-            "required": []
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.personas.external_audience_id"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": true,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "lookup_field",
-          "type": "string",
+        "lookup_field": {
           "label": "Lookup Field",
           "description": "The lead field to use for deduplication and filtering. This field must be apart of the Lead Info Fields below.",
-          "defaultValue": "email",
+          "type": "string",
           "required": true,
           "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": "email",
           "choices": [
             {
               "label": "Email",
@@ -610,43 +352,26 @@
               "value": "sfdcOpptyId"
             }
           ],
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "lookup_field": {
-                "title": "Lookup Field",
-                "description": "The lead field to use for deduplication and filtering. This field must be apart of the Lead Info Fields below.",
-                "type": "string",
-                "enum": [
-                  "email",
-                  "id",
-                  "cookies",
-                  "twitterId",
-                  "facebookId",
-                  "linkedinId",
-                  "sfdcAccountId",
-                  "sfdcContactId",
-                  "sfdcLeadId",
-                  "sfdcOpptyId"
-                ]
-              }
-            },
-            "required": ["lookup_field"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "field_value",
-          "type": "string",
+        "field_value": {
           "label": "Field Value",
           "description": "The value cooresponding to the lookup field.",
-          "defaultValue": {
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.context.traits.email"
@@ -659,190 +384,91 @@
               }
             }
           },
-          "required": true,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "field_value": {
-                "title": "Field Value",
-                "description": "The value cooresponding to the lookup field.",
-                "type": "string"
-              }
-            },
-            "required": ["field_value"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Enable Batching",
           "description": "Enable batching of requests.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable batching of requests.",
-                "type": "boolean"
-              }
-            },
-            "required": ["enable_batching"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "batch_size",
-          "type": "number",
+        "batch_size": {
           "label": "Batch Size",
           "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-          "defaultValue": 300,
+          "type": "number",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": 300,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "batch_size": {
-                "title": "Batch Size",
-                "description": "Maximum number of events to include in each batch. Actual batch sizes may be lower.",
-                "type": "number",
-                "minimum": 1,
-                "maximum": 300
-              }
-            },
-            "required": ["batch_size"]
-          },
-          "dependsOn": null,
           "minimum": 1,
           "maximum": 300,
-          "displayMetadata": null
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "event_name",
-          "type": "string",
+        "event_name": {
           "label": "Event Name",
           "description": "The name of the current Segment event.",
-          "defaultValue": {
-            "@path": "$.event"
-          },
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "readOnly": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event_name": {
-                "title": "Event Name",
-                "description": "The name of the current Segment event.",
-                "type": "string"
-              }
-            },
-            "required": ["event_name"]
+          "dynamic": false,
+          "default": {
+            "@path": "$.event"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": true,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     }
-  ],
+  },
   "presets": [
     {
-      "partnerAction": "addToList",
-      "name": "Associated Entity Added",
-      "mapping": {
-        "external_id": {
-          "@path": "$.context.personas.external_audience_id"
-        },
-        "lookup_field": "email",
-        "data": {
-          "email": {
-            "@if": {
-              "exists": {
-                "@path": "$.context.traits.email"
-              },
-              "then": {
-                "@path": "$.context.traits.email"
-              },
-              "else": {
-                "@path": "$.properties.email"
-              }
-            }
-          }
-        },
-        "enable_batching": true,
-        "batch_size": 300000,
-        "event_name": {
-          "@path": "$.event"
-        }
-      },
-      "type": "specificEvent",
-      "eventSlug": "warehouse_entity_added_track"
-    },
-    {
-      "partnerAction": "removeFromList",
-      "name": "Associated Entity Removed",
-      "mapping": {
-        "external_id": {
-          "@path": "$.context.personas.external_audience_id"
-        },
-        "lookup_field": "email",
-        "field_value": {
-          "@if": {
-            "exists": {
-              "@path": "$.context.traits.email"
-            },
-            "then": {
-              "@path": "$.context.traits.email"
-            },
-            "else": {
-              "@path": "$.properties.email"
-            }
-          }
-        },
-        "enable_batching": true,
-        "batch_size": 300,
-        "event_name": {
-          "@path": "$.event"
-        }
-      },
-      "type": "specificEvent",
-      "eventSlug": "warehouse_entity_removed_track"
-    },
-    {
-      "partnerAction": "addToList",
       "name": "Entities Audience Entered",
+      "type": "specificEvent",
+      "partnerAction": "addToList",
       "mapping": {
         "external_id": {
           "@path": "$.context.personas.external_audience_id"
@@ -869,12 +495,12 @@
           "@path": "$.event"
         }
       },
-      "type": "specificEvent",
       "eventSlug": "warehouse_audience_entered_track"
     },
     {
-      "partnerAction": "removeFromList",
       "name": "Entities Audience Exited",
+      "type": "specificEvent",
+      "partnerAction": "removeFromList",
       "mapping": {
         "external_id": {
           "@path": "$.context.personas.external_audience_id"
@@ -899,12 +525,12 @@
           "@path": "$.event"
         }
       },
-      "type": "specificEvent",
       "eventSlug": "warehouse_audience_exited_track"
     },
     {
+      "name": "Associated Entity Added",
+      "type": "specificEvent",
       "partnerAction": "addToList",
-      "name": "Journeys Step Entered",
       "mapping": {
         "external_id": {
           "@path": "$.context.personas.external_audience_id"
@@ -931,7 +557,68 @@
           "@path": "$.event"
         }
       },
+      "eventSlug": "warehouse_entity_added_track"
+    },
+    {
+      "name": "Associated Entity Removed",
       "type": "specificEvent",
+      "partnerAction": "removeFromList",
+      "mapping": {
+        "external_id": {
+          "@path": "$.context.personas.external_audience_id"
+        },
+        "lookup_field": "email",
+        "field_value": {
+          "@if": {
+            "exists": {
+              "@path": "$.context.traits.email"
+            },
+            "then": {
+              "@path": "$.context.traits.email"
+            },
+            "else": {
+              "@path": "$.properties.email"
+            }
+          }
+        },
+        "enable_batching": true,
+        "batch_size": 300,
+        "event_name": {
+          "@path": "$.event"
+        }
+      },
+      "eventSlug": "warehouse_entity_removed_track"
+    },
+    {
+      "name": "Journeys Step Entered",
+      "type": "specificEvent",
+      "partnerAction": "addToList",
+      "mapping": {
+        "external_id": {
+          "@path": "$.context.personas.external_audience_id"
+        },
+        "lookup_field": "email",
+        "data": {
+          "email": {
+            "@if": {
+              "exists": {
+                "@path": "$.context.traits.email"
+              },
+              "then": {
+                "@path": "$.context.traits.email"
+              },
+              "else": {
+                "@path": "$.properties.email"
+              }
+            }
+          }
+        },
+        "enable_batching": true,
+        "batch_size": 300000,
+        "event_name": {
+          "@path": "$.event"
+        }
+      },
       "eventSlug": "journeys_step_entered_track"
     }
   ]

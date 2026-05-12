@@ -274,7 +274,8 @@ export default class GenerateMetadataPayload extends Command {
 
   static examples = [
     `$ ./bin/run generate:metadata-payload`,
-    `$ ./bin/run generate:metadata-payload --slug=actions-amplitude`
+    `$ ./bin/run generate:metadata-payload --slug=actions-amplitude`,
+    `$ ./bin/run generate:metadata-payload --mode=cloud`
   ]
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -284,6 +285,11 @@ export default class GenerateMetadataPayload extends Command {
       char: 's',
       description: 'Only generate payload for a specific destination slug',
       multiple: true
+    }),
+    mode: flags.string({
+      char: 'm',
+      description: 'Only generate payload for destinations matching this mode (cloud, device)',
+      multiple: true
     })
   }
 
@@ -292,6 +298,7 @@ export default class GenerateMetadataPayload extends Command {
   async run() {
     const { flags: parsedFlags } = this.parse(GenerateMetadataPayload)
     const filterSlugs: string[] | undefined = parsedFlags['slug']
+    const filterModes: string[] | undefined = parsedFlags['mode']
 
     this.spinner.start('Loading destination manifest...')
     let manifest: Record<string, any>
@@ -315,6 +322,14 @@ export default class GenerateMetadataPayload extends Command {
       if (filterSlugs && filterSlugs.length > 0 && !filterSlugs.includes(slug)) {
         skipped++
         continue
+      }
+
+      if (filterModes && filterModes.length > 0) {
+        const definitionMode = ((definition as any).mode ?? 'cloud') as string
+        if (!filterModes.includes(definitionMode)) {
+          skipped++
+          continue
+        }
       }
 
       this.spinner.start(`Generating payload for ${definition.name} (${slug})...`)

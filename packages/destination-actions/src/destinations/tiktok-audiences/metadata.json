@@ -1,196 +1,142 @@
 {
+  "slug": "actions-tiktok-audiences",
   "name": "TikTok Audiences",
-  "basicOptions": [
-    "advertiser_ids",
-    "advertiserId",
-    "__segment_internal_engage_batch_sync",
-    "__segment_internal_engage_support_audience_functions"
-  ],
-  "options": {
-    "advertiser_ids": {
-      "tags": ["authentication:test"],
-      "default": "",
-      "description": "The Advertiser IDs where audiences should be synced. Hidden in production and should not be altered by users.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "TikTok Advertiser IDs",
-      "private": true,
-      "scope": "event_destination",
-      "type": "array",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [],
-      "uIMetadata": null
-    },
-    "advertiserId": {
-      "tags": [],
-      "default": "",
-      "description": "The advertiser ID to use when syncing audiences. Required if you wish to create or update an audience.",
-      "encrypt": false,
-      "hidden": false,
-      "label": "Advertiser ID",
-      "private": false,
-      "scope": "audience_destination",
-      "type": "string",
-      "readOnly": false,
-      "dependsOn": null,
-      "validators": [],
-      "uIMetadata": null
-    },
-    "oauth": {
-      "default": {},
-      "description": "Authorizes Segment to OAuth to the Destination API",
-      "encrypt": false,
-      "hidden": true,
-      "label": "OAuth",
-      "private": true,
-      "scope": "event_destination",
-      "type": "oauth",
-      "fields": [
-        {
-          "access-token": {
-            "description": "The (legacy) access token provided by Destination API after the OAuth handshake.",
-            "type": "string"
-          },
-          "access_token": {
-            "description": "The access token provided by Destination API after the OAuth handshake.",
-            "type": "string"
-          },
-          "appId": {
-            "description": "The App ID, retrieved via Destination API post-auth.",
-            "type": "string"
-          },
-          "appName": {
-            "description": "The authorized user App, retrieved via Destination API on settings view load.",
-            "type": "string"
-          },
-          "createdAt": {
-            "description": "Date of OAuth connection.",
-            "type": "string"
-          },
-          "createdBy": {
-            "description": "Email address of segment user who connected OAuth.",
-            "type": "string"
-          },
-          "displayName": {
-            "description": "The authorized user, retrieved via Destination API on settings view load.",
-            "type": "string"
-          },
-          "refresh_token": {
-            "description": "The refresh token provided by Destination API after the OAuth handshake.",
-            "type": "string"
-          },
-          "token_type": {
-            "description": "",
-            "type": "string"
-          }
-        }
-      ]
-    },
-    "__segment_internal_engage_batch_sync": {
-      "private": true,
-      "hidden": true,
-      "encrypt": false,
-      "readOnly": true,
-      "validators": [],
-      "label": "Indicates that this is a batched (or synced) destination on some schedule",
-      "type": "boolean",
-      "description": "Indicates that this is a batched (or synced) destination on some schedule",
-      "default": true,
-      "scope": "event_destination"
-    },
-    "__segment_internal_engage_support_audience_functions": {
-      "private": true,
-      "hidden": true,
-      "encrypt": false,
-      "readOnly": true,
-      "validators": [],
-      "label": "Supports Audience Functions (getAudience/createAudience)",
-      "type": "boolean",
-      "description": "Supports Audience Functions (getAudience/createAudience)",
-      "default": true,
-      "scope": "event_destination"
+  "mode": "cloud",
+  "authentication": {
+    "scheme": "oauth2",
+    "fields": {
+      "advertiser_ids": {
+        "label": "TikTok Advertiser IDs",
+        "description": "The Advertiser IDs where audiences should be synced. Hidden in production and should not be altered by users.",
+        "type": "string",
+        "required": false,
+        "choices": null,
+        "default": null
+      }
     }
   },
-  "platforms": {
-    "browser": true,
-    "server": true,
-    "mobile": false,
-    "warehouse": false,
-    "cloudAppObject": false
+  "audienceConfig": {
+    "mode": {
+      "type": "synced",
+      "full_audience_sync": false
+    },
+    "audienceFields": {
+      "advertiserId": {
+        "label": "Advertiser ID",
+        "description": "The advertiser ID to use when syncing audiences. Required if you wish to create or update an audience.",
+        "type": "string",
+        "required": false,
+        "choices": null,
+        "default": null
+      }
+    }
   },
-  "authenticationScheme": "oauth2",
-  "supportedRegions": ["us-west-2", "eu-west-1"],
-  "supportsAudiences": true,
-  "actions": [
-    {
-      "slug": "addUser",
-      "name": "Add Users (Legacy)",
-      "description": "Add contacts from an Engage Audience to a TikTok Audience Segment.",
+  "actions": {
+    "syncAudience": {
+      "title": "Sync Audience [Beta]",
+      "description": "Sync an Engage Audience to a TikTok Audience Segment. This action is currently in beta.",
       "platform": "cloud",
+      "defaultSubscription": "type = \"track\"",
       "hidden": false,
-      "defaultTrigger": "event = \"Audience Entered\"",
-      "fields": [
-        {
-          "fieldKey": "selected_advertiser_id",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "event_name": {
+          "label": "Event Name",
+          "description": "The name of the current Segment event.",
           "type": "string",
-          "label": "Advertiser ID",
-          "description": "The advertiser ID to use when syncing audiences.",
-          "required": true,
+          "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": true,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "selected_advertiser_id": {
-                "title": "Advertiser ID",
-                "description": "The advertiser ID to use when syncing audiences.",
-                "type": "string"
-              }
-            },
-            "required": ["selected_advertiser_id"]
+          "dynamic": false,
+          "default": {
+            "@path": "$.event"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": true,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "audience_id",
-          "type": "string",
-          "label": "Audience ID",
-          "description": "Audience ID for the TikTok Audience you want to sync your Engage audience to. This is returned after you create an audience and can also be found in the TikTok Audiences dashboard.",
-          "required": true,
+        "send_email": {
+          "label": "Send Email?",
+          "description": "Send email to TikTok. Segment will hash this value before sending",
+          "type": "boolean",
+          "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": true,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "audience_id": {
-                "title": "Audience ID",
-                "description": "Audience ID for the TikTok Audience you want to sync your Engage audience to. This is returned after you create an audience and can also be found in the TikTok Audiences dashboard.",
-                "type": "string"
-              }
-            },
-            "required": ["audience_id"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "email",
-          "type": "string",
+        "send_phone": {
+          "label": "Send Phone Number?",
+          "description": "Send phone number to TikTok. Segment will hash this value before sending",
+          "type": "boolean",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "send_advertising_id": {
+          "label": "Send Mobile Advertising ID?",
+          "description": "Send mobile advertising ID (IDFA, AAID or GAID) to TikTok. Segment will hash this value before sending.",
+          "type": "boolean",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "email": {
           "label": "User Email",
-          "description": "The user's email address to send to TikTok. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "description": "The user's email address to send to TikTok.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.context.traits.email"
@@ -203,36 +149,27 @@
               }
             }
           },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "phone": {
+          "label": "User Phone Number",
+          "description": "The user's phone number to send to TikTok.",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "email": {
-                "title": "User Email",
-                "description": "The user's email address to send to TikTok. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
-        },
-        {
-          "fieldKey": "phone",
-          "type": "string",
-          "label": "User Phone Number",
-          "description": "The user's phone number to send to TikTok. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.context.traits.phone"
@@ -245,222 +182,131 @@
               }
             }
           },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "advertising_id": {
+          "label": "User Advertising ID",
+          "description": "The user's mobile advertising ID to send to TikTok. This could be a GAID, IDFA, or AAID",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "phone": {
-                "title": "User Phone Number",
-                "description": "The user's phone number to send to TikTok. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
-        },
-        {
-          "fieldKey": "advertising_id",
-          "type": "string",
-          "label": "User Advertising ID",
-          "description": "The user's mobile advertising ID to send to TikTok. This could be a GAID, IDFA, or AAID. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "dynamic": false,
+          "default": {
             "@path": "$.context.device.advertisingId"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "advertising_id": {
-                "title": "User Advertising ID",
-                "description": "The user's mobile advertising ID to send to TikTok. This could be a GAID, IDFA, or AAID. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "send_email",
-          "type": "boolean",
-          "label": "Send Email?",
-          "description": "Send email to TikTok. Segment will hash this value before sending",
-          "defaultValue": true,
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "send_email": {
-                "title": "Send Email?",
-                "description": "Send email to TikTok. Segment will hash this value before sending",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "send_phone",
-          "type": "boolean",
-          "label": "Send Phone Number?",
-          "description": "Send phone number to TikTok. Segment will hash this value before sending",
-          "defaultValue": true,
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "send_phone": {
-                "title": "Send Phone Number?",
-                "description": "Send phone number to TikTok. Segment will hash this value before sending",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "send_advertising_id",
-          "type": "boolean",
-          "label": "Send Mobile Advertising ID?",
-          "description": "Send mobile advertising ID (IDFA, AAID or GAID) to TikTok. Segment will hash this value before sending.",
-          "defaultValue": true,
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "send_advertising_id": {
-                "title": "Send Mobile Advertising ID?",
-                "description": "Send mobile advertising ID (IDFA, AAID or GAID) to TikTok. Segment will hash this value before sending.",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "event_name",
-          "type": "string",
-          "label": "Event Name",
-          "description": "The name of the current Segment event.",
-          "defaultValue": {
-            "@path": "$.event"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event_name": {
-                "title": "Event Name",
-                "description": "The name of the current Segment event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Enable Batching",
           "description": "Enable batching of requests to the TikTok Audiences.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable batching of requests to the TikTok Audiences.",
-                "type": "boolean"
-              }
-            },
-            "required": []
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "external_audience_id": {
+          "label": "External Audience ID",
+          "description": "The Audience ID in TikTok's DB.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.personas.external_audience_id"
           },
-          "dependsOn": null,
-          "displayMetadata": null
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": true,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "batch_keys": {
+          "label": "Batch Keys",
+          "description": "The keys to use for batching the events.",
+          "type": "string",
+          "required": false,
+          "multiple": true,
+          "allowNull": false,
+          "dynamic": false,
+          "default": [
+            "send_email",
+            "send_phone",
+            "send_advertising_id"
+          ],
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": true,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     },
-    {
-      "slug": "addToAudience",
-      "name": "Add to Audience",
+    "addToAudience": {
+      "title": "Add to Audience",
       "description": "Add records from an Engage Audience to a TikTok Audience Segment.",
       "platform": "cloud",
+      "defaultSubscription": "event = \"Audience Entered\"",
       "hidden": false,
-      "defaultTrigger": "event = \"Audience Entered\"",
-      "fields": [
-        {
-          "fieldKey": "email",
-          "type": "string",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "email": {
           "label": "User Email",
-          "description": "The user's email address to send to TikTok. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "description": "The user's email address to send to TikTok.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.context.traits.email"
@@ -473,36 +319,27 @@
               }
             }
           },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "phone": {
+          "label": "User Phone Number",
+          "description": "The user's phone number to send to TikTok.",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "email": {
-                "title": "User Email",
-                "description": "The user's email address to send to TikTok. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
-        },
-        {
-          "fieldKey": "phone",
-          "type": "string",
-          "label": "User Phone Number",
-          "description": "The user's phone number to send to TikTok. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.context.traits.phone"
@@ -515,371 +352,465 @@
               }
             }
           },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "advertising_id": {
+          "label": "User Advertising ID",
+          "description": "The user's mobile advertising ID to send to TikTok. This could be a GAID, IDFA, or AAID",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "phone": {
-                "title": "User Phone Number",
-                "description": "The user's phone number to send to TikTok. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
-        },
-        {
-          "fieldKey": "advertising_id",
-          "type": "string",
-          "label": "User Advertising ID",
-          "description": "The user's mobile advertising ID to send to TikTok. This could be a GAID, IDFA, or AAID. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "dynamic": false,
+          "default": {
             "@path": "$.context.device.advertisingId"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "advertising_id": {
-                "title": "User Advertising ID",
-                "description": "The user's mobile advertising ID to send to TikTok. This could be a GAID, IDFA, or AAID. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "send_email",
-          "type": "boolean",
+        "send_email": {
           "label": "Send Email?",
           "description": "Send email to TikTok. Segment will hash this value before sending",
-          "defaultValue": true,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "send_email": {
-                "title": "Send Email?",
-                "description": "Send email to TikTok. Segment will hash this value before sending",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "send_phone",
-          "type": "boolean",
+        "send_phone": {
           "label": "Send Phone Number?",
           "description": "Send phone number to TikTok. Segment will hash this value before sending",
-          "defaultValue": true,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "send_phone": {
-                "title": "Send Phone Number?",
-                "description": "Send phone number to TikTok. Segment will hash this value before sending",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "send_advertising_id",
-          "type": "boolean",
+        "send_advertising_id": {
           "label": "Send Mobile Advertising ID?",
           "description": "Send mobile advertising ID (IDFA, AAID or GAID) to TikTok. Segment will hash this value before sending.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "send_advertising_id": {
-                "title": "Send Mobile Advertising ID?",
-                "description": "Send mobile advertising ID (IDFA, AAID or GAID) to TikTok. Segment will hash this value before sending.",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "event_name",
-          "type": "string",
+        "event_name": {
           "label": "Event Name",
           "description": "The name of the current Segment event.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.event"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event_name": {
-                "title": "Event Name",
-                "description": "The name of the current Segment event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Enable Batching",
           "description": "Enable batching of requests to the TikTok Audiences.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable batching of requests to the TikTok Audiences.",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "external_audience_id",
-          "type": "string",
+        "external_audience_id": {
           "label": "External Audience ID",
           "description": "The Audience ID in TikTok's DB.",
-          "defaultValue": {
-            "@path": "$.context.personas.external_audience_id"
-          },
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.personas.external_audience_id"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "external_audience_id": {
-                "title": "External Audience ID",
-                "description": "The Audience ID in TikTok's DB.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     },
-    {
-      "slug": "createAudience",
-      "name": "Create Audience (Legacy)",
-      "description": "Use this action to create a new audience in TikTok Audience Segment. This is required for legacy instances of the TikTok Audience destination to create a partner audience within TikTok for syncing Engage audiences to.",
-      "platform": "cloud",
-      "hidden": false,
-      "defaultTrigger": "event = \"Create Audience\"",
-      "fields": [
-        {
-          "fieldKey": "selected_advertiser_id",
-          "type": "string",
-          "label": "Advertiser ID",
-          "description": "The advertiser ID to use when syncing audiences.",
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": true,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "selected_advertiser_id": {
-                "title": "Advertiser ID",
-                "description": "The advertiser ID to use when syncing audiences.",
-                "type": "string"
-              }
-            },
-            "required": ["selected_advertiser_id"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "custom_audience_name",
-          "type": "string",
-          "label": "Custom Audience Name",
-          "description": "Custom audience name of audience to be created. Please note that names over 70 characters will be truncated to 67 characters with \"...\" appended.",
-          "required": true,
-          "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "custom_audience_name": {
-                "title": "Custom Audience Name",
-                "description": "Custom audience name of audience to be created. Please note that names over 70 characters will be truncated to 67 characters with \"...\" appended.",
-                "type": "string"
-              }
-            },
-            "required": ["custom_audience_name"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        }
-      ]
-    },
-    {
-      "slug": "removeUser",
-      "name": "Remove Users (Legacy)",
+    "removeFromAudience": {
+      "title": "Remove from Audience",
       "description": "Remove contacts from an Engage Audience to a TikTok Audience Segment.",
       "platform": "cloud",
+      "defaultSubscription": "event = \"Audience Exited\"",
       "hidden": false,
-      "defaultTrigger": "event = \"Audience Exited\"",
-      "fields": [
-        {
-          "fieldKey": "selected_advertiser_id",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "email": {
+          "label": "User Email",
+          "description": "The user's email address to send to TikTok.",
           "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@if": {
+              "exists": {
+                "@path": "$.context.traits.email"
+              },
+              "then": {
+                "@path": "$.context.traits.email"
+              },
+              "else": {
+                "@path": "$.properties.email"
+              }
+            }
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "phone": {
+          "label": "User Phone Number",
+          "description": "The user's phone number to send to TikTok.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@if": {
+              "exists": {
+                "@path": "$.context.traits.phone"
+              },
+              "then": {
+                "@path": "$.context.traits.phone"
+              },
+              "else": {
+                "@path": "$.properties.phone"
+              }
+            }
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "advertising_id": {
+          "label": "User Advertising ID",
+          "description": "The user's mobile advertising ID to send to TikTok. This could be a GAID, IDFA, or AAID",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.device.advertisingId"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "send_email": {
+          "label": "Send Email?",
+          "description": "Send email to TikTok. Segment will hash this value before sending",
+          "type": "boolean",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "send_phone": {
+          "label": "Send Phone Number?",
+          "description": "Send phone number to TikTok. Segment will hash this value before sending",
+          "type": "boolean",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "send_advertising_id": {
+          "label": "Send Mobile Advertising ID?",
+          "description": "Send mobile advertising ID (IDFA, AAID or GAID) to TikTok. Segment will hash this value before sending.",
+          "type": "boolean",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "event_name": {
+          "label": "Event Name",
+          "description": "The name of the current Segment event.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.event"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": true,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "enable_batching": {
+          "label": "Enable Batching",
+          "description": "Enable batching of requests to the TikTok Audiences.",
+          "type": "boolean",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": true,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "external_audience_id": {
+          "label": "External Audience ID",
+          "description": "The Audience ID in TikTok's DB.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
+            "@path": "$.context.personas.external_audience_id"
+          },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": true,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        }
+      }
+    },
+    "addUser": {
+      "title": "Add Users (Legacy)",
+      "description": "Add contacts from an Engage Audience to a TikTok Audience Segment.",
+      "platform": "cloud",
+      "defaultSubscription": "event = \"Audience Entered\"",
+      "hidden": false,
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "selected_advertiser_id": {
           "label": "Advertiser ID",
           "description": "The advertiser ID to use when syncing audiences.",
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": true,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "selected_advertiser_id": {
-                "title": "Advertiser ID",
-                "description": "The advertiser ID to use when syncing audiences.",
-                "type": "string"
-              }
-            },
-            "required": ["selected_advertiser_id"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": true,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "audience_id",
-          "type": "string",
+        "audience_id": {
           "label": "Audience ID",
           "description": "Audience ID for the TikTok Audience you want to sync your Engage audience to. This is returned after you create an audience and can also be found in the TikTok Audiences dashboard.",
+          "type": "string",
           "required": true,
           "multiple": false,
-          "choices": null,
-          "dynamic": true,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "audience_id": {
-                "title": "Audience ID",
-                "description": "Audience ID for the TikTok Audience you want to sync your Engage audience to. This is returned after you create an audience and can also be found in the TikTok Audiences dashboard.",
-                "type": "string"
-              }
-            },
-            "required": ["audience_id"]
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": true,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "email",
-          "type": "string",
+        "email": {
           "label": "User Email",
-          "description": "The user's email address to send to TikTok. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "description": "The user's email address to send to TikTok.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.context.traits.email"
@@ -892,36 +823,27 @@
               }
             }
           },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "phone": {
+          "label": "User Phone Number",
+          "description": "The user's phone number to send to TikTok.",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "email": {
-                "title": "User Email",
-                "description": "The user's email address to send to TikTok. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
-        },
-        {
-          "fieldKey": "phone",
-          "type": "string",
-          "label": "User Phone Number",
-          "description": "The user's phone number to send to TikTok. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.context.traits.phone"
@@ -934,222 +856,211 @@
               }
             }
           },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "advertising_id": {
+          "label": "User Advertising ID",
+          "description": "The user's mobile advertising ID to send to TikTok. This could be a GAID, IDFA, or AAID",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "phone": {
-                "title": "User Phone Number",
-                "description": "The user's phone number to send to TikTok. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
-        },
-        {
-          "fieldKey": "advertising_id",
-          "type": "string",
-          "label": "User Advertising ID",
-          "description": "The user's mobile advertising ID to send to TikTok. This could be a GAID, IDFA, or AAID. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "dynamic": false,
+          "default": {
             "@path": "$.context.device.advertisingId"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "advertising_id": {
-                "title": "User Advertising ID",
-                "description": "The user's mobile advertising ID to send to TikTok. This could be a GAID, IDFA, or AAID. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "send_email",
-          "type": "boolean",
+        "send_email": {
           "label": "Send Email?",
           "description": "Send email to TikTok. Segment will hash this value before sending",
-          "defaultValue": true,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "send_email": {
-                "title": "Send Email?",
-                "description": "Send email to TikTok. Segment will hash this value before sending",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "send_phone",
-          "type": "boolean",
+        "send_phone": {
           "label": "Send Phone Number?",
           "description": "Send phone number to TikTok. Segment will hash this value before sending",
-          "defaultValue": true,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "send_phone": {
-                "title": "Send Phone Number?",
-                "description": "Send phone number to TikTok. Segment will hash this value before sending",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "send_advertising_id",
-          "type": "boolean",
+        "send_advertising_id": {
           "label": "Send Mobile Advertising ID?",
           "description": "Send mobile advertising ID (IDFA, AAID or GAID) to TikTok. Segment will hash this value before sending.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "send_advertising_id": {
-                "title": "Send Mobile Advertising ID?",
-                "description": "Send mobile advertising ID (IDFA, AAID or GAID) to TikTok. Segment will hash this value before sending.",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "event_name",
-          "type": "string",
+        "event_name": {
           "label": "Event Name",
           "description": "The name of the current Segment event.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.event"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event_name": {
-                "title": "Event Name",
-                "description": "The name of the current Segment event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Enable Batching",
           "description": "Enable batching of requests to the TikTok Audiences.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable batching of requests to the TikTok Audiences.",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
     },
-    {
-      "slug": "removeFromAudience",
-      "name": "Remove from Audience",
+    "removeUser": {
+      "title": "Remove Users (Legacy)",
       "description": "Remove contacts from an Engage Audience to a TikTok Audience Segment.",
       "platform": "cloud",
+      "defaultSubscription": "event = \"Audience Exited\"",
       "hidden": false,
-      "defaultTrigger": "event = \"Audience Exited\"",
-      "fields": [
-        {
-          "fieldKey": "email",
+      "hasPerformBatch": true,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "selected_advertiser_id": {
+          "label": "Advertiser ID",
+          "description": "The advertiser ID to use when syncing audiences.",
           "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": true,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "audience_id": {
+          "label": "Audience ID",
+          "description": "Audience ID for the TikTok Audience you want to sync your Engage audience to. This is returned after you create an audience and can also be found in the TikTok Audiences dashboard.",
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": true,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "email": {
           "label": "User Email",
-          "description": "The user's email address to send to TikTok. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "description": "The user's email address to send to TikTok.",
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.context.traits.email"
@@ -1162,36 +1073,27 @@
               }
             }
           },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "phone": {
+          "label": "User Phone Number",
+          "description": "The user's phone number to send to TikTok.",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "email": {
-                "title": "User Email",
-                "description": "The user's email address to send to TikTok. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
-        },
-        {
-          "fieldKey": "phone",
-          "type": "string",
-          "label": "User Phone Number",
-          "description": "The user's phone number to send to TikTok. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "dynamic": false,
+          "default": {
             "@if": {
               "exists": {
                 "@path": "$.context.traits.phone"
@@ -1204,338 +1106,210 @@
               }
             }
           },
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "advertising_id": {
+          "label": "User Advertising ID",
+          "description": "The user's mobile advertising ID to send to TikTok. This could be a GAID, IDFA, or AAID",
+          "type": "string",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "phone": {
-                "title": "User Phone Number",
-                "description": "The user's phone number to send to TikTok. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
-        },
-        {
-          "fieldKey": "advertising_id",
-          "type": "string",
-          "label": "User Advertising ID",
-          "description": "The user's mobile advertising ID to send to TikTok. This could be a GAID, IDFA, or AAID. If not hashed, Segment will hash this value.",
-          "defaultValue": {
+          "dynamic": false,
+          "default": {
             "@path": "$.context.device.advertisingId"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "advertising_id": {
-                "title": "User Advertising ID",
-                "description": "The user's mobile advertising ID to send to TikTok. This could be a GAID, IDFA, or AAID. If not hashed, Segment will hash this value.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": {
-            "category": "hashedPII"
-          }
+          "placeholder": null,
+          "properties": null,
+          "category": "hashedPII",
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "send_email",
-          "type": "boolean",
+        "send_email": {
           "label": "Send Email?",
           "description": "Send email to TikTok. Segment will hash this value before sending",
-          "defaultValue": true,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "send_email": {
-                "title": "Send Email?",
-                "description": "Send email to TikTok. Segment will hash this value before sending",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "send_phone",
-          "type": "boolean",
+        "send_phone": {
           "label": "Send Phone Number?",
           "description": "Send phone number to TikTok. Segment will hash this value before sending",
-          "defaultValue": true,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "send_phone": {
-                "title": "Send Phone Number?",
-                "description": "Send phone number to TikTok. Segment will hash this value before sending",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "send_advertising_id",
-          "type": "boolean",
+        "send_advertising_id": {
           "label": "Send Mobile Advertising ID?",
           "description": "Send mobile advertising ID (IDFA, AAID or GAID) to TikTok. Segment will hash this value before sending.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "send_advertising_id": {
-                "title": "Send Mobile Advertising ID?",
-                "description": "Send mobile advertising ID (IDFA, AAID or GAID) to TikTok. Segment will hash this value before sending.",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "dynamic": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "event_name",
-          "type": "string",
+        "event_name": {
           "label": "Event Name",
           "description": "The name of the current Segment event.",
-          "defaultValue": {
+          "type": "string",
+          "required": false,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": {
             "@path": "$.event"
           },
-          "required": false,
-          "multiple": false,
           "choices": null,
-          "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "event_name": {
-                "title": "Event Name",
-                "description": "The name of the current Segment event.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         },
-        {
-          "fieldKey": "enable_batching",
-          "type": "boolean",
+        "enable_batching": {
           "label": "Enable Batching",
           "description": "Enable batching of requests to the TikTok Audiences.",
-          "defaultValue": true,
+          "type": "boolean",
           "required": false,
           "multiple": false,
-          "choices": null,
-          "dynamic": false,
-          "placeholder": "",
           "allowNull": false,
-          "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "enable_batching": {
-                "title": "Enable Batching",
-                "description": "Enable batching of requests to the TikTok Audiences.",
-                "type": "boolean"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
-        },
-        {
-          "fieldKey": "external_audience_id",
-          "type": "string",
-          "label": "External Audience ID",
-          "description": "The Audience ID in TikTok's DB.",
-          "defaultValue": {
-            "@path": "$.context.personas.external_audience_id"
-          },
-          "required": false,
-          "multiple": false,
-          "choices": null,
           "dynamic": false,
-          "placeholder": "",
-          "allowNull": false,
+          "default": true,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
           "hidden": true,
-          "fieldSchema": {
-            "$schema": "http://json-schema.org/schema#",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "external_audience_id": {
-                "title": "External Audience ID",
-                "description": "The Audience ID in TikTok's DB.",
-                "type": "string"
-              }
-            },
-            "required": []
-          },
-          "dependsOn": null,
-          "displayMetadata": null
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
         }
-      ]
+      }
+    },
+    "createAudience": {
+      "title": "Create Audience (Legacy)",
+      "description": "Use this action to create a new audience in TikTok Audience Segment. This is required for legacy instances of the TikTok Audience destination to create a partner audience within TikTok for syncing Engage audiences to.",
+      "platform": "cloud",
+      "defaultSubscription": "event = \"Create Audience\"",
+      "hidden": false,
+      "hasPerformBatch": false,
+      "syncMode": null,
+      "hooks": [],
+      "fields": {
+        "selected_advertiser_id": {
+          "label": "Advertiser ID",
+          "description": "The advertiser ID to use when syncing audiences.",
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": true,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        },
+        "custom_audience_name": {
+          "label": "Custom Audience Name",
+          "description": "Custom audience name of audience to be created. Please note that names over 70 characters will be truncated to 67 characters with \"...\" appended.",
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "allowNull": false,
+          "dynamic": false,
+          "default": null,
+          "choices": null,
+          "placeholder": null,
+          "properties": null,
+          "category": null,
+          "depends_on": null,
+          "readOnly": false,
+          "hidden": false,
+          "minimum": null,
+          "maximum": null,
+          "defaultObjectUI": null,
+          "disabledInputMethods": null
+        }
+      }
     }
-  ],
+  },
   "presets": [
     {
-      "partnerAction": "addToAudience",
-      "name": "Associated Entity Added",
-      "mapping": {
-        "email": {
-          "@if": {
-            "exists": {
-              "@path": "$.context.traits.email"
-            },
-            "then": {
-              "@path": "$.context.traits.email"
-            },
-            "else": {
-              "@path": "$.properties.email"
-            }
-          }
-        },
-        "phone": {
-          "@if": {
-            "exists": {
-              "@path": "$.context.traits.phone"
-            },
-            "then": {
-              "@path": "$.context.traits.phone"
-            },
-            "else": {
-              "@path": "$.properties.phone"
-            }
-          }
-        },
-        "advertising_id": {
-          "@path": "$.context.device.advertisingId"
-        },
-        "send_email": true,
-        "send_phone": true,
-        "send_advertising_id": true,
-        "event_name": {
-          "@path": "$.event"
-        },
-        "enable_batching": true,
-        "external_audience_id": {
-          "@path": "$.context.personas.external_audience_id"
-        }
-      },
-      "type": "specificEvent",
-      "eventSlug": "warehouse_entity_added_track"
-    },
-    {
-      "partnerAction": "removeFromAudience",
-      "name": "Associated Entity Removed",
-      "mapping": {
-        "email": {
-          "@if": {
-            "exists": {
-              "@path": "$.context.traits.email"
-            },
-            "then": {
-              "@path": "$.context.traits.email"
-            },
-            "else": {
-              "@path": "$.properties.email"
-            }
-          }
-        },
-        "phone": {
-          "@if": {
-            "exists": {
-              "@path": "$.context.traits.phone"
-            },
-            "then": {
-              "@path": "$.context.traits.phone"
-            },
-            "else": {
-              "@path": "$.properties.phone"
-            }
-          }
-        },
-        "advertising_id": {
-          "@path": "$.context.device.advertisingId"
-        },
-        "send_email": true,
-        "send_phone": true,
-        "send_advertising_id": true,
-        "event_name": {
-          "@path": "$.event"
-        },
-        "enable_batching": true,
-        "external_audience_id": {
-          "@path": "$.context.personas.external_audience_id"
-        }
-      },
-      "type": "specificEvent",
-      "eventSlug": "warehouse_entity_removed_track"
-    },
-    {
-      "partnerAction": "addToAudience",
       "name": "Entities Audience Entered",
+      "type": "specificEvent",
+      "partnerAction": "addToAudience",
       "mapping": {
         "email": {
           "@if": {
@@ -1577,12 +1351,12 @@
           "@path": "$.context.personas.external_audience_id"
         }
       },
-      "type": "specificEvent",
       "eventSlug": "warehouse_audience_entered_track"
     },
     {
-      "partnerAction": "removeFromAudience",
       "name": "Entities Audience Exited",
+      "type": "specificEvent",
+      "partnerAction": "removeFromAudience",
       "mapping": {
         "email": {
           "@if": {
@@ -1624,12 +1398,12 @@
           "@path": "$.context.personas.external_audience_id"
         }
       },
-      "type": "specificEvent",
       "eventSlug": "warehouse_audience_exited_track"
     },
     {
+      "name": "Associated Entity Added",
+      "type": "specificEvent",
       "partnerAction": "addToAudience",
-      "name": "Journeys Step Entered",
       "mapping": {
         "email": {
           "@if": {
@@ -1671,7 +1445,100 @@
           "@path": "$.context.personas.external_audience_id"
         }
       },
+      "eventSlug": "warehouse_entity_added_track"
+    },
+    {
+      "name": "Associated Entity Removed",
       "type": "specificEvent",
+      "partnerAction": "removeFromAudience",
+      "mapping": {
+        "email": {
+          "@if": {
+            "exists": {
+              "@path": "$.context.traits.email"
+            },
+            "then": {
+              "@path": "$.context.traits.email"
+            },
+            "else": {
+              "@path": "$.properties.email"
+            }
+          }
+        },
+        "phone": {
+          "@if": {
+            "exists": {
+              "@path": "$.context.traits.phone"
+            },
+            "then": {
+              "@path": "$.context.traits.phone"
+            },
+            "else": {
+              "@path": "$.properties.phone"
+            }
+          }
+        },
+        "advertising_id": {
+          "@path": "$.context.device.advertisingId"
+        },
+        "send_email": true,
+        "send_phone": true,
+        "send_advertising_id": true,
+        "event_name": {
+          "@path": "$.event"
+        },
+        "enable_batching": true,
+        "external_audience_id": {
+          "@path": "$.context.personas.external_audience_id"
+        }
+      },
+      "eventSlug": "warehouse_entity_removed_track"
+    },
+    {
+      "name": "Journeys Step Entered",
+      "type": "specificEvent",
+      "partnerAction": "addToAudience",
+      "mapping": {
+        "email": {
+          "@if": {
+            "exists": {
+              "@path": "$.context.traits.email"
+            },
+            "then": {
+              "@path": "$.context.traits.email"
+            },
+            "else": {
+              "@path": "$.properties.email"
+            }
+          }
+        },
+        "phone": {
+          "@if": {
+            "exists": {
+              "@path": "$.context.traits.phone"
+            },
+            "then": {
+              "@path": "$.context.traits.phone"
+            },
+            "else": {
+              "@path": "$.properties.phone"
+            }
+          }
+        },
+        "advertising_id": {
+          "@path": "$.context.device.advertisingId"
+        },
+        "send_email": true,
+        "send_phone": true,
+        "send_advertising_id": true,
+        "event_name": {
+          "@path": "$.event"
+        },
+        "enable_batching": true,
+        "external_audience_id": {
+          "@path": "$.context.personas.external_audience_id"
+        }
+      },
       "eventSlug": "journeys_step_entered_track"
     }
   ]
