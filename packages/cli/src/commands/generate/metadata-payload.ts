@@ -7,7 +7,7 @@ import { hookTypeStrings } from '@segment/actions-core/destination-kit'
 import fs from 'fs-extra'
 import path from 'path'
 import ora from 'ora'
-import { getManifest, DestinationDefinition } from '../../lib/destinations'
+import { getManifest, DestinationDefinition, loadDestination } from '../../lib/destinations'
 
 // ---- Public output interfaces ----
 
@@ -308,6 +308,31 @@ export default class GenerateMetadataPayload extends Command {
       this.spinner.fail('Failed to load manifest')
       throw err
     }
+
+    // Discover unregistered cloud destinations from the filesystem
+    const cloudDestDir = path.join(process.cwd(), 'packages', 'destination-actions', 'src', 'destinations')
+    const registeredDirs = new Set(Object.values(manifest).map((entry: any) => entry.directory as string))
+
+    if (await fs.pathExists(cloudDestDir)) {
+      const dirs = await fs.readdir(cloudDestDir)
+      for (const dir of dirs) {
+        if (registeredDirs.has(dir)) continue
+        const indexPath = path.join(cloudDestDir, dir, 'index.ts')
+        if (!(await fs.pathExists(indexPath))) continue
+        try {
+          const definition = await loadDestination(indexPath)
+          if (!definition) continue
+          manifest[`unregistered:${dir}`] = {
+            definition,
+            directory: dir,
+            path: indexPath
+          }
+        } catch {
+          // Skip directories that fail to load (e.g. not valid destinations)
+        }
+      }
+    }
+
     this.spinner.succeed(`Loaded ${Object.keys(manifest).length} destinations`)
 
     const entries = Object.entries(manifest)
